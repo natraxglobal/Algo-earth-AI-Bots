@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Algo Earth AI Bots | Money Earth Ecosystem</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#050505',
+                            900: '#0A0A0A',
+                            850: '#111111',
+                            800: '#171717',
+                            700: '#262626',
+                        },
+                        neon: {
+                            cyan: '#FFFFFF',
+                            emerald: '#15803D',
+                            coral: '#F43F5E',
+                            amber: '#F59E0B',
+                            purple: '#737373'
+                        }
+                    },
+                    boxShadow: {
+                        'cyan-glow': '0 0 0 1px rgba(255, 255, 255, 0.14), 0 12px 30px -10px rgba(0, 0, 0, 0.85)',
+                        'emerald-glow': '0 0 0 1px rgba(255, 255, 255, 0.25)',
+                        'coral-glow': '0 0 0 1px rgba(255, 255, 255, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #FFFFFF;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Crisp Black & White Monochrome Surfaces */
+        .glass-card {
+            background: linear-gradient(180deg, rgba(20, 20, 20, 0.96) 0%, rgba(10, 10, 10, 0.99) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid #262626;
+            transition: all 0.25s ease;
+        }
+
+        .glass-card-subtle {
+            background: #111111;
+            border: 1px solid #262626;
+            transition: all 0.25s ease;
+        }
+
+        .neural-bg {
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+        }
+
+        /* ================= MONOCHROME LIGHT THEME ================= */
+        html.light-theme body {
+            background-color: #FFFFFF;
+            color: #0A0A0A;
+        }
+        html.light-theme .neural-bg {
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(0, 0, 0, 0.04) 0%, transparent 55%),
+                linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+        }
+        html.light-theme #app-shell {
+            background-color: #FFFFFF;
+            border-color: #E5E5E5;
+        }
+        html.light-theme .glass-card {
+            background: #FFFFFF;
+            border: 1px solid #E5E5E5;
+            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.08);
+        }
+        html.light-theme .glass-card-subtle {
+            background: #FAFAFA;
+            border: 1px solid #E5E5E5;
+        }
+        html.light-theme .text-white {
+            color: #0A0A0A !important;
+        }
+        html.light-theme .text-slate-400,
+        html.light-theme .text-slate-300,
+        html.light-theme .text-slate-200 {
+            color: #525252 !important;
+        }
+        html.light-theme .text-neon-cyan,
+        html.light-theme .text-neon-emerald,
+        html.light-theme .text-neon-coral {
+            color: #0A0A0A !important;
+        }
+        /* Subtle Semantic Accents: Deep Forest Green (Profit/Active), Soft Rose-Pink (Loss/Alert), Warm Amber-Yellow (Neutral/Caution) */
+        .sem-profit {
+            color: #22C55E !important;
+        }
+        .sem-profit-badge {
+            background-color: rgba(21, 128, 61, 0.22) !important;
+            color: #4ADE80 !important;
+            border-color: rgba(21, 128, 61, 0.55) !important;
+        }
+        .sem-loss {
+            color: #FB7185 !important;
+        }
+        .sem-loss-badge {
+            background-color: rgba(244, 63, 94, 0.16) !important;
+            color: #FDA4AF !important;
+            border-color: rgba(244, 63, 94, 0.45) !important;
+        }
+        .sem-warn {
+            color: #FBBF24 !important;
+        }
+        .sem-warn-badge {
+            background-color: rgba(245, 158, 11, 0.16) !important;
+            color: #FCD34D !important;
+            border-color: rgba(245, 158, 11, 0.45) !important;
+        }
+        html.light-theme .sem-profit {
+            color: #15803D !important;
+        }
+        html.light-theme .sem-profit-badge {
+            background-color: rgba(21, 128, 61, 0.12) !important;
+            color: #15803D !important;
+            border-color: rgba(21, 128, 61, 0.35) !important;
+        }
+        html.light-theme .sem-loss {
+            color: #E11D48 !important;
+        }
+        html.light-theme .sem-loss-badge {
+            background-color: rgba(244, 63, 94, 0.12) !important;
+            color: #E11D48 !important;
+            border-color: rgba(244, 63, 94, 0.35) !important;
+        }
+        html.light-theme .sem-warn {
+            color: #B45309 !important;
+        }
+        html.light-theme .sem-warn-badge {
+            background-color: rgba(245, 158, 11, 0.14) !important;
+            color: #B45309 !important;
+            border-color: rgba(245, 158, 11, 0.4) !important;
+        }
+        html.light-theme .bg-space-950\/60,
+        html.light-theme .bg-space-950\/70,
+        html.light-theme .bg-space-800,
+        html.light-theme .bg-white\/5,
+        html.light-theme .bg-white\/10 {
+            background-color: #F5F5F5 !important;
+            border-color: #E5E5E5 !important;
+        }
+        html.light-theme .border-white\/5,
+        html.light-theme .border-white\/10,
+        html.light-theme .border-white\/15 {
+            border-color: #E5E5E5 !important;
+        }
+        html.light-theme .bg-white.text-black {
+            background-color: #0A0A0A !important;
+            color: #FFFFFF !important;
+        }
+        html.light-theme input,
+        html.light-theme select,
+        html.light-theme textarea {
+            background-color: #F5F5F5 !important;
+            color: #0A0A0A !important;
+            border-color: #D4D4D4 !important;
+        }
+
+        /* Holographic Rotating Globe Animations */
+        @keyframes spinSlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes spinReverse {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.78; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .orbit-ring-1 { animation: spinSlow 18s linear infinite; }
+        .orbit-ring-2 { animation: spinReverse 12s linear infinite; }
+        .globe-core { animation: pulseGlow 4s ease-in-out infinite; }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            margin-top: -6px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: rgba(148, 163, 184, 0.25);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="neural-bg min-h-screen flex justify-center selection:bg-white selection:text-black">
+
+    <!-- Responsive Mobile-First Shell -->
+    <div id="app-shell" class="w-full max-w-md sm:max-w-lg md:max-w-xl min-h-screen flex flex-col relative bg-space-900/90 sm:border-x sm:border-white/10 shadow-2xl">
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+        <!-- TOP HEADER -->
+        <header class="sticky top-0 z-30 glass-card border-b border-white/15 px-4 py-3 flex items-center justify-between">
+            <div onclick="switchTab('dashboard')" class="flex items-center gap-2.5 cursor-pointer">
+                <!-- Custom Atom / Quantum Orbit SVG Logo -->
+                <div class="relative w-10 h-10 flex items-center justify-center rounded-xl bg-space-800 border border-white/25 shadow-cyan-glow shrink-0">
+                    <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="18" cy="18" rx="14" ry="5.5" transform="rotate(-30 18 18)" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.9"/>
+                        <ellipse cx="18" cy="18" rx="14" ry="5.5" transform="rotate(30 18 18)" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.75"/>
+                        <ellipse cx="18" cy="18" rx="14" ry="5.5" transform="rotate(90 18 18)" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.6"/>
+                        <circle cx="18" cy="18" r="3" fill="#FFFFFF"/>
+                        <circle cx="29.5" cy="11.5" r="1.6" fill="#FFFFFF"/>
+                        <circle cx="6.5" cy="24.5" r="1.6" fill="#D4D4D4"/>
+                        <circle cx="18" cy="4" r="1.6" fill="#FFFFFF"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-base sm:text-lg tracking-tight text-white leading-none">
+                        Algo Earth <span class="text-slate-300 font-normal">AI Bots</span>
+                    </h1>
+                    <p class="text-[10px] font-medium tracking-wider uppercase text-slate-400 mt-1 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white inline-block"></span>
+                        By Money Earth Ecosystem
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Header Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Dark / Light Theme Toggle -->
+                <button onclick="toggleAppTheme()" id="theme-toggle-btn" title="Switch Black / White Theme" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/20 transition-all active:scale-90">
+                    <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+                </button>
+
+                <!-- DEMO • LIVE Status Pill -->
+                <button onclick="toggleMasterKillSwitch()" id="header-status-pill" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide flex items-center gap-1.5 sem-profit-badge border transition-all active:scale-95">
+                    <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span id="status-text">DEMO • LIVE</span>
+                </button>
+
+                <!-- Emergency Kill Switch Button -->
+                <button onclick="toggleMasterKillSwitch()" id="kill-switch-btn" title="Emergency Kill Switch" class="p-2 rounded-xl sem-loss-badge hover:opacity-90 border transition-all active:scale-90">
+                    <i data-lucide="power" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Right Corner Three-Dot Quick Menu -->
+                <div class="relative">
+                    <button onclick="toggleCornerMenu()" id="corner-menu-btn" title="More Options" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-white border border-white/20 transition-all active:scale-90">
+                        <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                    </button>
+                    <div id="corner-menu-dropdown" class="hidden absolute right-0 mt-2 w-52 glass-card rounded-2xl p-1.5 border border-white/25 shadow-2xl z-50 space-y-1">
+                        <button onclick="closeCornerMenu(); switchTab('marketplace')" class="w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-white hover:bg-white/10 flex items-center justify-between">
+                            <span class="flex items-center gap-2"><i data-lucide="store" class="w-3.5 h-3.5"></i> Bot Marketplace</span>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-white text-black font-bold">NEW</span>
+                        </button>
+                        <button onclick="closeCornerMenu(); switchTab('history')" class="w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-white hover:bg-white/10 flex items-center gap-2">
+                            <i data-lucide="history" class="w-3.5 h-3.5"></i> Trade History & Ledger
+                        </button>
+                        <button onclick="closeCornerMenu(); openBuilderModal()" class="w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-white hover:bg-white/10 flex items-center gap-2">
+                            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Build Custom Strategy
+                        </button>
+                        <button onclick="closeCornerMenu(); switchTab('more')" class="w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-white hover:bg-white/10 flex items-center gap-2">
+                            <i data-lucide="grid" class="w-3.5 h-3.5"></i> Ecosystem & More
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- UNLOCKABLE EMERGENCY ALERT BANNER -->
+        <div id="kill-banner" class="hidden sem-loss-badge border-b px-4 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs">
+                <i data-lucide="shield-alert" class="w-4 h-4 sem-loss shrink-0"></i>
+                <span id="kill-reason-text"><strong>AUTO-KILL ACTIVE:</strong> All bot executions halted for capital protection.</span>
+            </div>
+            <button onclick="resetKillSwitch()" class="px-2.5 py-1 rounded-lg bg-rose-500 text-white text-[11px] font-bold shrink-0 hover:opacity-90 transition">
+                Unlock
+            </button>
+        </div>
+
+        <!-- MAIN SCROLLABLE CONTENT -->
+        <main class="flex-1 px-4 pt-4 pb-24 space-y-4 overflow-y-auto">
+
+            <!-- ==================== VIEW 1: MAIN COMMAND DASHBOARD ==================== -->
+            <section id="tab-dashboard" class="space-y-4">
+
+                <!-- 4 CRISP MINI ICON QUICK-ACTION CARDS AT TOP (Indian Market, Indian Bots, Forex Market, Forex Bots) -->
+                <div class="grid grid-cols-4 gap-2">
+                    <button onclick="openMarketPage('INDIAN', 'ALL')" class="glass-card rounded-xl p-2.5 flex flex-col items-center justify-center text-center gap-1.5 hover:border-white/40 transition active:scale-95">
+                        <div class="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="landmark" class="w-4 h-4 text-white"></i>
+                        </div>
+                        <span class="text-[10px] font-display font-bold text-white leading-tight">Indian Market</span>
+                        <span class="text-[9px] text-slate-400 font-mono">Open Page →</span>
+                    </button>
+
+                    <button onclick="openMarketPage('INDIAN', 'Scalping')" class="glass-card rounded-xl p-2.5 flex flex-col items-center justify-center text-center gap-1.5 hover:border-white/40 transition active:scale-95">
+                        <div class="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="cpu" class="w-4 h-4 text-white"></i>
+                        </div>
+                        <span class="text-[10px] font-display font-bold text-white leading-tight">Indian Bots</span>
+                        <span id="dash-ind-active-count" class="text-[9px] text-slate-400 font-mono">2 Running</span>
+                    </button>
+
+                    <button onclick="openMarketPage('FOREX', 'ALL')" class="glass-card rounded-xl p-2.5 flex flex-col items-center justify-center text-center gap-1.5 hover:border-white/40 transition active:scale-95">
+                        <div class="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="globe-2" class="w-4 h-4 text-white"></i>
+                        </div>
+                        <span class="text-[10px] font-display font-bold text-white leading-tight">Forex Market</span>
+                        <span class="text-[9px] text-slate-400 font-mono">Open Page →</span>
+                    </button>
+
+                    <button onclick="openMarketPage('FOREX', 'Scalping')" class="glass-card rounded-xl p-2.5 flex flex-col items-center justify-center text-center gap-1.5 hover:border-white/40 transition active:scale-95">
+                        <div class="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+                        </div>
+                        <span class="text-[10px] font-display font-bold text-white leading-tight">Forex Bots</span>
+                        <span id="dash-fx-active-count" class="text-[9px] text-slate-400 font-mono">2 Running</span>
+                    </button>
+                </div>
+
+                <!-- Simulated Demo Equity Card -->
+                <div class="glass-card rounded-2xl p-4 relative overflow-hidden shadow-cyan-glow">
+                    <div class="flex justify-between items-start gap-3">
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Simulated Demo Equity</span>
+                                <!-- Currency / Graph Scope Toggle (ALL / ₹ INR / $ USD) -->
+                                <div class="flex items-center gap-0.5 bg-space-950/80 p-0.5 rounded-lg border border-white/15 text-[9px] font-mono">
+                                    <button onclick="setEquityView('ALL')" id="eq-view-all" class="px-1.5 py-0.5 rounded bg-white text-black font-bold transition">ALL ($)</button>
+                                    <button onclick="setEquityView('INR')" id="eq-view-inr" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition">INDIAN (₹)</button>
+                                    <button onclick="setEquityView('USD')" id="eq-view-usd" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition">FOREX ($)</button>
+                                </div>
+                            </div>
+                            <div class="flex items-baseline gap-2 mt-1 flex-wrap">
+                                <h2 id="demo-balance" class="font-display text-2xl sm:text-3xl font-bold text-white">$1,042.50</h2>
+                                <span id="today-pnl-badge" class="text-xs font-semibold px-2 py-0.5 rounded-md sem-profit-badge border">
+                                    +$42.50 (+4.25%)
+                                </span>
+                            </div>
+                            <p id="equity-sub-note" class="text-[11px] text-slate-400 mt-1">
+                                Indian Equity: <span id="inline-inr-eq" class="text-white font-mono font-semibold">₹88,570.00</span> • Forex Equity: <span id="inline-usd-eq" class="text-white font-mono font-semibold">$1,045.00</span>
+                            </p>
+                        </div>
+
+                        <!-- Rotating Holographic Globe Icon -->
+                        <div class="relative w-16 h-16 flex items-center justify-center shrink-0">
+                            <div class="absolute inset-0 rounded-full border border-dashed border-white/35 orbit-ring-1"></div>
+                            <div class="absolute inset-1.5 rounded-full border border-white/25 orbit-ring-2"></div>
+                            <div class="w-10 h-10 rounded-full bg-space-800 border border-white/40 flex items-center justify-center globe-core">
+                                <i data-lucide="globe" class="w-5 h-5 text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive SVG Neural Equity Curve Sparkline -->
+                    <div class="mt-3 pt-2 border-t border-white/10">
+                        <div class="flex justify-between items-center text-[11px] text-slate-400 mb-1">
+                            <span id="equity-curve-label">Neural Equity Curve — Combined (24H)</span>
+                            <span class="sem-profit font-medium flex items-center gap-1">
+                                <i data-lucide="activity" class="w-3 h-3"></i> AI Bias: Bullish (88%)
+                            </span>
+                        </div>
+                        <svg id="equity-chart" class="w-full h-20 overflow-visible" viewBox="0 0 320 70" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="equityGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#15803D" stop-opacity="0.32"/>
+                                    <stop offset="100%" stop-color="#15803D" stop-opacity="0.0"/>
+                                </linearGradient>
+                            </defs>
+                            <path id="equity-area" d="M0,55 L45,50 L90,58 L135,40 L180,35 L225,22 L270,18 L320,8 L320,70 L0,70 Z" fill="url(#equityGrad)"/>
+                            <path id="equity-line" d="M0,55 L45,50 L90,58 L135,40 L180,35 L225,22 L270,18 L320,8" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle id="equity-end-dot" cx="320" cy="8" r="4" fill="#22C55E" stroke="#050505" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+
+                    <!-- 3 Key Metrics Strip -->
+                    <div class="grid grid-cols-3 gap-2 mt-2 pt-2 border-t border-white/10 text-center">
+                        <div class="bg-space-950/60 rounded-xl p-2 border border-white/10">
+                            <p class="text-[10px] text-slate-400">Win Rate</p>
+                            <p id="stat-winrate" class="font-display font-bold text-sm sem-profit mt-0.5">64.2%</p>
+                        </div>
+                        <div class="bg-space-950/60 rounded-xl p-2 border border-white/10">
+                            <p class="text-[10px] text-slate-400">Daily Loss Guard</p>
+                            <p id="stat-daily-guard" class="font-display font-bold text-sm sem-loss mt-0.5">$0 / $25</p>
+                        </div>
+                        <div class="bg-space-950/60 rounded-xl p-2 border border-white/10">
+                            <p class="text-[10px] text-slate-400">Consec. Losses</p>
+                            <p id="stat-consec-loss" class="font-display font-bold text-sm sem-warn mt-0.5">0 / 2 Max</p>
+                        </div>
+                    </div>
+
+                    <!-- Global Interactive Demo Engine Bar -->
+                    <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span id="demo-engine-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                            <div>
+                                <p class="text-xs font-bold text-white">Interactive Demo Engine</p>
+                                <p id="demo-engine-sub" class="text-[10px] text-slate-400">Press Play to run live AI demo trades</p>
+                            </div>
+                        </div>
+                        <button onclick="toggleDemoSimulator()" id="play-demo-btn" class="px-3.5 py-2 rounded-xl bg-white text-black font-display font-bold text-xs flex items-center gap-1.5 border border-white transition active:scale-95">
+                            <i id="play-demo-icon" data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                            <span id="play-demo-text">Play Demo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SEPARATE INDIAN & FOREX PROFIT ALLOCATION BREAKDOWN CARDS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Indian Market Separate Allocation & P&L Card (With ₹ INR / $ USD Toggle) -->
+                    <div onclick="openMarketPage('INDIAN', 'ALL')" class="glass-card rounded-2xl p-3.5 space-y-2.5 cursor-pointer hover:border-white/40 transition">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                <i data-lucide="landmark" class="w-3.5 h-3.5 text-white"></i> Indian Profit
+                            </span>
+                            <div class="flex items-center gap-1">
+                                <!-- Interactive INR / USD Currency Switcher -->
+                                <div onclick="event.stopPropagation()" class="flex items-center bg-space-950/85 p-0.5 rounded-md border border-white/20 text-[9px] font-mono">
+                                    <button onclick="setIndianCurrency('INR')" id="ind-curr-inr" class="px-1.5 py-0.5 rounded bg-white text-black font-bold transition">₹ INR</button>
+                                    <button onclick="setIndianCurrency('USD')" id="ind-curr-usd" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition">$ USD</button>
+                                </div>
+                                <span id="box-ind-winrate" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-white">65% WR</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                                <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                                    <circle cx="32" cy="32" r="24" fill="transparent" stroke="#262626" stroke-width="8"/>
+                                    <circle id="pie-ind-only-arc" cx="32" cy="32" r="24" fill="transparent" stroke="#15803D" stroke-width="8" stroke-dasharray="95 150.8" stroke-dashoffset="0"/>
+                                </svg>
+                                <span id="pie-ind-only-pct" class="absolute font-mono font-bold text-[10px] text-white">63%</span>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-baseline justify-between gap-1">
+                                    <span id="box-ind-pnl" class="font-display font-bold text-lg sem-profit">+₹3,570.00</span>
+                                    <span id="box-ind-bots-status" class="text-[10px] text-slate-400 font-mono">2/5 Active</span>
+                                </div>
+                                <p class="text-[9px] uppercase tracking-wider text-slate-400 mt-1">Top Profitable Bot</p>
+                                <div class="flex items-center justify-between gap-1">
+                                    <p id="box-ind-top-bot" class="font-display font-bold text-[11px] text-white truncate">NIFTY Opening Orderflow</p>
+                                    <span id="box-ind-top-pnl" class="font-mono font-bold text-[10px] sem-profit shrink-0">+₹1,176.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Forex Market Separate Allocation & P&L Card (Always in $ USD) -->
+                    <div onclick="openMarketPage('FOREX', 'ALL')" class="glass-card rounded-2xl p-3.5 space-y-2.5 cursor-pointer hover:border-white/40 transition">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                <i data-lucide="globe-2" class="w-3.5 h-3.5 text-white"></i> Forex Profit ($ USD)
+                            </span>
+                            <span id="box-fx-winrate" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-white">66% WR</span>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                                <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                                    <circle cx="32" cy="32" r="24" fill="transparent" stroke="#262626" stroke-width="8"/>
+                                    <circle id="pie-fx-only-arc" cx="32" cy="32" r="24" fill="transparent" stroke="#15803D" stroke-width="8" stroke-dasharray="100 150.8" stroke-dashoffset="0"/>
+                                </svg>
+                                <span id="pie-fx-only-pct" class="absolute font-mono font-bold text-[10px] text-white">66%</span>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-baseline justify-between gap-1">
+                                    <span id="box-fx-pnl" class="font-display font-bold text-lg sem-profit">+$45.00</span>
+                                    <span id="box-fx-bots-status" class="text-[10px] text-slate-400 font-mono">2/5 Active</span>
+                                </div>
+                                <p class="text-[9px] uppercase tracking-wider text-slate-400 mt-1">Top Profitable Bot</p>
+                                <div class="flex items-center justify-between gap-1">
+                                    <p id="box-fx-top-bot" class="font-display font-bold text-[11px] text-white truncate">XAU/USD London Scalp</p>
+                                    <span id="box-fx-top-pnl" class="font-mono font-bold text-[10px] sem-profit shrink-0">+$18.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TODAY MARKET CONDITION & MULTI-HORIZON BIAS MATRIX (Scalping, Intraday, Swing, Positional) -->
+                <div class="glass-card rounded-2xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="compass" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-xs sm:text-sm text-white">Today Market Condition & Horizon Bias</h3>
+                                <p class="text-[10px] text-slate-400">Live directional bias guiding bot execution</p>
+                            </div>
+                        </div>
+                        <span id="market-condition-pill" class="px-2 py-1 rounded-md text-[10px] font-bold sem-profit-badge border shrink-0">
+                            TRENDING • RISK-ON
+                        </span>
+                    </div>
+
+                    <!-- Live Gold, Nifty & Bank Nifty Price + Bias Row -->
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-space-950/75 rounded-xl p-2 border border-white/10">
+                            <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">GOLD (XAU/USD)</p>
+                            <p id="live-gold-price" class="font-mono font-bold text-xs text-white mt-0.5">$2,742.80</p>
+                            <span id="live-gold-bias" class="inline-block mt-1 px-1.5 py-0.5 rounded sem-profit-badge border text-[9px] font-mono font-bold">BULLISH ↑</span>
+                        </div>
+                        <div class="bg-space-950/75 rounded-xl p-2 border border-white/10">
+                            <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">NIFTY 50 (INR)</p>
+                            <p id="live-nifty-price" class="font-mono font-bold text-xs text-white mt-0.5">₹24,185.40</p>
+                            <span id="live-nifty-bias" class="inline-block mt-1 px-1.5 py-0.5 rounded sem-profit-badge border text-[9px] font-mono font-bold">BULLISH ↑</span>
+                        </div>
+                        <div class="bg-space-950/75 rounded-xl p-2 border border-white/10">
+                            <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">BANK NIFTY (INR)</p>
+                            <p id="live-bnf-price" class="font-mono font-bold text-xs text-white mt-0.5">₹51,920.15</p>
+                            <span id="live-bnf-bias" class="inline-block mt-1 px-1.5 py-0.5 rounded sem-warn-badge border text-[9px] font-mono font-bold">BREAKOUT ↑</span>
+                        </div>
+                    </div>
+
+                    <!-- Bias Breakdown by Strategy Horizon -->
+                    <div class="grid grid-cols-4 gap-1.5 text-center">
+                        <button onclick="openMarketPage('FOREX', 'Scalping')" class="bg-space-950/60 hover:border-white/35 rounded-xl p-2 border border-white/10 transition">
+                            <p class="text-[9px] text-slate-400 uppercase font-semibold">Scalping</p>
+                            <p id="bias-scalping" class="font-display font-bold text-[10px] sem-profit mt-0.5">LONG 74%</p>
+                        </button>
+                        <button onclick="openMarketPage('INDIAN', 'Intraday')" class="bg-space-950/60 hover:border-white/35 rounded-xl p-2 border border-white/10 transition">
+                            <p class="text-[9px] text-slate-400 uppercase font-semibold">Intraday</p>
+                            <p id="bias-intraday" class="font-display font-bold text-[10px] sem-profit mt-0.5">BUY DIP</p>
+                        </button>
+                        <button onclick="openMarketPage('FOREX', 'Swing')" class="bg-space-950/60 hover:border-white/35 rounded-xl p-2 border border-white/10 transition">
+                            <p class="text-[9px] text-slate-400 uppercase font-semibold">Swing</p>
+                            <p id="bias-swing" class="font-display font-bold text-[10px] sem-warn mt-0.5">BULLISH</p>
+                        </button>
+                        <button onclick="openMarketPage('INDIAN', 'Positional')" class="bg-space-950/60 hover:border-white/35 rounded-xl p-2 border border-white/10 transition">
+                            <p class="text-[9px] text-slate-400 uppercase font-semibold">Positional</p>
+                            <p id="bias-positional" class="font-display font-bold text-[10px] sem-warn mt-0.5">ACCUM.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BOT PERFORMANCE & RECENT TRANSACTION HISTORY ON DASHBOARD -->
+                <div class="glass-card rounded-2xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-xs sm:text-sm text-white">Bot Performance & Transaction History</h3>
+                                <p class="text-[10px] text-slate-400">Strategy efficiency & recent verified execution fills</p>
+                            </div>
+                        </div>
+                        <button onclick="switchTab('history')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 text-[10px] font-display font-bold transition active:scale-95">
+                            Full Ledger →
+                        </button>
+                    </div>
+
+                    <!-- Strategy Performance Leaderboard Strip -->
+                    <div id="dash-strategy-perf-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+
+                    <!-- Recent Transaction History Rows -->
+                    <div class="pt-2 border-t border-white/10 space-y-1.5">
+                        <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
+                            <span>Recent Bot Transactions</span>
+                            <span id="dash-tx-count" class="font-mono">3 Fills</span>
+                        </div>
+                        <div id="dash-recent-history" class="space-y-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- LIVE ACTIVE BOTS MONITOR ON DASHBOARD -->
+                <div class="glass-card rounded-2xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="radio" class="w-4 h-4 text-white"></i>
+                            <div>
+                                <h3 class="font-display font-bold text-xs sm:text-sm text-white">Live Deployed AI Bots</h3>
+                                <p class="text-[10px] text-slate-400">Tap any bot to inspect behavior, edit risk, or run signal</p>
+                            </div>
+                        </div>
+                        <button onclick="openBuilderModal()" class="px-2.5 py-1 rounded-lg bg-white text-black font-display font-bold text-[10px] flex items-center gap-1 transition active:scale-95">
+                            <i data-lucide="plus" class="w-3 h-3"></i> Build Bot
+                        </button>
+                    </div>
+                    <div id="dashboard-active-bots" class="space-y-2"></div>
+                </div>
+
+                <!-- LIVE ASSET PULSE MONITOR (Gold, NIFTY 50, BANK NIFTY Movement & Active Bot Alignment) -->
+                <div class="glass-card rounded-2xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="activity" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-xs sm:text-sm text-white">Live Asset Pulse & Bot Alignment</h3>
+                                <p class="text-[10px] text-slate-400">Real-time Gold, NIFTY & BANKNIFTY trend telemetry</p>
+                            </div>
+                        </div>
+                        <button onclick="pulseLiveAssetFeed()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-[10px] font-mono font-bold flex items-center gap-1 transition active:scale-95">
+                            <i data-lucide="refresh-cw" class="w-3 h-3"></i> Tick
+                        </button>
+                    </div>
+
+                    <div id="asset-pulse-list" class="space-y-2"></div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 2: DEDICATED MARKET WORKSPACE PAGE (INDIAN OR FOREX) ==================== -->
+            <section id="tab-market-page" class="hidden space-y-3.5">
+                <!-- Back Header & Market Switcher -->
+                <div class="glass-card rounded-2xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <button onclick="switchTab('dashboard')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold flex items-center gap-1.5 border border-white/15 transition active:scale-95">
+                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Dashboard
+                        </button>
+
+                        <div class="flex items-center gap-1 bg-space-950/80 p-1 rounded-xl border border-white/15 text-[11px]">
+                            <button onclick="openMarketPage('INDIAN', state.marketHorizon)" id="mp-switch-indian" class="px-3 py-1 rounded-lg bg-white text-black font-bold transition">Indian Market</button>
+                            <button onclick="openMarketPage('FOREX', state.marketHorizon)" id="mp-switch-forex" class="px-3 py-1 rounded-lg text-slate-400 hover:text-white transition">Forex Market</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h2 id="mp-title" class="font-display font-bold text-base sm:text-lg text-white">Indian Market Algo Bots</h2>
+                            <p id="mp-subtitle" class="text-[11px] text-slate-400">NSE / BSE • NIFTY, BANKNIFTY & Equities • Autonomous Execution</p>
+                        </div>
+                        <button onclick="openBuilderModal(state.activeMarketPage)" class="px-3 py-1.5 rounded-xl bg-white text-black font-display font-bold text-xs flex items-center gap-1 shrink-0 transition active:scale-95">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> New Bot
+                        </button>
+                    </div>
+
+                    <!-- Live Market Ticker Strip -->
+                    <div id="mp-ticker-strip" class="grid grid-cols-3 gap-2 text-center"></div>
+
+                    <!-- 5 Horizon Filter Pills -->
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                        <button onclick="setMarketHorizon('ALL')" data-mh="ALL" class="mh-pill px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white text-black shrink-0 transition">All Horizons</button>
+                        <button onclick="setMarketHorizon('Scalping')" data-mh="Scalping" class="mh-pill px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 text-slate-300 border border-white/10 shrink-0 transition">Scalping</button>
+                        <button onclick="setMarketHorizon('Intraday')" data-mh="Intraday" class="mh-pill px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 text-slate-300 border border-white/10 shrink-0 transition">Intraday</button>
+                        <button onclick="setMarketHorizon('Swing')" data-mh="Swing" class="mh-pill px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 text-slate-300 border border-white/10 shrink-0 transition">Swing</button>
+                        <button onclick="setMarketHorizon('Positional')" data-mh="Positional" class="mh-pill px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 text-slate-300 border border-white/10 shrink-0 transition">Positional</button>
+                        <button onclick="setMarketHorizon('Long Term')" data-mh="Long Term" class="mh-pill px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 text-slate-300 border border-white/10 shrink-0 transition">Long Term</button>
+                    </div>
+                </div>
+
+                <!-- Market Bots List (With Start/Run, Behavior, Details, Edit, Risk) -->
+                <div id="mp-bots-list" class="space-y-3"></div>
+            </section>
+
+            <!-- ==================== VIEW 3: ALL BOTS & STRATEGY STUDIO ==================== -->
+            <section id="tab-bots" class="hidden space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-display font-bold text-base text-white">Strategy Studio & Bots</h2>
+                        <p class="text-xs text-slate-400">Build, customize, start & execute AI bots</p>
+                    </div>
+                    <button onclick="openBuilderModal()" class="px-3 py-1.5 rounded-xl bg-white text-black font-display font-bold text-xs flex items-center gap-1.5 transition active:scale-95">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Create Strategy
+                    </button>
+                </div>
+
+                <div id="bots-list" class="space-y-3"></div>
+            </section>
+
+            <!-- ==================== VIEW 4: HISTORY & ACCOUNT LEDGER (Inspired by Reference) ==================== -->
+            <section id="tab-history" class="hidden space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <h2 class="font-display font-bold text-base text-white">HISTORY</h2>
+                        <span class="px-2 py-0.5 rounded-md bg-white/10 text-slate-300 text-[10px] font-semibold">Positions</span>
+                    </div>
+                    <div class="flex items-center gap-1 bg-space-950/70 p-1 rounded-xl border border-white/10 text-[11px]">
+                        <button onclick="setHistoryFilter('ALL')" id="hist-filter-all" class="px-2.5 py-1 rounded-lg bg-white text-black font-bold transition">All</button>
+                        <button onclick="setHistoryFilter('INDIAN')" id="hist-filter-indian" class="px-2.5 py-1 rounded-lg text-slate-300 transition">Indian</button>
+                        <button onclick="setHistoryFilter('FOREX')" id="hist-filter-forex" class="px-2.5 py-1 rounded-lg text-slate-300 transition">Forex</button>
+                    </div>
+                </div>
+
+                <!-- Execution Fill Rows -->
+                <div id="history-list" class="space-y-2"></div>
+
+                <!-- Account Ledger Summary Card (Matching Reference Footer) -->
+                <div class="glass-card rounded-2xl p-3.5 space-y-2 text-xs border border-white/15">
+                    <div class="flex justify-between text-slate-400">
+                        <span>Deposit</span>
+                        <span id="ledger-deposit" class="font-mono font-semibold text-white">$1,000.00</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>Withdrawal</span>
+                        <span class="font-mono font-semibold text-white">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>Bot Net Profit</span>
+                        <span id="ledger-profit" class="font-mono font-semibold text-white">+$42.50</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>Swap / Commission</span>
+                        <span class="font-mono font-semibold text-white">$0.00</span>
+                    </div>
+                    <div class="flex justify-between pt-2 border-t border-white/15 text-sm font-display font-bold text-white">
+                        <span>Balance</span>
+                        <span id="ledger-balance" class="font-mono">$1,042.50</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 5: BOT MARKETPLACE (Subscription Strategy Store) ==================== -->
+            <section id="tab-marketplace" class="hidden space-y-4">
+                <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="px-2 py-0.5 rounded bg-white text-black text-[9px] font-bold uppercase">Marketplace</span>
+                            <span class="text-[10px] text-slate-400 font-mono">30-Day Multi-Account License</span>
+                        </div>
+                        <h2 class="font-display font-bold text-base sm:text-lg text-white mt-1">AI Bot Marketplace</h2>
+                        <p class="text-[11px] text-slate-400">Subscribe & deploy institutional algo strategies to your workspace</p>
+                    </div>
+                    <button onclick="openBuilderModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-display font-bold text-[11px] shrink-0 transition active:scale-95">
+                        + Custom Bot
+                    </button>
+                </div>
+
+                <!-- Marketplace Filter Pills -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                    <button onclick="setMarketplaceFilter('ALL')" data-mk="ALL" class="mk-pill px-3 py-1 rounded-lg text-[11px] font-bold bg-white text-black shrink-0 transition">All Strategies</button>
+                    <button onclick="setMarketplaceFilter('FOREX')" data-mk="FOREX" class="mk-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-300 border border-white/10 shrink-0 transition">Forex & Gold</button>
+                    <button onclick="setMarketplaceFilter('INDIAN')" data-mk="INDIAN" class="mk-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-300 border border-white/10 shrink-0 transition">Indian NSE/BSE</button>
+                    <button onclick="setMarketplaceFilter('SUBSCRIBED')" data-mk="SUBSCRIBED" class="mk-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-300 border border-white/10 shrink-0 transition">Subscribed</button>
+                </div>
+
+                <!-- Subscription Cards Container -->
+                <div id="marketplace-list" class="space-y-4"></div>
+            </section>
+
+            <!-- ==================== VIEW 6: MORE & ECOSYSTEM HUB (Inspired by Reference) ==================== -->
+            <section id="tab-more" class="hidden space-y-4">
+                <!-- Featured Bot Trading & Marketplace Banner -->
+                <div onclick="switchTab('marketplace')" class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-white/40 transition active:scale-[0.99]">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/25 flex items-center justify-center shrink-0">
+                            <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <h3 class="font-display font-bold text-sm text-white">Bot Trading</h3>
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-white"></i>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Automated strategies • Bot Marketplace</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+                </div>
+
+                <!-- INVEST Section -->
+                <div class="space-y-2">
+                    <p class="text-[10px] font-bold tracking-widest uppercase text-slate-400 px-1">Invest</p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="showToast('Copy Trading Hub: Syncing top master signals...')" class="glass-card rounded-2xl p-3 flex items-center gap-2.5 text-left hover:border-white/35 transition active:scale-95">
+                            <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+                                <i data-lucide="copy" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <span class="font-display font-bold text-xs text-white">Copy Trading</span>
+                        </button>
+                        <button onclick="showToast('PAMM Allocation Pool: Ready for demo allocation')" class="glass-card rounded-2xl p-3 flex items-center gap-2.5 text-left hover:border-white/35 transition active:scale-95">
+                            <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+                                <i data-lucide="layout-grid" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <span class="font-display font-bold text-xs text-white">PAMM</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TOOLS Section -->
+                <div class="space-y-2">
+                    <p class="text-[10px] font-bold tracking-widest uppercase text-slate-400 px-1">Tools</p>
+                    <div class="glass-card rounded-2xl divide-y divide-white/10">
+                        <button onclick="openMarketPage('FOREX', 'ALL')" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+                                    <i data-lucide="trending-up" class="w-4 h-4 text-white"></i>
+                                </div>
+                                <span class="font-display font-bold text-xs text-white">Market Analysis & Quotes</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                        </button>
+                        <button onclick="openBuilderModal()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-white"></i>
+                                </div>
+                                <span class="font-display font-bold text-xs text-white">Custom Strategy Studio</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MANAGE Section -->
+                <div class="space-y-2">
+                    <p class="text-[10px] font-bold tracking-widest uppercase text-slate-400 px-1">Manage</p>
+                    <div class="glass-card rounded-2xl divide-y divide-white/10">
+                        <button onclick="switchTab('risk')" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+                                    <i data-lucide="shield-check" class="w-4 h-4 text-white"></i>
+                                </div>
+                                <span class="font-display font-bold text-xs text-white">Global Risk & Kill Switch Rules</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                        </button>
+                        <button onclick="resetDemoAccount()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+                                    <i data-lucide="wallet" class="w-4 h-4 text-white"></i>
+                                </div>
+                                <span class="font-display font-bold text-xs text-white">Demo Account & Reset ($1,000)</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 7: GLOBAL RISK MANAGEMENT ==================== -->
+            <section id="tab-risk" class="hidden space-y-4">
+                <div class="glass-card rounded-2xl p-4 space-y-4">
+                    <div>
+                        <h2 class="font-display font-bold text-base text-white">Global Capital Protection & Risk Rules</h2>
+                        <p class="text-xs text-slate-400">Account-wide circuit breakers across all bots</p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5">
+                            <span class="text-slate-300 font-medium">Max Daily Loss Limit</span>
+                            <span id="risk-daily-val" class="text-white font-bold">$25</span>
+                        </div>
+                        <input id="risk-daily-slider" type="range" min="10" max="150" step="5" value="25" oninput="updateRiskSettings()" class="w-full">
+                        <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                            <span>$10</span>
+                            <span>$150</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5">
+                            <span class="text-slate-300 font-medium">Max Consecutive Losses (Auto-Pause)</span>
+                            <span id="risk-consec-val" class="text-white font-bold">2 Trades</span>
+                        </div>
+                        <input id="risk-consec-slider" type="range" min="1" max="5" step="1" value="2" oninput="updateRiskSettings()" class="w-full">
+                        <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                            <span>1 Trade</span>
+                            <span>5 Trades</span>
+                        </div>
+                    </div>
+
+                    <button onclick="resetDemoAccount()" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-white transition active:scale-[0.99]">
+                        Reset Demo Balance to $1,000.00
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ==================== BOT INSPECTOR, BEHAVIOR & RISK EDITOR MODAL ==================== -->
+        <div id="bot-inspector-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="glass-card w-full max-w-md rounded-t-3xl sm:rounded-2xl p-4 sm:p-5 space-y-4 max-h-[90vh] overflow-y-auto border border-white/25">
+                <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-3">
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="insp-market-badge" class="text-[10px] px-2 py-0.5 rounded bg-white text-black font-bold">INDIAN</span>
+                            <span id="insp-horizon-badge" class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-white font-mono">Scalping</span>
+                            <span id="insp-status-badge" class="text-[10px] px-2 py-0.5 rounded bg-white/15 text-white font-bold">RUNNING</span>
+                        </div>
+                        <h3 id="insp-bot-name" class="font-display font-bold text-base sm:text-lg text-white mt-1.5">Bot Name</h3>
+                    </div>
+                    <button onclick="closeInspectorModal()" class="p-1.5 rounded-xl bg-white/10 text-white hover:bg-white/20">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Live Bot Behavior & Telemetry Box -->
+                <div class="bg-space-950/80 rounded-xl p-3 border border-white/10 space-y-2">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="text-slate-400 font-medium flex items-center gap-1.5">
+                            <i data-lucide="cpu" class="w-3.5 h-3.5 text-white"></i> Live Execution Behavior
+                        </span>
+                        <span id="insp-behavior-state" class="font-mono text-white font-bold">SCANNING ORDERFLOW</span>
+                    </div>
+                    <p id="insp-behavior-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+                    <div class="grid grid-cols-3 gap-2 pt-1 text-center text-[10px]">
+                        <div class="bg-white/5 rounded-lg p-1.5">
+                            <span class="text-slate-400 block">Win Rate</span>
+                            <strong id="insp-winrate" class="text-white text-xs">65%</strong>
+                        </div>
+                        <div class="bg-white/5 rounded-lg p-1.5">
+                            <span class="text-slate-400 block">Net PnL</span>
+                            <strong id="insp-pnl" class="text-white text-xs">+$14.00</strong>
+                        </div>
+                        <div class="bg-white/5 rounded-lg p-1.5">
+                            <span class="text-slate-400 block">Target R:R</span>
+                            <strong id="insp-rr-display" class="text-white text-xs">1 : 1.5</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edit Strategy & Bot Risk Management Form -->
+                <div class="space-y-3">
+                    <p class="text-xs font-display font-bold text-white uppercase tracking-wider">Edit Strategy & Bot Risk Management</p>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Strategy Name</label>
+                            <input id="edit-bot-name" type="text" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Horizon / Style</label>
+                            <select id="edit-bot-horizon" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                                <option value="Scalping">Scalping</option>
+                                <option value="Intraday">Intraday</option>
+                                <option value="Swing">Swing</option>
+                                <option value="Positional">Positional</option>
+                                <option value="Long Term">Long Term</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Timeframe</label>
+                            <input id="edit-bot-tf" type="text" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Risk / Trade ($)</label>
+                            <input id="edit-bot-risk" type="number" min="1" max="500" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Reward Ratio</label>
+                            <select id="edit-bot-rr" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                                <option value="1:1.5">1 : 1.5</option>
+                                <option value="1:2.0">1 : 2.0</option>
+                                <option value="1:2.5">1 : 2.5</option>
+                                <option value="1:3.0">1 : 3.0</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Stop Loss Mode</label>
+                            <select id="edit-bot-sl" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                                <option value="ATR Dynamic Trailing">ATR Dynamic Trailing</option>
+                                <option value="Fixed Structure SL">Fixed Structure SL</option>
+                                <option value="Break-Even Auto Lock">Break-Even Auto Lock</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Max Daily Trades</label>
+                            <input id="edit-bot-maxtrades" type="number" min="1" max="50" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] text-slate-400 block mb-1">Entry & Filter Rules</label>
+                        <textarea id="edit-bot-logic" rows="2" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white"></textarea>
+                    </div>
+                </div>
+
+                <!-- Action Footer: Save, Start/Stop, Easy Play Run -->
+                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10">
+                    <button onclick="saveBotEdits()" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-display font-bold text-xs border border-white/20 transition active:scale-95">
+                        Save Edits
+                    </button>
+                    <button onclick="toggleInspectedBot()" id="insp-toggle-btn" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-display font-bold text-xs border border-white/20 transition active:scale-95">
+                        Start Bot
+                    </button>
+                    <button onclick="runInspectedBotNow()" class="py-2.5 rounded-xl bg-white text-black font-display font-bold text-xs flex items-center justify-center gap-1 transition active:scale-95">
+                        <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Easy Run
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== CREATE & IMPLEMENT NEW STRATEGY MODAL ==================== -->
+        <div id="builder-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="glass-card w-full max-w-md rounded-t-3xl sm:rounded-2xl p-4 sm:p-5 space-y-4 border border-white/25">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                    <div>
+                        <h3 class="font-display font-bold text-base text-white">Build & Deploy AI Strategy Bot</h3>
+                        <p class="text-[11px] text-slate-400">Configure rules, risk guard & deploy live</p>
+                    </div>
+                    <button onclick="closeBuilderModal()" class="p-1.5 rounded-xl bg-white/10 text-white hover:bg-white/20">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="text-[10px] text-slate-400 block mb-1">Bot / Strategy Name</label>
+                        <input id="new-bot-name" type="text" placeholder="e.g., NIFTY VWAP Reversal Pro" class="w-full px-3 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Market</label>
+                            <select id="new-bot-market" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                                <option value="INDIAN">Indian Market (NSE/BSE)</option>
+                                <option value="FOREX">Forex & Gold (FX)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Trading Style</label>
+                            <select id="new-bot-horizon" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                                <option value="Scalping">Scalping</option>
+                                <option value="Intraday">Intraday</option>
+                                <option value="Swing">Swing</option>
+                                <option value="Positional">Positional</option>
+                                <option value="Long Term">Long Term</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Timeframe</label>
+                            <input id="new-bot-tf" type="text" value="5m" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Risk / Trade ($)</label>
+                            <input id="new-bot-risk" type="number" value="10" min="1" max="500" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Target R:R</label>
+                            <select id="new-bot-rr" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                                <option value="1:1.5">1 : 1.5</option>
+                                <option value="1:2.0">1 : 2.0</option>
+                                <option value="1:3.0">1 : 3.0</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] text-slate-400 block mb-1">Execution Logic & Indicators</label>
+                        <textarea id="new-bot-logic" rows="2" placeholder="EMA 9/21 crossover + RSI > 55 + Volume confirmation" class="w-full px-3 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white"></textarea>
+                    </div>
+                </div>
+
+                <button onclick="createAndImplementBot()" class="w-full py-3 rounded-xl bg-white text-black font-display font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                    <i data-lucide="rocket" class="w-4 h-4"></i> Implement & Start Bot Now
+                </button>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION BAR -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md sm:max-w-lg md:max-w-xl z-30 glass-card border-t border-white/15 px-2 py-2 grid grid-cols-5 gap-1">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="flex flex-col items-center py-1.5 rounded-xl text-white bg-white/10 transition">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                <span class="text-[10px] font-semibold mt-1">Dashboard</span>
+            </button>
+            <button onclick="openMarketPage('INDIAN', 'ALL')" id="nav-indian" class="flex flex-col items-center py-1.5 rounded-xl text-slate-400 hover:text-white transition">
+                <i data-lucide="landmark" class="w-4 h-4"></i>
+                <span class="text-[10px] font-semibold mt-1">Indian</span>
+            </button>
+            <button onclick="openMarketPage('FOREX', 'ALL')" id="nav-forex" class="flex flex-col items-center py-1.5 rounded-xl text-slate-400 hover:text-white transition">
+                <i data-lucide="globe-2" class="w-4 h-4"></i>
+                <span class="text-[10px] font-semibold mt-1">Forex</span>
+            </button>
+            <button onclick="switchTab('history')" id="nav-history" class="flex flex-col items-center py-1.5 rounded-xl text-slate-400 hover:text-white transition">
+                <i data-lucide="history" class="w-4 h-4"></i>
+                <span class="text-[10px] font-semibold mt-1">History</span>
+            </button>
+            <button onclick="switchTab('more')" id="nav-more" class="flex flex-col items-center py-1.5 rounded-xl text-slate-400 hover:text-white transition">
+                <i data-lucide="menu" class="w-4 h-4"></i>
+                <span class="text-[10px] font-semibold mt-1">More</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        // Central Application State with Complete Indian & Forex Algo Bots
+        const state = {
+            usdToInr: 84.0,
+            indianCurrency: 'INR', // 'INR' (₹) or 'USD' ($) toggle for Indian Market
+            equityView: 'ALL',     // 'ALL' ($), 'INR' (₹ Indian Curve), 'USD' ($ Forex Curve)
+            balance: 1087.50,
+            initialBalance: 1000.00,
+            todayPnl: 87.50,
+            inrCapital: 85000.00,
+            usdCapital: 1000.00,
+            winCount: 9,
+            totalTrades: 14,
+            dailyLossUsed: 0,
+            maxDailyLoss: 25,
+            consecLosses: 0,
+            maxConsecLosses: 2,
+            killActive: false,
+            killReason: 'All bot executions halted for capital protection.',
+            demoRunning: false,
+            demoTimer: null,
+            activeTab: 'dashboard',
+            activeMarketPage: 'INDIAN',
+            marketHorizon: 'ALL',
+            historyFilter: 'ALL',
+            marketplaceFilter: 'ALL',
+            inspectedBotId: null,
+            curvePoints: [55, 50, 58, 40, 35, 22, 18, 8],
+            inrCurvePoints: [58, 52, 49, 44, 38, 29, 21, 12],
+            usdCurvePoints: [52, 54, 46, 39, 32, 25, 16, 9],
+            marketplaceBots: [
+                {
+                    id: 'mkt-rsi-rev',
+                    name: 'Mean Reversion (RSI)',
+                    tagline: 'Fades overbought and oversold RSI extremes.',
+                    tag: 'RSI Reversal',
+                    riskLevel: 'Medium risk',
+                    badge: 'Popular',
+                    market: 'FOREX',
+                    horizon: 'Intraday',
+                    timeframe: '15m',
+                    rr: '1:1.5',
+                    price: '$19.00',
+                    desc: 'Buys when RSI recovers from oversold and sells when it drops back from overbought. Works on any liquid instrument.',
+                    subscribed: false,
+                    artType: 'rsi'
+                },
+                {
+                    id: 'mkt-donchian',
+                    name: 'Donchian Breakout',
+                    tagline: 'Trades new highs and lows over a rolling channel.',
+                    tag: 'Donchian Breakout',
+                    riskLevel: 'High risk',
+                    badge: 'High risk',
+                    market: 'FOREX',
+                    horizon: 'Swing',
+                    timeframe: '1H',
+                    rr: '1:2.0',
+                    price: '$29.00',
+                    desc: 'Enters long on a break above the N-bar high and short on a break below the N-bar low. Works on any liquid instrument.',
+                    subscribed: false,
+                    artType: 'donchian'
+                },
+                {
+                    id: 'mkt-bollinger',
+                    name: 'Bollinger Squeeze',
+                    tagline: 'Buys the lower band and sells the upper band.',
+                    tag: 'Bollinger Squeeze',
+                    riskLevel: 'Medium risk',
+                    badge: 'New',
+                    market: 'FOREX',
+                    horizon: 'Scalping',
+                    timeframe: '5m',
+                    rr: '1:1.5',
+                    price: '$22.00',
+                    desc: 'Enters when price recovers from touching the lower Bollinger band and exits/reverses on the upper band.',
+                    subscribed: false,
+                    artType: 'bollinger'
+                },
+                {
+                    id: 'mkt-momentum',
+                    name: 'Momentum Breakout Pro',
+                    tagline: 'Rides strong short-term institutional momentum bursts.',
+                    tag: 'Momentum Surge',
+                    riskLevel: 'High risk',
+                    badge: 'Trending',
+                    market: 'INDIAN',
+                    horizon: 'Intraday',
+                    timeframe: '5m',
+                    rr: '1:2.0',
+                    price: '$25.00',
+                    desc: 'Detects opening range expansion and volume surges across NIFTY, BANKNIFTY, and top liquid F&O stocks.',
+                    subscribed: false,
+                    artType: 'momentum'
+                }
+            ],
+            tickers: {
+                INDIAN: [
+                    { symbol: 'NIFTY 50', price: '24,185.40', change: '+0.64%' },
+                    { symbol: 'BANKNIFTY', price: '51,920.15', change: '+0.42%' },
+                    { symbol: 'INDIA VIX', price: '13.48', change: '-3.10%' }
+                ],
+                FOREX: [
+                    { symbol: 'XAU/USD', price: '2,742.80', change: '+0.85%' },
+                    { symbol: 'EUR/USD', price: '1.0842', change: '+0.21%' },
+                    { symbol: 'GBP/USD', price: '1.2935', change: '-0.14%' }
+                ]
+            },
+            bots: [
+                // INDIAN MARKET BOTS (5 Horizons)
+                {
+                    id: 'ind-scalp',
+                    name: 'NIFTY Opening Orderflow Scalp',
+                    market: 'INDIAN',
+                    horizon: 'Scalping',
+                    timeframe: '1m / 3m',
+                    rr: '1:1.5',
+                    riskPerTrade: 10,
+                    slMode: 'ATR Dynamic Trailing',
+                    maxDailyTrades: 12,
+                    winRate: '65%',
+                    active: true,
+                    pnl: 14.00,
+                    behaviorState: 'ACTIVE • SCANNING VWAP',
+                    behaviorDesc: 'Monitors 09:15–11:30 IST institutional orderflow, executes micro-pullbacks on EMA 9/21 with automatic break-even lock at +1R.',
+                    logic: 'EMA 9/21 micro-pullback + VWAP volume spike'
+                },
+                {
+                    id: 'ind-intra',
+                    name: 'BANKNIFTY CPR & SuperTrend Bot',
+                    market: 'INDIAN',
+                    horizon: 'Intraday',
+                    timeframe: '5m',
+                    rr: '1:1.5',
+                    riskPerTrade: 10,
+                    slMode: 'Fixed Structure SL',
+                    maxDailyTrades: 6,
+                    winRate: '64%',
+                    active: true,
+                    pnl: 12.50,
+                    behaviorState: 'ACTIVE • TRACKING CPR',
+                    behaviorDesc: 'Waits for narrow Central Pivot Range breakout confirmed by RSI(14) > 58 and trails stop loss under prior 5m swing candle.',
+                    logic: 'Central Pivot Range breakout + RSI(14) momentum filter'
+                },
+                {
+                    id: 'ind-swing',
+                    name: 'NSE High-Beta Liquidity Swing',
+                    market: 'INDIAN',
+                    horizon: 'Swing',
+                    timeframe: '1H / 4H',
+                    rr: '1:2.0',
+                    riskPerTrade: 15,
+                    slMode: 'Break-Even Auto Lock',
+                    maxDailyTrades: 3,
+                    winRate: '67%',
+                    active: false,
+                    pnl: 9.00,
+                    behaviorState: 'STANDBY • AWAITING START',
+                    behaviorDesc: 'Identifies equal-high/low stop hunts on NSE F&O leaders and enters on 1H displacement candle with multi-day hold.',
+                    logic: 'Equal-high liquidity sweep + EMA 50 trend continuation'
+                },
+                {
+                    id: 'ind-pos',
+                    name: 'Index Futures Multi-Day Structure',
+                    market: 'INDIAN',
+                    horizon: 'Positional',
+                    timeframe: '1D',
+                    rr: '1:2.5',
+                    riskPerTrade: 20,
+                    slMode: 'ATR Dynamic Trailing',
+                    maxDailyTrades: 2,
+                    winRate: '62%',
+                    active: false,
+                    pnl: 4.50,
+                    behaviorState: 'STANDBY • AWAITING START',
+                    behaviorDesc: 'Captures weekly expiry positional trends using Daily Market Structure Shift and 1.5x ATR volatility buffer.',
+                    logic: 'Weekly structure shift + ATR volatility stop guard'
+                },
+                {
+                    id: 'ind-lt',
+                    name: 'Money Earth Core Equity Accumulator',
+                    market: 'INDIAN',
+                    horizon: 'Long Term',
+                    timeframe: '1W',
+                    rr: '1:3.0',
+                    riskPerTrade: 25,
+                    slMode: 'Fixed Structure SL',
+                    maxDailyTrades: 1,
+                    winRate: '71%',
+                    active: false,
+                    pnl: 2.50,
+                    behaviorState: 'STANDBY • AWAITING START',
+                    behaviorDesc: 'Allocates capital on weekly pullbacks above 200-SMA during low India VIX macro regimes.',
+                    logic: 'Macro trend regime + 200-SMA institutional accumulation'
+                },
+
+                // FOREX MARKET BOTS (5 Horizons)
+                {
+                    id: 'fx-scalp',
+                    name: 'XAU/USD London Liquidity Scalp',
+                    market: 'FOREX',
+                    horizon: 'Scalping',
+                    timeframe: '1m / 5m',
+                    rr: '1:1.5',
+                    riskPerTrade: 10,
+                    slMode: 'ATR Dynamic Trailing',
+                    maxDailyTrades: 10,
+                    winRate: '66%',
+                    active: true,
+                    pnl: 18.00,
+                    behaviorState: 'ACTIVE • LONDON SESSION',
+                    behaviorDesc: 'Sweeps Asian session highs/lows on Gold during London open and executes 1:1.5 R:R mean-reversion entries with spread guard.',
+                    logic: 'Session high/low sweep + EMA 20 rejection with 1:1.5 TP'
+                },
+                {
+                    id: 'fx-intra',
+                    name: 'EUR/USD NY Overlap Trend Bot',
+                    market: 'FOREX',
+                    horizon: 'Intraday',
+                    timeframe: '15m',
+                    rr: '1:1.5',
+                    riskPerTrade: 10,
+                    slMode: 'Break-Even Auto Lock',
+                    maxDailyTrades: 5,
+                    winRate: '63%',
+                    active: true,
+                    pnl: 11.50,
+                    behaviorState: 'ACTIVE • NY OVERLAP',
+                    behaviorDesc: 'Trades high-liquidity 13:00–17:00 UTC window on EUR/USD pullbacks to 50-RSI and 21-EMA dynamic support.',
+                    logic: '13:00-17:00 UTC overlap + RSI 50-level trend bounce'
+                },
+                {
+                    id: 'fx-swing',
+                    name: 'GBP/USD H4 Market Structure Swing',
+                    market: 'FOREX',
+                    horizon: 'Swing',
+                    timeframe: '4H',
+                    rr: '1:2.0',
+                    riskPerTrade: 15,
+                    slMode: 'ATR Dynamic Trailing',
+                    maxDailyTrades: 3,
+                    winRate: '65%',
+                    active: false,
+                    pnl: 7.00,
+                    behaviorState: 'STANDBY • AWAITING START',
+                    behaviorDesc: 'Executes 4H Break-of-Structure retests with automatic high-impact news blackout protection.',
+                    logic: 'Break of structure pullback + ATR(14) dynamic stop'
+                },
+                {
+                    id: 'fx-pos',
+                    name: 'Gold & Majors Carry + Trend Pos.',
+                    market: 'FOREX',
+                    horizon: 'Positional',
+                    timeframe: '1D',
+                    rr: '1:2.5',
+                    riskPerTrade: 20,
+                    slMode: 'Fixed Structure SL',
+                    maxDailyTrades: 2,
+                    winRate: '64%',
+                    active: false,
+                    pnl: 5.00,
+                    behaviorState: 'STANDBY • AWAITING START',
+                    behaviorDesc: 'Holds multi-day directional trends aligned with DXY macro bias and daily EMA 21/55 alignment.',
+                    logic: 'Daily EMA 21/55 alignment + spread & news filter'
+                },
+                {
+                    id: 'fx-lt',
+                    name: 'Global Macro Reserve Cycle Bot',
+                    market: 'FOREX',
+                    horizon: 'Long Term',
+                    timeframe: '1W',
+                    rr: '1:3.0',
+                    riskPerTrade: 25,
+                    slMode: 'ATR Dynamic Trailing',
+                    maxDailyTrades: 1,
+                    winRate: '69%',
+                    active: false,
+                    pnl: 3.50,
+                    behaviorState: 'STANDBY • AWAITING START',
+                    behaviorDesc: 'Captures central bank interest-rate cycle trends across XAU/USD and G7 pairs with strict drawdown cap.',
+                    logic: 'Multi-month macro trend regime + strict drawdown cap'
+                }
+            ],
+            logs: [
+                { id: 1, bot: 'XAU/USD London Liquidity Scalp', symbol: 'XAU/USD', lot: '0.10', entry: '$2,738.50', exit: '$2,742.80', market: 'FOREX', side: 'buy', pnlUsd: 15.00, pnl: '+$15.00', time: '2026-11-28, 16:42:10' },
+                { id: 2, bot: 'BANKNIFTY CPR & SuperTrend Bot', symbol: 'BANKNIFTY', lot: '1 Lot', entry: '₹51,890.00', exit: '₹51,920.15', market: 'INDIAN', side: 'sell', pnlUsd: 12.50, pnl: '+₹1,050.00', time: '2026-11-28, 15:18:45' },
+                { id: 3, bot: 'EUR/USD NY Overlap Trend Bot', symbol: 'EUR/USD', lot: '0.15', entry: '$1.0829', exit: '$1.0842', market: 'FOREX', side: 'buy', pnlUsd: 15.00, pnl: '+$15.00', time: '2026-11-28, 14:05:19' }
+            ]
+        };
+
+        // Format currency cleanly for Indian (₹ INR or $ USD toggle) and Forex ($ USD)
+        function formatMarketMoney(usdAmount, market, signed = true) {
+            const useInr = market === 'INDIAN' && state.indianCurrency === 'INR';
+            const val = useInr ? usdAmount * state.usdToInr : usdAmount;
+            const sym = useInr ? '₹' : '$';
+            const prefix = signed ? (val >= 0 ? '+' : '-') : (val < 0 ? '-' : '');
+            return `${prefix}${sym}${Math.abs(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        // Toast Notification Helper
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const colorClass = type === 'danger'
+                ? 'bg-neutral-950 sem-loss-badge border'
+                : (type === 'warn' ? 'bg-neutral-950 sem-warn-badge border' : 'bg-space-800/95 text-white border-white/25');
+            toast.className = `px-3.5 py-2.5 rounded-xl border text-xs font-medium shadow-2xl flex items-center justify-between gap-2 ${colorClass}`;
+            toast.innerHTML = `<span>${msg}</span><span class="w-1.5 h-1.5 rounded-full ${type === 'danger' ? 'bg-rose-400' : (type === 'warn' ? 'bg-amber-400' : 'bg-emerald-500')} shrink-0"></span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 2800);
+        }
+
+        // Black & White Theme Toggle (Dark Mode / Light Mode)
+        function toggleAppTheme() {
+            document.documentElement.classList.toggle('light-theme');
+            const isLight = document.documentElement.classList.contains('light-theme');
+            const icon = document.getElementById('theme-icon');
+            if (icon) {
+                icon.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
+            }
+            if (window.lucide) lucide.createIcons();
+            showToast(`Switched to ${isLight ? 'Light Monochrome' : 'Dark Monochrome'} theme`);
+        }
+
+        // Top-Right Three-Dot Corner Menu Controls
+        function toggleCornerMenu() {
+            const menu = document.getElementById('corner-menu-dropdown');
+            if (menu) {
+                menu.classList.toggle('hidden');
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+
+        function closeCornerMenu() {
+            const menu = document.getElementById('corner-menu-dropdown');
+            if (menu) menu.classList.add('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const btn = document.getElementById('corner-menu-btn');
+            const menu = document.getElementById('corner-menu-dropdown');
+            if (btn && menu && !btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        // Unified Navigation Tab Switcher
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+            const allTabs = ['dashboard', 'market-page', 'bots', 'history', 'marketplace', 'more', 'risk'];
+            allTabs.forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                if (el) el.classList.toggle('hidden', t !== tabName);
+            });
+
+            const navMap = {
+                dashboard: 'nav-dashboard',
+                indian: 'nav-indian',
+                forex: 'nav-forex',
+                history: 'nav-history',
+                more: 'nav-more'
+            };
+
+            Object.values(navMap).forEach(navId => {
+                const navEl = document.getElementById(navId);
+                if (navEl) {
+                    navEl.className = 'flex flex-col items-center py-1.5 rounded-xl text-slate-400 hover:text-white transition';
+                }
+            });
+
+            let activeNavId = navMap[tabName];
+            if (tabName === 'market-page') {
+                activeNavId = state.activeMarketPage === 'INDIAN' ? 'nav-indian' : 'nav-forex';
+            } else if (tabName === 'marketplace' || tabName === 'risk' || tabName === 'bots') {
+                activeNavId = 'nav-more';
+            }
+
+            const activeNavEl = document.getElementById(activeNavId);
+            if (activeNavEl) {
+                activeNavEl.className = 'flex flex-col items-center py-1.5 rounded-xl text-white bg-white/10 transition';
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function setIndianCurrency(curr) {
+            state.indianCurrency = curr;
+            const inrBtn = document.getElementById('ind-curr-inr');
+            const usdBtn = document.getElementById('ind-curr-usd');
+            if (inrBtn && usdBtn) {
+                inrBtn.className = curr === 'INR'
+                    ? 'px-1.5 py-0.5 rounded bg-white text-black font-bold transition'
+                    : 'px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition';
+                usdBtn.className = curr === 'USD'
+                    ? 'px-1.5 py-0.5 rounded bg-white text-black font-bold transition'
+                    : 'px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition';
+            }
+            renderUI();
+            showToast(`Indian Market display switched to ${curr === 'INR' ? '₹ INR (Rupees)' : '$ USD (Dollars)'}`);
+        }
+
+        function setEquityView(view) {
+            state.equityView = view;
+            ['ALL', 'INR', 'USD'].forEach(v => {
+                const btn = document.getElementById(`eq-view-${v.toLowerCase()}`);
+                if (btn) {
+                    btn.className = v === view
+                        ? 'px-1.5 py-0.5 rounded bg-white text-black font-bold transition'
+                        : 'px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition';
+                }
+            });
+            renderUI();
+        }
+
+        // Open Dedicated Indian Market or Forex Market Page
+        function openMarketPage(market, horizon = 'ALL') {
+            state.activeMarketPage = market;
+            state.marketHorizon = horizon;
+
+            const indBtn = document.getElementById('mp-switch-indian');
+            const fxBtn = document.getElementById('mp-switch-forex');
+            const title = document.getElementById('mp-title');
+            const subtitle = document.getElementById('mp-subtitle');
+
+            if (market === 'INDIAN') {
+                indBtn.className = 'px-3 py-1 rounded-lg bg-white text-black font-bold transition';
+                fxBtn.className = 'px-3 py-1 rounded-lg text-slate-400 hover:text-white transition';
+                title.textContent = 'Indian Market Algo Bots';
+                subtitle.textContent = 'NSE / BSE • NIFTY, BANKNIFTY & Equities • Autonomous Bots';
+            } else {
+                fxBtn.className = 'px-3 py-1 rounded-lg bg-white text-black font-bold transition';
+                indBtn.className = 'px-3 py-1 rounded-lg text-slate-400 hover:text-white transition';
+                title.textContent = 'Forex & Gold Algo Bots';
+                subtitle.textContent = 'XAU/USD, EUR/USD, GBP/USD • 24/5 Session Bots';
+            }
+
+            switchTab('market-page');
+            setMarketHorizon(horizon);
+        }
+
+        // Set Horizon Filter inside Market Page
+        function setMarketHorizon(horizon) {
+            state.marketHorizon = horizon;
+            document.querySelectorAll('.mh-pill').forEach(btn => {
+                const isSelected = btn.getAttribute('data-mh') === horizon;
+                btn.className = isSelected
+                    ? 'mh-pill px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white text-black shrink-0 transition'
+                    : 'mh-pill px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 text-slate-300 border border-white/10 shrink-0 transition';
+            });
+            renderMarketPage();
+        }
+
+        // Emergency Kill Switch Toggle & Sync
+        function syncKillSwitchUI() {
+            const banner = document.getElementById('kill-banner');
+            const reasonEl = document.getElementById('kill-reason-text');
+            const pill = document.getElementById('header-status-pill');
+            const statusText = document.getElementById('status-text');
+            const statusDot = document.getElementById('status-dot');
+
+            banner.classList.toggle('hidden', !state.killActive);
+            reasonEl.innerHTML = `<strong>AUTO-KILL ACTIVE:</strong> ${state.killReason}`;
+
+            if (state.killActive) {
+                statusText.textContent = 'LOCKED';
+                statusDot.className = 'w-2 h-2 rounded-full bg-rose-400';
+                pill.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide flex items-center gap-1.5 sem-loss-badge border';
+            } else {
+                statusText.textContent = 'DEMO • LIVE';
+                statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-ping';
+                pill.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide flex items-center gap-1.5 sem-profit-badge border';
+            }
+        }
+
+        function toggleMasterKillSwitch() {
+            state.killActive = !state.killActive;
+            if (state.killActive) {
+                state.killReason = 'Manual emergency kill switch engaged.';
+                stopDemoSimulator();
+                showToast('Kill switch engaged. All bots locked.', 'danger');
+            } else {
+                showToast('System unlocked. Bots ready.');
+            }
+            syncKillSwitchUI();
+        }
+
+        function resetKillSwitch() {
+            state.killActive = false;
+            state.consecLosses = 0;
+            syncKillSwitchUI();
+            renderUI();
+            showToast('Capital protection guard reset.');
+        }
+
+        // Global Interactive Demo Simulator (Play / Pause)
+        function stopDemoSimulator() {
+            if (state.demoTimer) {
+                clearInterval(state.demoTimer);
+                state.demoTimer = null;
+            }
+            state.demoRunning = false;
+            document.getElementById('play-demo-text').textContent = 'Play Demo';
+            document.getElementById('play-demo-icon').setAttribute('data-lucide', 'play');
+            document.getElementById('demo-engine-dot').className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
+            document.getElementById('demo-engine-sub').textContent = 'Press Play to run live AI demo trades';
+            lucide.createIcons();
+        }
+
+        function toggleDemoSimulator() {
+            if (state.killActive) {
+                showToast('Unlock Kill Switch first!', 'danger');
+                return;
+            }
+            if (state.demoRunning) {
+                stopDemoSimulator();
+                showToast('Demo simulator paused.');
+                return;
+            }
+
+            const activeBots = state.bots.filter(b => b.active);
+            if (!activeBots.length) {
+                showToast('Start at least one bot first!', 'danger');
+                return;
+            }
+
+            state.demoRunning = true;
+            document.getElementById('play-demo-text').textContent = 'Pause Demo';
+            document.getElementById('play-demo-icon').setAttribute('data-lucide', 'pause');
+            document.getElementById('demo-engine-dot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping';
+            document.getElementById('demo-engine-sub').textContent = `Running ${activeBots.length} active AI bots...`;
+            lucide.createIcons();
+
+            stepDemoTrade();
+            state.demoTimer = setInterval(stepDemoTrade, 3000);
+        }
+
+        function stepDemoTrade() {
+            const activeBots = state.bots.filter(b => b.active);
+            if (!activeBots.length) {
+                stopDemoSimulator();
+                return;
+            }
+            const bot = activeBots[Math.floor(Math.random() * activeBots.length)];
+            executeBotTrade(bot.id, true);
+        }
+
+        // Execute a Trade Signal for Any Specific Bot (Easy Play / Run)
+        function executeBotTrade(botId, silent = false) {
+            if (state.killActive) {
+                showToast('Unlock Kill Switch before running bot!', 'danger');
+                return;
+            }
+            const bot = state.bots.find(b => b.id === botId);
+            if (!bot) return;
+
+            // Automatically start bot if user clicks Easy Run
+            if (!bot.active) {
+                bot.active = true;
+                bot.behaviorState = 'ACTIVE • EXECUTING';
+            }
+
+            const isWin = Math.random() < 0.65;
+            const rrMult = parseFloat(bot.rr.split(':')[1]) || 1.5;
+            const riskAmt = Number(bot.riskPerTrade) || 10;
+            const delta = isWin ? +(riskAmt * rrMult).toFixed(2) : -riskAmt;
+
+            state.balance = +(state.balance + delta).toFixed(2);
+            state.todayPnl = +(state.todayPnl + delta).toFixed(2);
+            state.totalTrades += 1;
+            bot.pnl = +(bot.pnl + delta).toFixed(2);
+
+            if (isWin) {
+                state.winCount += 1;
+                state.consecLosses = 0;
+            } else {
+                state.consecLosses += 1;
+                state.dailyLossUsed = +(state.dailyLossUsed + riskAmt).toFixed(2);
+            }
+
+            const nextY = Math.max(8, Math.min(62, state.curvePoints[state.curvePoints.length - 1] + (isWin ? -6 : 7)));
+            state.curvePoints = [...state.curvePoints.slice(1), nextY];
+
+            if (bot.market === 'INDIAN') {
+                const nextInrY = Math.max(8, Math.min(62, state.inrCurvePoints[state.inrCurvePoints.length - 1] + (isWin ? -6 : 7)));
+                state.inrCurvePoints = [...state.inrCurvePoints.slice(1), nextInrY];
+            } else {
+                const nextUsdY = Math.max(8, Math.min(62, state.usdCurvePoints[state.usdCurvePoints.length - 1] + (isWin ? -6 : 7)));
+                state.usdCurvePoints = [...state.usdCurvePoints.slice(1), nextUsdY];
+            }
+
+            const nowStr = new Date().toISOString().slice(0, 10) + ', ' + new Date().toTimeString().slice(0, 8);
+            const sym = bot.market === 'INDIAN' ? 'NIFTY 50' : 'XAU/USD';
+            const basePrice = bot.market === 'INDIAN' ? 24185.40 : 2742.80;
+            const exitPrice = +(basePrice + (isWin ? 4.25 : -2.80)).toFixed(2);
+            const currPrefix = bot.market === 'INDIAN' ? '₹' : '$';
+            state.logs.unshift({
+                id: Date.now() + Math.random(),
+                bot: bot.name,
+                symbol: sym,
+                lot: bot.market === 'INDIAN' ? '1 Lot' : '0.10',
+                entry: currPrefix + basePrice.toLocaleString('en-US', { minimumFractionDigits: 2 }),
+                exit: currPrefix + exitPrice.toLocaleString('en-US', { minimumFractionDigits: 2 }),
+                market: bot.market,
+                side: isWin ? 'buy' : 'sell',
+                pnlUsd: delta,
+                pnl: formatMarketMoney(delta, bot.market, true),
+                time: nowStr
+            });
+
+            if (state.dailyLossUsed >= state.maxDailyLoss || state.consecLosses >= state.maxConsecLosses) {
+                state.killActive = true;
+                state.killReason = state.dailyLossUsed >= state.maxDailyLoss
+                    ? `Daily loss limit ($${state.maxDailyLoss}) reached.`
+                    : `Max consecutive losses (${state.maxConsecLosses}) reached.`;
+                stopDemoSimulator();
+                syncKillSwitchUI();
+                showToast('Auto-Kill triggered by risk guard!', 'danger');
+            } else if (!silent) {
+                showToast(`${bot.name}: ${isWin ? 'WIN' : 'LOSS'} (${formatMarketMoney(delta, bot.market, true)})`);
+            }
+
+            if (state.inspectedBotId === bot.id) {
+                populateInspector(bot.id);
+            }
+            renderUI();
+        }
+
+        // Toggle Individual Bot Start / Pause
+        function toggleBot(botId) {
+            if (state.killActive) {
+                showToast('Unlock Kill Switch first!', 'danger');
+                return;
+            }
+            const bot = state.bots.find(b => b.id === botId);
+            if (!bot) return;
+
+            bot.active = !bot.active;
+            bot.behaviorState = bot.active ? 'ACTIVE • SCANNING SIGNALS' : 'STANDBY • PAUSED';
+            if (state.inspectedBotId === bot.id) {
+                populateInspector(bot.id);
+            }
+            renderUI();
+            showToast(`${bot.name} ${bot.active ? 'started' : 'paused'}.`);
+        }
+
+        // Open Bot Inspector Modal
+        function openBotInspector(botId) {
+            state.inspectedBotId = botId;
+            populateInspector(botId);
+            document.getElementById('bot-inspector-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeInspectorModal() {
+            document.getElementById('bot-inspector-modal').classList.add('hidden');
+            state.inspectedBotId = null;
+        }
+
+        function populateInspector(botId) {
+            const bot = state.bots.find(b => b.id === botId);
+            if (!bot) return;
+
+            document.getElementById('insp-market-badge').textContent = bot.market;
+            document.getElementById('insp-horizon-badge').textContent = bot.horizon;
+            document.getElementById('insp-status-badge').textContent = bot.active ? 'RUNNING' : 'STANDBY';
+            document.getElementById('insp-bot-name').textContent = bot.name;
+            document.getElementById('insp-behavior-state').textContent = bot.behaviorState;
+            document.getElementById('insp-behavior-desc').textContent = bot.behaviorDesc;
+            document.getElementById('insp-winrate').textContent = bot.winRate;
+            document.getElementById('insp-pnl').textContent = formatMarketMoney(bot.pnl, bot.market, true);
+            document.getElementById('insp-rr-display').textContent = bot.rr.replace(':', ' : ');
+
+            document.getElementById('edit-bot-name').value = bot.name;
+            document.getElementById('edit-bot-horizon').value = bot.horizon;
+            document.getElementById('edit-bot-tf').value = bot.timeframe;
+            document.getElementById('edit-bot-risk').value = bot.riskPerTrade;
+            document.getElementById('edit-bot-rr').value = bot.rr;
+            document.getElementById('edit-bot-sl').value = bot.slMode;
+            document.getElementById('edit-bot-maxtrades').value = bot.maxDailyTrades;
+            document.getElementById('edit-bot-logic').value = bot.logic;
+
+            document.getElementById('insp-toggle-btn').textContent = bot.active ? 'Pause Bot' : 'Start Bot';
+        }
+
+        function saveBotEdits() {
+            const bot = state.bots.find(b => b.id === state.inspectedBotId);
+            if (!bot) return;
+
+            bot.name = document.getElementById('edit-bot-name').value.trim() || bot.name;
+            bot.horizon = document.getElementById('edit-bot-horizon').value;
+            bot.timeframe = document.getElementById('edit-bot-tf').value.trim() || bot.timeframe;
+            bot.riskPerTrade = Math.max(1, Number(document.getElementById('edit-bot-risk').value) || 10);
+            bot.rr = document.getElementById('edit-bot-rr').value;
+            bot.slMode = document.getElementById('edit-bot-sl').value;
+            bot.maxDailyTrades = Math.max(1, Number(document.getElementById('edit-bot-maxtrades').value) || 5);
+            bot.logic = document.getElementById('edit-bot-logic').value.trim() || bot.logic;
+
+            populateInspector(bot.id);
+            renderUI();
+            showToast(`Saved settings for ${bot.name}.`);
+        }
+
+        function toggleInspectedBot() {
+            if (state.inspectedBotId) {
+                toggleBot(state.inspectedBotId);
+            }
+        }
+
+        function runInspectedBotNow() {
+            if (state.inspectedBotId) {
+                executeBotTrade(state.inspectedBotId, false);
+            }
+        }
+
+        // Strategy Builder Modal Handlers
+        function openBuilderModal(defaultMarket = 'INDIAN') {
+            document.getElementById('new-bot-market').value = defaultMarket;
+            document.getElementById('builder-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeBuilderModal() {
+            document.getElementById('builder-modal').classList.add('hidden');
+        }
+
+        function createAndImplementBot() {
+            const name = document.getElementById('new-bot-name').value.trim();
+            if (!name) {
+                showToast('Enter a strategy bot name!', 'danger');
+                return;
+            }
+            const market = document.getElementById('new-bot-market').value;
+            const horizon = document.getElementById('new-bot-horizon').value;
+            const timeframe = document.getElementById('new-bot-tf').value.trim() || '5m';
+            const riskPerTrade = Math.max(1, Number(document.getElementById('new-bot-risk').value) || 10);
+            const rr = document.getElementById('new-bot-rr').value;
+            const logic = document.getElementById('new-bot-logic').value.trim() || 'Custom AI signal rules with 1:1.5 risk guard';
+
+            const newBot = {
+                id: 'custom-' + Date.now(),
+                name,
+                market,
+                horizon,
+                timeframe,
+                rr,
+                riskPerTrade,
+                slMode: 'ATR Dynamic Trailing',
+                maxDailyTrades: 8,
+                winRate: '64%',
+                active: true,
+                pnl: 0.00,
+                behaviorState: 'ACTIVE • DEPLOYED LIVE',
+                behaviorDesc: `Custom ${horizon} strategy running on ${timeframe} timeframe with $${riskPerTrade} risk cap and ${rr} target reward.`,
+                logic
+            };
+
+            state.bots.unshift(newBot);
+            document.getElementById('new-bot-name').value = '';
+            document.getElementById('new-bot-logic').value = '';
+            closeBuilderModal();
+            openMarketPage(market, 'ALL');
+            showToast(`${name} deployed and running!`);
+        }
+
+        // Reusable Bot Card Component
+        function createBotCardHTML(bot) {
+            const formattedPnl = formatMarketMoney(bot.pnl, bot.market, true);
+            const pnlColorClass = bot.pnl > 0 ? 'sem-profit' : (bot.pnl < 0 ? 'sem-loss' : 'text-white');
+            return `
+                <div class="glass-card rounded-2xl p-3.5 space-y-2.5 border ${bot.active ? 'border-emerald-700/45' : 'border-white/10'}">
+                    <div onclick="openBotInspector('${bot.id}')" class="flex items-start justify-between gap-2 cursor-pointer">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="w-2 h-2 rounded-full ${bot.active ? 'bg-emerald-500 animate-pulse' : 'bg-amber-400/70'}"></span>
+                                <h4 class="font-display font-bold text-xs sm:text-sm text-white truncate">${bot.name}</h4>
+                            </div>
+                            <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10 text-white font-bold">${bot.market} (${bot.market === 'INDIAN' ? state.indianCurrency : 'USD'})</span>
+                                <span class="text-[9px] px-1.5 py-0.5 rounded sem-warn-badge border font-mono">${bot.horizon} • ${bot.timeframe}</span>
+                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-slate-300 font-mono">R:R ${bot.rr}</span>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="font-mono font-bold text-xs ${pnlColorClass} block">${formattedPnl}</span>
+                            <span class="text-[10px] text-slate-400 font-mono">${bot.winRate} WR</span>
+                        </div>
+                    </div>
+
+                    <p onclick="openBotInspector('${bot.id}')" class="text-[11px] text-slate-400 line-clamp-1 cursor-pointer">
+                        <span class="${bot.active ? 'sem-profit' : 'sem-warn'} font-semibold">${bot.behaviorState}</span> — ${bot.logic}
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-1.5 pt-1 border-t border-white/10">
+                        <button onclick="toggleBot('${bot.id}')" class="py-1.5 rounded-xl text-[11px] font-display font-bold border transition active:scale-95 ${bot.active ? 'sem-profit-badge' : 'sem-warn-badge'}">
+                            ${bot.active ? 'Running' : 'Start'}
+                        </button>
+                        <button onclick="openBotInspector('${bot.id}')" class="py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/15 text-[11px] font-display font-bold transition active:scale-95">
+                            Details & Risk
+                        </button>
+                        <button onclick="executeBotTrade('${bot.id}', false)" class="py-1.5 rounded-xl bg-white text-black text-[11px] font-display font-bold flex items-center justify-center gap-1 transition active:scale-95">
+                            <i data-lucide="play" class="w-3 h-3 fill-current"></i> Run
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Active Bots on Main Dashboard
+        function renderDashboardBots() {
+            const container = document.getElementById('dashboard-active-bots');
+            const featured = [...state.bots].sort((a, b) => Number(b.active) - Number(a.active)).slice(0, 3);
+            container.innerHTML = featured.map(createBotCardHTML).join('');
+
+            const indActive = state.bots.filter(b => b.market === 'INDIAN' && b.active).length;
+            const fxActive = state.bots.filter(b => b.market === 'FOREX' && b.active).length;
+            document.getElementById('dash-ind-active-count').textContent = `${indActive} Running`;
+            document.getElementById('dash-fx-active-count').textContent = `${fxActive} Running`;
+        }
+
+        // Render Dedicated Indian or Forex Workspace Page
+        function renderMarketPage() {
+            const tickers = state.tickers[state.activeMarketPage] || [];
+            document.getElementById('mp-ticker-strip').innerHTML = tickers.map(t => `
+                <div class="bg-space-950/75 rounded-xl p-2 border border-white/10">
+                    <p class="text-[9px] font-bold text-slate-400 uppercase">${t.symbol}</p>
+                    <p class="font-mono font-bold text-xs text-white mt-0.5">${t.price}</p>
+                    <p class="font-mono text-[10px] text-slate-300">${t.change}</p>
+                </div>
+            `).join('');
+
+            const filtered = state.bots.filter(b =>
+                b.market === state.activeMarketPage &&
+                (state.marketHorizon === 'ALL' || b.horizon === state.marketHorizon)
+            );
+
+            const listEl = document.getElementById('mp-bots-list');
+            if (!filtered.length) {
+                listEl.innerHTML = `
+                    <div class="glass-card rounded-2xl p-6 text-center space-y-2">
+                        <p class="text-xs text-slate-300">No bots configured for ${state.marketHorizon} yet.</p>
+                        <button onclick="openBuilderModal('${state.activeMarketPage}')" class="px-3 py-1.5 rounded-xl bg-white text-black font-display font-bold text-xs">
+                            + Build ${state.marketHorizon} Bot
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            listEl.innerHTML = filtered.map(createBotCardHTML).join('');
+        }
+
+        // Render Secondary Bots Studio Tab
+        function renderBotsTab() {
+            const container = document.getElementById('bots-list');
+            container.innerHTML = state.bots.map(createBotCardHTML).join('');
+        }
+
+        // History Filter & Ledger Renderer
+        function setHistoryFilter(filter) {
+            state.historyFilter = filter;
+            ['ALL', 'INDIAN', 'FOREX'].forEach(f => {
+                const btn = document.getElementById(`hist-filter-${f.toLowerCase()}`);
+                if (btn) {
+                    btn.className = f === filter
+                        ? 'px-2.5 py-1 rounded-lg bg-white text-black font-bold transition'
+                        : 'px-2.5 py-1 rounded-lg text-slate-300 transition';
+                }
+            });
+            renderHistory();
+            lucide.createIcons();
+        }
+
+        function renderHistory() {
+            const container = document.getElementById('history-list');
+            if (!container) return;
+            const filtered = state.historyFilter === 'ALL'
+                ? state.logs
+                : state.logs.filter(l => l.market === state.historyFilter);
+
+            container.innerHTML = filtered.map(item => {
+                const isLoss = typeof item.pnlUsd === 'number'
+                    ? item.pnlUsd < 0
+                    : String(item.pnl).trim().startsWith('-');
+                const pnlClass = isLoss ? 'sem-loss' : 'sem-profit';
+                const sideClass = item.side === 'buy' ? 'sem-profit' : 'sem-loss';
+                const displayPnl = typeof item.pnlUsd === 'number'
+                    ? formatMarketMoney(item.pnlUsd, item.market, true)
+                    : item.pnl;
+                return `
+                <div class="glass-card-subtle rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-bold text-white">${item.symbol || item.market}</span>
+                            <span class="font-mono text-[11px] font-bold uppercase ${sideClass}">${item.side} ${item.lot || '0.10'}</span>
+                        </div>
+                        <p class="font-mono text-[10px] text-slate-400 mt-0.5">${item.entry || '—'} → ${item.exit || '—'}</p>
+                        <p class="text-[10px] text-slate-400 truncate mt-0.5">${item.bot}</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="font-mono font-bold text-sm ${pnlClass} block">${displayPnl}</span>
+                        <span class="font-mono text-[9px] text-slate-400 block mt-0.5">${item.time}</span>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            const sign = state.todayPnl >= 0 ? '+' : '-';
+            document.getElementById('ledger-deposit').textContent = `$${state.initialBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })} (₹${(state.initialBalance * state.usdToInr).toLocaleString('en-US', { maximumFractionDigits: 0 })})`;
+            const ledgerProfitEl = document.getElementById('ledger-profit');
+            ledgerProfitEl.textContent = `${sign}$${Math.abs(state.todayPnl).toFixed(2)}`;
+            ledgerProfitEl.className = `font-mono font-semibold ${state.todayPnl >= 0 ? 'sem-profit' : 'sem-loss'}`;
+            document.getElementById('ledger-balance').textContent = `$${state.balance.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+        }
+
+        // Render Bot Strategy Performance & Recent Transaction History on Main Dashboard
+        function renderDashboardPerformanceAndHistory() {
+            const perfList = document.getElementById('dash-strategy-perf-list');
+            if (perfList) {
+                const topBots = [...state.bots].sort((a, b) => b.pnl - a.pnl).slice(0, 4);
+                perfList.innerHTML = topBots.map(b => {
+                    const pnlClass = b.pnl > 0 ? 'sem-profit' : (b.pnl < 0 ? 'sem-loss' : 'text-white');
+                    return `
+                    <div onclick="openBotInspector('${b.id}')" class="bg-space-950/75 hover:border-white/35 rounded-xl p-2.5 border border-white/10 cursor-pointer transition space-y-1">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="font-display font-bold text-[11px] text-white truncate">${b.name}</span>
+                            <span class="font-mono font-bold text-[11px] ${pnlClass} shrink-0">${formatMarketMoney(b.pnl, b.market, true)}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-[9px] font-mono text-slate-400">
+                            <span class="sem-warn">${b.market} • ${b.horizon}</span>
+                            <span>${b.winRate} WR • R:R ${b.rr}</span>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+            }
+
+            const recentList = document.getElementById('dash-recent-history');
+            const txCountEl = document.getElementById('dash-tx-count');
+            if (txCountEl) {
+                txCountEl.textContent = `${state.logs.length} Fills`;
+            }
+            if (recentList) {
+                recentList.innerHTML = state.logs.slice(0, 4).map(item => {
+                    const isLoss = typeof item.pnlUsd === 'number'
+                        ? item.pnlUsd < 0
+                        : String(item.pnl).trim().startsWith('-');
+                    const pnlClass = isLoss ? 'sem-loss' : 'sem-profit';
+                    const sideBadge = item.side === 'buy' ? 'sem-profit-badge' : 'sem-loss-badge';
+                    const displayPnl = typeof item.pnlUsd === 'number'
+                        ? formatMarketMoney(item.pnlUsd, item.market, true)
+                        : item.pnl;
+                    return `
+                        <div class="bg-space-950/65 rounded-xl px-2.5 py-2 border border-white/10 flex items-center justify-between gap-2 text-[11px]">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="font-display font-bold text-white">${item.symbol}</span>
+                                    <span class="font-mono text-[9px] uppercase px-1.5 py-0.2 rounded border ${sideBadge}">${item.side}</span>
+                                    <span class="text-[10px] text-slate-400 truncate">${item.bot}</span>
+                                </div>
+                                <p class="font-mono text-[9px] text-slate-400 mt-0.5">${item.entry} → ${item.exit} • ${item.time}</p>
+                            </div>
+                            <span class="font-mono font-bold text-xs ${pnlClass} shrink-0">${displayPnl}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Marketplace Filter & Subscription Renderer
+        function setMarketplaceFilter(filter) {
+            state.marketplaceFilter = filter;
+            document.querySelectorAll('.mk-pill').forEach(btn => {
+                const active = btn.getAttribute('data-mk') === filter;
+                btn.className = active
+                    ? 'mk-pill px-3 py-1 rounded-lg text-[11px] font-bold bg-white text-black shrink-0 transition'
+                    : 'mk-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-300 border border-white/10 shrink-0 transition';
+            });
+            renderMarketplace();
+            lucide.createIcons();
+        }
+
+        function getMarketplaceArtSVG(artType) {
+            if (artType === 'donchian') {
+                return `<svg class="w-full h-24" viewBox="0 0 320 90" fill="none"><rect width="320" height="90" fill="#0D0D0D"/><path d="M15 72 L55 58 L95 62 L135 42 L175 46 L215 24 L255 28 L305 10" stroke="#FFFFFF" stroke-width="2"/><path d="M15 55 L135 28 L215 12 L305 5" stroke="#737373" stroke-dasharray="3 3"/><circle cx="305" cy="10" r="4" fill="#FFFFFF"/></svg>`;
+            }
+            if (artType === 'bollinger') {
+                return `<svg class="w-full h-24" viewBox="0 0 320 90" fill="none"><rect width="320" height="90" fill="#0D0D0D"/><path d="M10 30 Q90 12 160 45 T310 22" stroke="#FFFFFF" stroke-width="1.5"/><path d="M10 62 Q90 78 160 52 T310 68" stroke="#737373" stroke-width="1.5"/><path d="M10 46 Q90 45 160 48 T310 45" stroke="#FFFFFF" stroke-dasharray="3 3"/></svg>`;
+            }
+            if (artType === 'momentum') {
+                return `<svg class="w-full h-24" viewBox="0 0 320 90" fill="none"><rect width="320" height="90" fill="#0D0D0D"/><rect x="30" y="52" width="14" height="24" fill="#525252"/><rect x="65" y="42" width="14" height="34" fill="#737373"/><rect x="100" y="34" width="14" height="42" fill="#A3A3A3"/><rect x="135" y="20" width="14" height="56" fill="#FFFFFF"/><path d="M165 55 L285 16" stroke="#FFFFFF" stroke-width="2.5"/><polygon points="285,16 274,15 280,25" fill="#FFFFFF"/></svg>`;
+            }
+            return `<svg class="w-full h-24" viewBox="0 0 320 90" fill="none"><rect width="320" height="90" fill="#0D0D0D"/><path d="M10 45 C60 12, 110 78, 160 45 C210 12, 260 78, 310 45" stroke="#FFFFFF" stroke-width="2"/><line x1="10" y1="22" x2="310" y2="22" stroke="#525252" stroke-dasharray="3 3"/><line x1="10" y1="68" x2="310" y2="68" stroke="#525252" stroke-dasharray="3 3"/></svg>`;
+        }
+
+        function subscribeMarketplaceBot(mktId) {
+            const item = state.marketplaceBots.find(m => m.id === mktId);
+            if (!item) return;
+
+            if (item.subscribed) {
+                openMarketPage(item.market, 'ALL');
+                return;
+            }
+
+            item.subscribed = true;
+            state.bots.unshift({
+                id: 'sub-' + item.id,
+                name: item.name,
+                market: item.market,
+                horizon: item.horizon,
+                timeframe: item.timeframe,
+                rr: item.rr,
+                riskPerTrade: 10,
+                slMode: 'ATR Dynamic Trailing',
+                maxDailyTrades: 8,
+                winRate: '65%',
+                active: true,
+                pnl: 0.00,
+                behaviorState: 'ACTIVE • MARKETPLACE LICENSE',
+                behaviorDesc: item.desc,
+                logic: item.tagline
+            });
+
+            renderUI();
+            showToast(`Subscribed & deployed ${item.name}!`);
+        }
+
+        function renderMarketplace() {
+            const container = document.getElementById('marketplace-list');
+            if (!container) return;
+
+            const filtered = state.marketplaceBots.filter(m => {
+                if (state.marketplaceFilter === 'SUBSCRIBED') return m.subscribed;
+                if (state.marketplaceFilter === 'ALL') return true;
+                return m.market === state.marketplaceFilter;
+            });
+
+            container.innerHTML = filtered.map(item => `
+                <div class="glass-card rounded-2xl overflow-hidden border border-white/15">
+                    <div class="relative border-b border-white/10">
+                        ${getMarketplaceArtSVG(item.artType)}
+                        <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-md border font-display font-bold text-[10px] ${item.riskLevel === 'High risk' ? 'sem-loss-badge' : 'sem-warn-badge'}">
+                            ${item.badge}
+                        </span>
+                        <span class="absolute bottom-2 left-3 px-2 py-0.5 rounded bg-black/80 text-white font-mono text-[9px] border border-white/15">
+                            ${item.market} • ${item.horizon} (${item.timeframe})
+                        </span>
+                    </div>
+                    <div class="p-4 space-y-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+                                <h3 class="font-display font-bold text-base text-white">${item.name}</h3>
+                            </div>
+                            <p class="text-xs text-slate-300 mt-1">${item.tagline}</p>
+                        </div>
+
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/10 text-white text-[10px] font-semibold flex items-center gap-1">
+                                <i data-lucide="trending-up" class="w-3 h-3"></i> ${item.tag}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg border text-[10px] font-semibold flex items-center gap-1 ${item.riskLevel === 'High risk' ? 'sem-loss-badge' : 'sem-warn-badge'}">
+                                <i data-lucide="shield" class="w-3 h-3"></i> ${item.riskLevel}
+                            </span>
+                        </div>
+
+                        <p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p>
+
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-display font-bold text-base text-white">${item.price}<span class="text-xs font-normal text-slate-400">/mo</span></p>
+                                <p class="text-[10px] text-slate-400">Covers all your accounts for 30 days</p>
+                            </div>
+                            <button onclick="subscribeMarketplaceBot('${item.id}')" class="px-4 py-2.5 rounded-xl font-display font-bold text-xs transition active:scale-95 ${item.subscribed ? 'bg-white/15 text-white border border-white/30' : 'bg-white text-black'}">
+                                ${item.subscribed ? 'Open Active Bot' : 'Subscribe'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Risk Sliders & Demo Account Reset
+        function updateRiskSettings() {
+            state.maxDailyLoss = Number(document.getElementById('risk-daily-slider').value);
+            state.maxConsecLosses = Number(document.getElementById('risk-consec-slider').value);
+            document.getElementById('risk-daily-val').textContent = `$${state.maxDailyLoss}`;
+            document.getElementById('risk-consec-val').textContent = `${state.maxConsecLosses} Trades`;
+            renderUI();
+        }
+
+        function resetDemoAccount() {
+            stopDemoSimulator();
+            state.balance = 1000.00;
+            state.todayPnl = 0.00;
+            state.dailyLossUsed = 0;
+            state.consecLosses = 0;
+            state.killActive = false;
+            state.curvePoints = [45, 45, 45, 45, 45, 45, 45, 45];
+            state.inrCurvePoints = [45, 45, 45, 45, 45, 45, 45, 45];
+            state.usdCurvePoints = [45, 45, 45, 45, 45, 45, 45, 45];
+            state.bots.forEach(b => b.pnl = 0.00);
+            syncKillSwitchUI();
+            renderUI();
+            showToast('Demo account reset to $1,000.00 / ₹85,000');
+        }
+
+        // Render Equity Curve Sparkline (Supports ALL, Indian ₹ INR Curve, Forex $ USD Curve)
+        function renderCurve() {
+            const activePoints = state.equityView === 'INR'
+                ? state.inrCurvePoints
+                : (state.equityView === 'USD' ? state.usdCurvePoints : state.curvePoints);
+            const step = 320 / (activePoints.length - 1);
+            const coords = activePoints.map((y, idx) => `${(idx * step).toFixed(1)},${y}`);
+            const linePath = `M${coords.join(' L')}`;
+            const areaPath = `${linePath} L320,70 L0,70 Z`;
+            document.getElementById('equity-line').setAttribute('d', linePath);
+            document.getElementById('equity-area').setAttribute('d', areaPath);
+            document.getElementById('equity-end-dot').setAttribute('cy', activePoints[activePoints.length - 1]);
+        }
+
+        // Render Separate Indian & Forex Profit Allocation Donut Charts + Top Profitable Bots
+        function renderAnalyticsCards() {
+            const indBots = state.bots.filter(b => b.market === 'INDIAN');
+            const fxBots = state.bots.filter(b => b.market === 'FOREX');
+
+            const indPnl = indBots.reduce((sum, b) => sum + Number(b.pnl || 0), 0);
+            const fxPnl = fxBots.reduce((sum, b) => sum + Number(b.pnl || 0), 0);
+
+            const circ = 150.8; // 2 * pi * 24
+
+            // Indian Market Separate Pie & Top Bot (Uses ₹ INR or $ USD toggle)
+            const topInd = [...indBots].sort((a, b) => b.pnl - a.pnl)[0];
+            const indActive = indBots.filter(b => b.active).length;
+            const indTopShare = (indPnl > 0 && topInd && topInd.pnl > 0) ? Math.min(1, topInd.pnl / indPnl) : 0.5;
+            const indArc = document.getElementById('pie-ind-only-arc');
+            if (indArc) {
+                indArc.setAttribute('stroke-dasharray', `${(indTopShare * circ).toFixed(1)} ${circ}`);
+                indArc.setAttribute('stroke', indPnl >= 0 ? '#15803D' : '#F43F5E');
+            }
+            document.getElementById('pie-ind-only-pct').textContent = `${Math.round(indTopShare * 100)}%`;
+            const boxIndPnlEl = document.getElementById('box-ind-pnl');
+            boxIndPnlEl.textContent = formatMarketMoney(indPnl, 'INDIAN', true);
+            boxIndPnlEl.className = `font-display font-bold text-lg ${indPnl >= 0 ? 'sem-profit' : 'sem-loss'}`;
+            document.getElementById('box-ind-bots-status').textContent = `${indActive}/${indBots.length} Active`;
+            if (topInd) {
+                document.getElementById('box-ind-top-bot').textContent = topInd.name;
+                const topIndPnlEl = document.getElementById('box-ind-top-pnl');
+                topIndPnlEl.textContent = formatMarketMoney(topInd.pnl, 'INDIAN', true);
+                topIndPnlEl.className = `font-mono font-bold text-[10px] shrink-0 ${topInd.pnl >= 0 ? 'sem-profit' : 'sem-loss'}`;
+                document.getElementById('box-ind-winrate').textContent = `${topInd.winRate} WR`;
+            }
+
+            // Forex Market Separate Pie & Top Bot (Always $ USD)
+            const topFx = [...fxBots].sort((a, b) => b.pnl - a.pnl)[0];
+            const fxActive = fxBots.filter(b => b.active).length;
+            const fxTopShare = (fxPnl > 0 && topFx && topFx.pnl > 0) ? Math.min(1, topFx.pnl / fxPnl) : 0.5;
+            const fxArc = document.getElementById('pie-fx-only-arc');
+            if (fxArc) {
+                fxArc.setAttribute('stroke-dasharray', `${(fxTopShare * circ).toFixed(1)} ${circ}`);
+                fxArc.setAttribute('stroke', fxPnl >= 0 ? '#15803D' : '#F43F5E');
+            }
+            document.getElementById('pie-fx-only-pct').textContent = `${Math.round(fxTopShare * 100)}%`;
+            const boxFxPnlEl = document.getElementById('box-fx-pnl');
+            boxFxPnlEl.textContent = formatMarketMoney(fxPnl, 'FOREX', true);
+            boxFxPnlEl.className = `font-display font-bold text-lg ${fxPnl >= 0 ? 'sem-profit' : 'sem-loss'}`;
+            document.getElementById('box-fx-bots-status').textContent = `${fxActive}/${fxBots.length} Active`;
+            if (topFx) {
+                document.getElementById('box-fx-top-bot').textContent = topFx.name;
+                const topFxPnlEl = document.getElementById('box-fx-top-pnl');
+                topFxPnlEl.textContent = formatMarketMoney(topFx.pnl, 'FOREX', true);
+                topFxPnlEl.className = `font-mono font-bold text-[10px] shrink-0 ${topFx.pnl >= 0 ? 'sem-profit' : 'sem-loss'}`;
+                document.getElementById('box-fx-winrate').textContent = `${topFx.winRate} WR`;
+            }
+        }
+
+        // Live Asset Pulse Monitor (Gold, NIFTY 50, BANK NIFTY)
+        function pulseLiveAssetFeed() {
+            const gold = state.tickers.FOREX[0];
+            const nifty = state.tickers.INDIAN[0];
+            const bnf = state.tickers.INDIAN[1];
+
+            const nudge = (valStr, step) => {
+                const raw = parseFloat(valStr.replace(/,/g, ''));
+                const next = +(raw + (Math.random() - 0.45) * step).toFixed(2);
+                return next.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            };
+
+            gold.price = nudge(gold.price, 3.2);
+            nifty.price = nudge(nifty.price, 18.5);
+            bnf.price = nudge(bnf.price, 42.0);
+            renderAssetPulse();
+            showToast('Live Gold, NIFTY & BANKNIFTY quotes refreshed.');
+        }
+
+        function renderAssetPulse() {
+            const gold = state.tickers.FOREX[0];
+            const nifty = state.tickers.INDIAN[0];
+            const bnf = state.tickers.INDIAN[1];
+
+            document.getElementById('live-gold-price').textContent = `$${gold.price}`;
+            document.getElementById('live-nifty-price').textContent = `₹${nifty.price}`;
+            document.getElementById('live-bnf-price').textContent = `₹${bnf.price}`;
+
+            const assets = [
+                {
+                    name: 'GOLD (XAU/USD)',
+                    price: `$${gold.price}`,
+                    change: gold.change,
+                    bias: 'BULLISH • LONDON/NY FLOW',
+                    botName: 'XAU/USD London Liquidity Scalp',
+                    market: 'FOREX'
+                },
+                {
+                    name: 'NIFTY 50 (NSE)',
+                    price: `₹${nifty.price}`,
+                    change: nifty.change,
+                    bias: 'BULLISH • ABOVE VWAP',
+                    botName: 'NIFTY Opening Orderflow Scalp',
+                    market: 'INDIAN'
+                },
+                {
+                    name: 'BANK NIFTY (NSE)',
+                    price: `₹${bnf.price}`,
+                    change: bnf.change,
+                    bias: 'BREAKOUT • CPR EXPANSION',
+                    botName: 'BANKNIFTY CPR & SuperTrend Bot',
+                    market: 'INDIAN'
+                }
+            ];
+
+            const listEl = document.getElementById('asset-pulse-list');
+            if (!listEl) return;
+            listEl.innerHTML = assets.map(a => `
+                <div onclick="openMarketPage('${a.market}', 'ALL')" class="bg-space-950/75 hover:border-white/35 rounded-xl p-2.5 border border-white/10 flex items-center justify-between gap-2 cursor-pointer transition">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-bold text-xs text-white">${a.name}</span>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10 text-white font-mono">${a.bias}</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 truncate mt-0.5">Aligned Bot: <span class="text-slate-200">${a.botName}</span></p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="font-mono font-bold text-xs text-white block">${a.price}</span>
+                        <span class="font-mono text-[10px] text-slate-300">${a.change}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Master Render Update
+        function renderUI() {
+            const indBots = state.bots.filter(b => b.market === 'INDIAN');
+            const fxBots = state.bots.filter(b => b.market === 'FOREX');
+            const indPnlUsd = indBots.reduce((sum, b) => sum + Number(b.pnl || 0), 0);
+            const fxPnlUsd = fxBots.reduce((sum, b) => sum + Number(b.pnl || 0), 0);
+            const inrTotal = state.inrCapital + (indPnlUsd * state.usdToInr);
+            const usdTotal = state.usdCapital + fxPnlUsd;
+
+            document.getElementById('inline-inr-eq').textContent = `₹${inrTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('inline-usd-eq').textContent = `$${usdTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+            const balEl = document.getElementById('demo-balance');
+            const badgeEl = document.getElementById('today-pnl-badge');
+            const curveLabelEl = document.getElementById('equity-curve-label');
+
+            if (state.equityView === 'INR') {
+                const inrPnl = indPnlUsd * state.usdToInr;
+                const pct = ((inrPnl / state.inrCapital) * 100).toFixed(2);
+                const sign = inrPnl >= 0 ? '+' : '-';
+                balEl.textContent = `₹${inrTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                badgeEl.textContent = `${sign}₹${Math.abs(inrPnl).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${sign}${Math.abs(pct)}%)`;
+                badgeEl.className = `text-xs font-semibold px-2 py-0.5 rounded-md border ${inrPnl >= 0 ? 'sem-profit-badge' : 'sem-loss-badge'}`;
+                curveLabelEl.textContent = 'Indian Market Equity Curve — ₹ INR (24H)';
+            } else if (state.equityView === 'USD') {
+                const pct = ((fxPnlUsd / state.usdCapital) * 100).toFixed(2);
+                const sign = fxPnlUsd >= 0 ? '+' : '-';
+                balEl.textContent = `$${usdTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                badgeEl.textContent = `${sign}$${Math.abs(fxPnlUsd).toFixed(2)} (${sign}${Math.abs(pct)}%)`;
+                badgeEl.className = `text-xs font-semibold px-2 py-0.5 rounded-md border ${fxPnlUsd >= 0 ? 'sem-profit-badge' : 'sem-loss-badge'}`;
+                curveLabelEl.textContent = 'Forex Market Equity Curve — $ USD (24H)';
+            } else {
+                balEl.textContent = `$${state.balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                const pct = ((state.todayPnl / state.initialBalance) * 100).toFixed(2);
+                const sign = state.todayPnl >= 0 ? '+' : '-';
+                badgeEl.textContent = `${sign}$${Math.abs(state.todayPnl).toFixed(2)} (${sign}${Math.abs(pct)}%)`;
+                badgeEl.className = `text-xs font-semibold px-2 py-0.5 rounded-md border ${state.todayPnl >= 0 ? 'sem-profit-badge' : 'sem-loss-badge'}`;
+                curveLabelEl.textContent = 'Neural Equity Curve — Combined (24H)';
+            }
+
+            const winRatePct = ((state.winCount / state.totalTrades) * 100).toFixed(1);
+            document.getElementById('stat-winrate').textContent = `${winRatePct}%`;
+            document.getElementById('stat-daily-guard').textContent = `$${state.dailyLossUsed} / $${state.maxDailyLoss}`;
+            document.getElementById('stat-consec-loss').textContent = `${state.consecLosses} / ${state.maxConsecLosses} Max`;
+
+            renderCurve();
+            renderAnalyticsCards();
+            renderDashboardPerformanceAndHistory();
+            renderAssetPulse();
+            renderDashboardBots();
+            renderMarketPage();
+            renderBotsTab();
+            renderHistory();
+            renderMarketplace();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // Initial Boot
+        window.addEventListener('DOMContentLoaded', () => {
+            syncKillSwitchUI();
+            renderUI();
+        });
+        syncKillSwitchUI();
+        renderUI();
+    </script>
+</body>
+</html>
