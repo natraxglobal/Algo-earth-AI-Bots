@@ -6,10 +6,10 @@
     <title>Algo Earth AI Bots | Money Earth Ecosystem</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Space Grotesk -->
+    <!-- Google Fonts: Inter, Space Grotesk & Noto Sans Tamil -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -18,8 +18,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
+                        sans: ['Inter', 'Noto Sans Tamil', 'sans-serif'],
+                        display: ['Space Grotesk', 'Noto Sans Tamil', 'sans-serif'],
                     },
                     colors: {
                         space: {
@@ -39,8 +39,6 @@
                     },
                     boxShadow: {
                         'cyan-glow': '0 0 0 1px rgba(255, 255, 255, 0.14), 0 12px 30px -10px rgba(0, 0, 0, 0.85)',
-                        'emerald-glow': '0 0 0 1px rgba(255, 255, 255, 0.25)',
-                        'coral-glow': '0 0 0 1px rgba(255, 255, 255, 0.3)',
                     }
                 }
             }
@@ -55,7 +53,6 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* Crisp Black & White Monochrome Surfaces */
         .glass-card {
             background: linear-gradient(180deg, rgba(20, 20, 20, 0.96) 0%, rgba(10, 10, 10, 0.99) 100%);
             backdrop-filter: blur(14px);
@@ -78,30 +75,30 @@
             background-size: 100% 100%, 28px 28px, 28px 28px;
         }
 
-        /* ================= MONOCHROME LIGHT THEME ================= */
+        /* ================= CLEAN WHITE / LIGHT THEME ================= */
         html.light-theme body {
-            background-color: #FFFFFF;
+            background-color: #F4F5F7;
             color: #0A0A0A;
         }
         html.light-theme .neural-bg {
             background-image:
-                radial-gradient(circle at 50% 0%, rgba(0, 0, 0, 0.04) 0%, transparent 55%),
-                linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+                radial-gradient(circle at 50% 0%, rgba(0, 0, 0, 0.03) 0%, transparent 55%),
+                linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
             background-size: 100% 100%, 28px 28px, 28px 28px;
         }
         html.light-theme #app-shell {
             background-color: #FFFFFF;
-            border-color: #E5E5E5;
+            border-color: #E5E7EB;
         }
         html.light-theme .glass-card {
-            background: #FFFFFF;
-            border: 1px solid #E5E5E5;
-            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.08);
+            background: #FFFFFF !important;
+            border: 1px solid #E5E7EB !important;
+            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.06);
         }
         html.light-theme .glass-card-subtle {
-            background: #FAFAFA;
-            border: 1px solid #E5E5E5;
+            background: #F8FAFC !important;
+            border: 1px solid #E5E7EB !important;
         }
         html.light-theme .text-white {
             color: #0A0A0A !important;
@@ -109,198 +106,250 @@
         html.light-theme .text-slate-400,
         html.light-theme .text-slate-300,
         html.light-theme .text-slate-200 {
-            color: #525252 !important;
-        }
-        html.light-theme .text-neon-cyan,
-        html.light-theme .text-neon-emerald,
-        html.light-theme .text-neon-coral {
-            color: #0A0A0A !important;
-        }
-        /* Subtle Semantic Accents: Deep Forest Green (Profit/Active), Soft Rose-Pink (Loss/Alert), Warm Amber-Yellow (Neutral/Caution) */
-        .sem-profit {
-            color: #22C55E !important;
-        }
-        .sem-profit-badge {
-            background-color: rgba(21, 128, 61, 0.22) !important;
-            color: #4ADE80 !important;
-            border-color: rgba(21, 128, 61, 0.55) !important;
-        }
-        .sem-loss {
-            color: #FB7185 !important;
-        }
-        .sem-loss-badge {
-            background-color: rgba(244, 63, 94, 0.16) !important;
-            color: #FDA4AF !important;
-            border-color: rgba(244, 63, 94, 0.45) !important;
-        }
-        .sem-warn {
-            color: #FBBF24 !important;
-        }
-        .sem-warn-badge {
-            background-color: rgba(245, 158, 11, 0.16) !important;
-            color: #FCD34D !important;
-            border-color: rgba(245, 158, 11, 0.45) !important;
-        }
-        html.light-theme .sem-profit {
-            color: #15803D !important;
-        }
-        html.light-theme .sem-profit-badge {
-            background-color: rgba(21, 128, 61, 0.12) !important;
-            color: #15803D !important;
-            border-color: rgba(21, 128, 61, 0.35) !important;
-        }
-        html.light-theme .sem-loss {
-            color: #E11D48 !important;
-        }
-        html.light-theme .sem-loss-badge {
-            background-color: rgba(244, 63, 94, 0.12) !important;
-            color: #E11D48 !important;
-            border-color: rgba(244, 63, 94, 0.35) !important;
-        }
-        html.light-theme .sem-warn {
-            color: #B45309 !important;
-        }
-        html.light-theme .sem-warn-badge {
-            background-color: rgba(245, 158, 11, 0.14) !important;
-            color: #B45309 !important;
-            border-color: rgba(245, 158, 11, 0.4) !important;
+            color: #4B5563 !important;
         }
         html.light-theme .bg-space-950\/60,
+        html.light-theme .bg-space-950\/65,
         html.light-theme .bg-space-950\/70,
+        html.light-theme .bg-space-950\/75,
+        html.light-theme .bg-space-950\/80,
+        html.light-theme .bg-space-950\/85,
         html.light-theme .bg-space-800,
         html.light-theme .bg-white\/5,
         html.light-theme .bg-white\/10 {
-            background-color: #F5F5F5 !important;
-            border-color: #E5E5E5 !important;
+            background-color: #F8FAFC !important;
+            border-color: #E5E7EB !important;
         }
         html.light-theme .border-white\/5,
         html.light-theme .border-white\/10,
-        html.light-theme .border-white\/15 {
-            border-color: #E5E5E5 !important;
+        html.light-theme .border-white\/15,
+        html.light-theme .border-white\/20,
+        html.light-theme .border-white\/25 {
+            border-color: #E5E7EB !important;
         }
         html.light-theme .bg-white.text-black {
             background-color: #0A0A0A !important;
             color: #FFFFFF !important;
         }
+        /* Toast Notification: Keep crisp black box with pure white text in both Light & Dark themes */
+        #toast-container .toast-box {
+            background-color: #0A0A0A !important;
+            color: #FFFFFF !important;
+            border-color: #262626 !important;
+        }
+        #toast-container .toast-box span {
+            color: #FFFFFF !important;
+        }
+        html.light-theme #lang-toggle-btn {
+            background-color: #0A0A0A !important;
+            color: #FFFFFF !important;
+            border-color: #0A0A0A !important;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+        html.light-theme #viewport-toggle-btn,
+        html.light-theme #theme-toggle-btn,
+        html.light-theme #corner-menu-btn {
+            background-color: #F3F4F6 !important;
+            color: #0A0A0A !important;
+            border-color: #CBD5E1 !important;
+        }
+        html.light-theme #viewport-toggle-btn:hover,
+        html.light-theme #theme-toggle-btn:hover,
+        html.light-theme #corner-menu-btn:hover {
+            background-color: #E5E7EB !important;
+        }
+        html.light-theme .logo-stroke {
+            stroke: #0A0A0A !important;
+        }
+        html.light-theme .logo-fill {
+            fill: #0A0A0A !important;
+        }
+        html.light-theme .logo-fill-muted {
+            fill: #525252 !important;
+        }
         html.light-theme input,
         html.light-theme select,
         html.light-theme textarea {
-            background-color: #F5F5F5 !important;
+            background-color: #FFFFFF !important;
             color: #0A0A0A !important;
-            border-color: #D4D4D4 !important;
+            border-color: #D1D5DB !important;
         }
 
-        /* Holographic Rotating Globe Animations */
-        @keyframes spinSlow {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        /* Semantic Colors: Green, Red & Yellow */
+        .sem-profit { color: #22C55E !important; }
+        .sem-profit-badge {
+            background-color: rgba(21, 128, 61, 0.22) !important;
+            color: #4ADE80 !important;
+            border-color: rgba(21, 128, 61, 0.55) !important;
         }
-        @keyframes spinReverse {
-            0% { transform: rotate(360deg); }
-            100% { transform: rotate(0deg); }
+        .sem-loss { color: #FB7185 !important; }
+        .sem-loss-badge {
+            background-color: rgba(244, 63, 94, 0.16) !important;
+            color: #FDA4AF !important;
+            border-color: rgba(244, 63, 94, 0.45) !important;
         }
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.78; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.05); }
+        .sem-warn { color: #FBBF24 !important; }
+        .sem-warn-badge {
+            background-color: rgba(245, 158, 11, 0.16) !important;
+            color: #FCD34D !important;
+            border-color: rgba(245, 158, 11, 0.45) !important;
+        }
+        html.light-theme .sem-profit { color: #15803D !important; }
+        html.light-theme .sem-profit-badge {
+            background-color: rgba(21, 128, 61, 0.12) !important;
+            color: #15803D !important;
+            border-color: rgba(21, 128, 61, 0.35) !important;
+        }
+        html.light-theme .sem-loss { color: #E11D48 !important; }
+        html.light-theme .sem-loss-badge {
+            background-color: rgba(244, 63, 94, 0.12) !important;
+            color: #E11D48 !important;
+            border-color: rgba(244, 63, 94, 0.35) !important;
+        }
+        html.light-theme .sem-warn { color: #B45309 !important; }
+        html.light-theme .sem-warn-badge {
+            background-color: rgba(245, 158, 11, 0.14) !important;
+            color: #B45309 !important;
+            border-color: rgba(245, 158, 11, 0.4) !important;
+        }
+
+        /* Animations */
+        @keyframes spinSlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes spinReverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+        @keyframes pulseGlow { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+        @keyframes robotFloat { 0%, 100% { transform: translateY(0px) rotate(-1.5deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
+        @keyframes eyeRollBullish {
+            0%, 100% { transform: translate(0px, 0px); }
+            20% { transform: translate(2.2px, -1.6px); }
+            45% { transform: translate(-2.2px, -1.6px); }
+            70% { transform: translate(1.8px, 1.2px); }
+        }
+        @keyframes eyeRollBearish {
+            0%, 100% { transform: translate(0px, 1.4px); }
+            25% { transform: translate(-2.2px, 1.8px); }
+            55% { transform: translate(2.2px, 1.8px); }
+            80% { transform: translate(0px, -1.2px); }
+        }
+        @keyframes antennaBeacon {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.3); }
+        }
+        @keyframes eyeBlink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.12); }
         }
         .orbit-ring-1 { animation: spinSlow 18s linear infinite; }
         .orbit-ring-2 { animation: spinReverse 12s linear infinite; }
         .globe-core { animation: pulseGlow 4s ease-in-out infinite; }
+        .robot-mascot { animation: robotFloat 2.8s ease-in-out infinite; }
+        .robot-pupil-bull { animation: eyeRollBullish 3.4s ease-in-out infinite; }
+        .robot-pupil-bear { animation: eyeRollBearish 3.4s ease-in-out infinite; }
+        .robot-antenna-tip { animation: antennaBeacon 1.6s ease-in-out infinite; transform-origin: center; }
+        .robot-eye-lid { animation: eyeBlink 4.2s infinite; transform-origin: center; }
 
-        /* Custom Range Slider */
-        input[type=range] {
-            -webkit-appearance: none;
-            background: transparent;
-        }
+        input[type=range] { -webkit-appearance: none; background: transparent; }
         input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 18px;
-            width: 18px;
-            border-radius: 50%;
-            background: #FFFFFF;
-            box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
-            cursor: pointer;
-            margin-top: -6px;
+            -webkit-appearance: none; height: 18px; width: 18px; border-radius: 50%;
+            background: #FFFFFF; box-shadow: 0 0 8px rgba(255, 255, 255, 0.6); cursor: pointer; margin-top: -6px;
+        }
+        html.light-theme input[type=range]::-webkit-slider-thumb {
+            background: #0A0A0A; box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
         }
         input[type=range]::-webkit-slider-runnable-track {
-            width: 100%;
-            height: 6px;
-            cursor: pointer;
-            background: rgba(148, 163, 184, 0.25);
-            border-radius: 999px;
+            width: 100%; height: 6px; cursor: pointer; background: rgba(148, 163, 184, 0.25); border-radius: 999px;
         }
     </style>
 </head>
 <body class="neural-bg min-h-screen flex justify-center selection:bg-white selection:text-black">
 
-    <!-- Responsive Mobile-First Shell -->
-    <div id="app-shell" class="w-full max-w-md sm:max-w-lg md:max-w-xl min-h-screen flex flex-col relative bg-space-900/90 sm:border-x sm:border-white/10 shadow-2xl">
+    <!-- Responsive Auto-Adaptive Container (Phone -> Tablet -> Laptop Full Screen) -->
+    <div id="app-shell" class="w-full max-w-md sm:max-w-2xl md:max-w-4xl lg:max-w-6xl xl:max-w-7xl min-h-screen flex flex-col relative bg-space-900/90 sm:border-x sm:border-white/10 shadow-2xl transition-all duration-300">
 
         <!-- Toast Notifications -->
         <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
 
         <!-- TOP HEADER -->
-        <header class="sticky top-0 z-30 glass-card border-b border-white/15 px-4 py-3 flex items-center justify-between">
-            <div onclick="switchTab('dashboard')" class="flex items-center gap-2.5 cursor-pointer">
-                <!-- Custom Atom / Quantum Orbit SVG Logo -->
-                <div class="relative w-10 h-10 flex items-center justify-center rounded-xl bg-space-800 border border-white/25 shadow-cyan-glow shrink-0">
-                    <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <ellipse cx="18" cy="18" rx="14" ry="5.5" transform="rotate(-30 18 18)" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.9"/>
-                        <ellipse cx="18" cy="18" rx="14" ry="5.5" transform="rotate(30 18 18)" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.75"/>
-                        <ellipse cx="18" cy="18" rx="14" ry="5.5" transform="rotate(90 18 18)" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.6"/>
-                        <circle cx="18" cy="18" r="3" fill="#FFFFFF"/>
-                        <circle cx="29.5" cy="11.5" r="1.6" fill="#FFFFFF"/>
-                        <circle cx="6.5" cy="24.5" r="1.6" fill="#D4D4D4"/>
-                        <circle cx="18" cy="4" r="1.6" fill="#FFFFFF"/>
+        <header class="sticky top-0 z-30 glass-card border-b border-white/15 px-3 sm:px-4 lg:px-6 py-3 flex items-center justify-between gap-1.5">
+            <div onclick="switchTab('dashboard')" class="flex items-center gap-2 cursor-pointer min-w-0">
+                <!-- Quantum Orbit Logo (Adapts cleanly to Black & White Theme) -->
+                <div class="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl bg-space-800 border border-white/25 shadow-cyan-glow shrink-0">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse class="logo-stroke" cx="18" cy="18" rx="14" ry="5.5" transform="rotate(-30 18 18)" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.95"/>
+                        <ellipse class="logo-stroke" cx="18" cy="18" rx="14" ry="5.5" transform="rotate(30 18 18)" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.8"/>
+                        <ellipse class="logo-stroke" cx="18" cy="18" rx="14" ry="5.5" transform="rotate(90 18 18)" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.65"/>
+                        <circle class="logo-fill" cx="18" cy="18" r="3.2" fill="#FFFFFF"/>
+                        <circle class="logo-fill" cx="29.5" cy="11.5" r="1.7" fill="#FFFFFF"/>
+                        <circle class="logo-fill-muted" cx="6.5" cy="24.5" r="1.7" fill="#D4D4D4"/>
+                        <circle class="logo-fill" cx="18" cy="4" r="1.7" fill="#FFFFFF"/>
                     </svg>
                 </div>
-                <div>
-                    <h1 class="font-display font-bold text-base sm:text-lg tracking-tight text-white leading-none">
+                <div class="min-w-0">
+                    <h1 class="font-display font-bold text-sm sm:text-base lg:text-lg tracking-tight text-white leading-none truncate">
                         Algo Earth <span class="text-slate-300 font-normal">AI Bots</span>
                     </h1>
-                    <p class="text-[10px] font-medium tracking-wider uppercase text-slate-400 mt-1 flex items-center gap-1">
-                        <span class="w-1.5 h-1.5 rounded-full bg-white inline-block"></span>
-                        By Money Earth Ecosystem
+                    <p class="text-[9px] sm:text-[10px] font-medium tracking-wider uppercase text-slate-400 mt-1 flex items-center gap-1 truncate">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block shrink-0"></span>
+                        <span data-i18n="subtitle">Money Earth Ecosystem</span>
                     </p>
                 </div>
             </div>
 
             <!-- Right Header Controls -->
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <!-- Dark / Light Theme Toggle -->
+            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                <!-- Tamil / English Language Toggle -->
+                <button onclick="toggleLanguage()" id="lang-toggle-btn" title="Switch English / தமிழ்" class="px-2 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 text-[11px] font-display font-bold transition-all active:scale-90">
+                    தமிழ்
+                </button>
+
+                <!-- Auto / Phone / Tablet / Laptop Viewport Switcher -->
+                <button onclick="cyclePhoneViewport()" id="viewport-toggle-btn" title="Adjust Screen Frame (Auto / Phone / Tablet / Laptop)" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/20 transition-all active:scale-90 hidden sm:flex items-center gap-1 text-[10px] font-mono">
+                    <i data-lucide="monitor-smartphone" class="w-3.5 h-3.5"></i>
+                    <span id="viewport-label">Auto</span>
+                </button>
+
+                <!-- Black / White Theme Toggle -->
                 <button onclick="toggleAppTheme()" id="theme-toggle-btn" title="Switch Black / White Theme" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/20 transition-all active:scale-90">
-                    <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+                    <i id="theme-icon" data-lucide="sun" class="w-3.5 h-3.5"></i>
                 </button>
 
-                <!-- DEMO • LIVE Status Pill -->
-                <button onclick="toggleMasterKillSwitch()" id="header-status-pill" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide flex items-center gap-1.5 sem-profit-badge border transition-all active:scale-95">
-                    <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                    <span id="status-text">DEMO • LIVE</span>
+                <!-- Live Status Pill -->
+                <button onclick="toggleMasterKillSwitch()" id="header-status-pill" class="px-2 py-1.5 rounded-full text-[10px] sm:text-[11px] font-semibold tracking-wide flex items-center gap-1 sem-profit-badge border transition-all active:scale-95">
+                    <span id="status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span id="status-text">LIVE</span>
                 </button>
 
-                <!-- Emergency Kill Switch Button -->
-                <button onclick="toggleMasterKillSwitch()" id="kill-switch-btn" title="Emergency Kill Switch" class="p-2 rounded-xl sem-loss-badge hover:opacity-90 border transition-all active:scale-90">
-                    <i data-lucide="power" class="w-4 h-4"></i>
+                <!-- Dedicated Emergency Kill Switch Button -->
+                <button onclick="toggleMasterKillSwitch()" id="kill-switch-btn" title="Emergency Kill Switch — Halt All Bots" class="px-2 py-1.5 rounded-xl sem-loss-badge hover:opacity-90 border transition-all active:scale-90 flex items-center gap-1 font-display font-bold text-[10px] uppercase tracking-wider">
+                    <i data-lucide="power" class="w-3.5 h-3.5"></i>
+                    <span>KILL</span>
                 </button>
 
                 <!-- Right Corner Three-Dot Quick Menu -->
                 <div class="relative">
                     <button onclick="toggleCornerMenu()" id="corner-menu-btn" title="More Options" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-white border border-white/20 transition-all active:scale-90">
-                        <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                        <i data-lucide="more-vertical" class="w-3.5 h-3.5"></i>
                     </button>
-                    <div id="corner-menu-dropdown" class="hidden absolute right-0 mt-2 w-52 glass-card rounded-2xl p-1.5 border border-white/25 shadow-2xl z-50 space-y-1">
+                    <div id="corner-menu-dropdown" class="hidden absolute right-0 mt-2 w-56 glass-card rounded-2xl p-1.5 border border-white/25 shadow-2xl z-50 space-y-1">
+                        <button onclick="closeCornerMenu(); openApiModal()" class="w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-white hover:bg-white/10 flex items-center justify-between">
+                            <span class="flex items-center gap-2"><i data-lucide="plug-zap" class="w-3.5 h-3.5 sem-profit"></i> <span data-i18n="menu_api">API Integrations</span></span>
+                            <span id="menu-api-badge" class="text-[9px] px-1.5 py-0.5 rounded sem-profit-badge border font-bold">2 LIVE</span>
+                        </button>
+                        <button onclick="closeCornerMenu(); cyclePhoneViewport()" class="w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-white hover:bg-white/10 flex items-center justify-between">
+                            <span class="flex items-center gap-2"><i data-lucide="monitor-smartphone" class="w-3.5 h-3.5"></i> <span data-i18n="menu_phone">Screen Size Mode</span></span>
+                            <span id="menu-vp-label" class="text-[9px] font-mono text-slate-400">Auto</span>
+                        </button>
                         <button onclick="closeCornerMenu(); switchTab('marketplace')" class="w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-white hover:bg-white/10 flex items-center justify-between">
-                            <span class="flex items-center gap-2"><i data-lucide="store" class="w-3.5 h-3.5"></i> Bot Marketplace</span>
+                            <span class="flex items-center gap-2"><i data-lucide="store" class="w-3.5 h-3.5"></i> <span data-i18n="menu_mkt">Bot Marketplace</span></span>
                             <span class="text-[9px] px-1.5 py-0.5 rounded bg-white text-black font-bold">NEW</span>
                         </button>
                         <button onclick="closeCornerMenu(); switchTab('history')" class="w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-white hover:bg-white/10 flex items-center gap-2">
-                            <i data-lucide="history" class="w-3.5 h-3.5"></i> Trade History & Ledger
+                            <i data-lucide="history" class="w-3.5 h-3.5"></i> <span data-i18n="menu_hist">Trade History & Ledger</span>
                         </button>
                         <button onclick="closeCornerMenu(); openBuilderModal()" class="w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-white hover:bg-white/10 flex items-center gap-2">
-                            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Build Custom Strategy
+                            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> <span data-i18n="menu_build">Build Custom Strategy</span>
                         </button>
                         <button onclick="closeCornerMenu(); switchTab('more')" class="w-full px-3 py-2 rounded-xl text-left text-xs font-semibold text-white hover:bg-white/10 flex items-center gap-2">
-                            <i data-lucide="grid" class="w-3.5 h-3.5"></i> Ecosystem & More
+                            <i data-lucide="grid" class="w-3.5 h-3.5"></i> <span data-i18n="menu_more">Ecosystem & More</span>
                         </button>
                     </div>
                 </div>
@@ -308,7 +357,7 @@
         </header>
 
         <!-- UNLOCKABLE EMERGENCY ALERT BANNER -->
-        <div id="kill-banner" class="hidden sem-loss-badge border-b px-4 py-2.5 flex items-center justify-between gap-2">
+        <div id="kill-banner" class="hidden sem-loss-badge border-b px-4 lg:px-6 py-2.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-xs">
                 <i data-lucide="shield-alert" class="w-4 h-4 sem-loss shrink-0"></i>
                 <span id="kill-reason-text"><strong>AUTO-KILL ACTIVE:</strong> All bot executions halted for capital protection.</span>
@@ -319,337 +368,443 @@
         </div>
 
         <!-- MAIN SCROLLABLE CONTENT -->
-        <main class="flex-1 px-4 pt-4 pb-24 space-y-4 overflow-y-auto">
+        <main class="flex-1 px-3 sm:px-4 lg:px-6 pt-4 pb-24 space-y-4 lg:space-y-5 overflow-y-auto">
 
             <!-- ==================== VIEW 1: MAIN COMMAND DASHBOARD ==================== -->
-            <section id="tab-dashboard" class="space-y-4">
+            <section id="tab-dashboard" class="space-y-4 lg:space-y-5">
 
-                <!-- 4 CRISP MINI ICON QUICK-ACTION CARDS AT TOP (Indian Market, Indian Bots, Forex Market, Forex Bots) -->
-                <div class="grid grid-cols-4 gap-2">
-                    <button onclick="openMarketPage('INDIAN', 'ALL')" class="glass-card rounded-xl p-2.5 flex flex-col items-center justify-center text-center gap-1.5 hover:border-white/40 transition active:scale-95">
-                        <div class="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
-                            <i data-lucide="landmark" class="w-4 h-4 text-white"></i>
+                <!-- ALL GADGETS & QUICK HUB STRIP (6 Gadgets) -->
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 lg:gap-3">
+                    <button onclick="openMarketPage('INDIAN', 'ALL')" class="glass-card rounded-xl p-2 lg:p-3 flex flex-col items-center justify-center text-center gap-1 hover:border-white/40 transition active:scale-95">
+                        <div class="w-7 h-7 lg:w-8 lg:h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="landmark" class="w-3.5 h-3.5 lg:w-4 lg:h-4 text-white"></i>
                         </div>
-                        <span class="text-[10px] font-display font-bold text-white leading-tight">Indian Market</span>
-                        <span class="text-[9px] text-slate-400 font-mono">Open Page →</span>
+                        <span data-i18n="g_ind_mkt" class="text-[10px] lg:text-[11px] font-display font-bold text-white leading-tight">Indian Market</span>
+                        <span class="text-[9px] text-slate-400 font-mono">NSE/BSE →</span>
                     </button>
 
-                    <button onclick="openMarketPage('INDIAN', 'Scalping')" class="glass-card rounded-xl p-2.5 flex flex-col items-center justify-center text-center gap-1.5 hover:border-white/40 transition active:scale-95">
-                        <div class="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
-                            <i data-lucide="cpu" class="w-4 h-4 text-white"></i>
+                    <button onclick="openMarketPage('INDIAN', 'Scalping')" class="glass-card rounded-xl p-2 lg:p-3 flex flex-col items-center justify-center text-center gap-1 hover:border-white/40 transition active:scale-95">
+                        <div class="w-7 h-7 lg:w-8 lg:h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="cpu" class="w-3.5 h-3.5 lg:w-4 lg:h-4 text-white"></i>
                         </div>
-                        <span class="text-[10px] font-display font-bold text-white leading-tight">Indian Bots</span>
-                        <span id="dash-ind-active-count" class="text-[9px] text-slate-400 font-mono">2 Running</span>
+                        <span data-i18n="g_ind_bot" class="text-[10px] lg:text-[11px] font-display font-bold text-white leading-tight">Indian Bots</span>
+                        <span id="dash-ind-active-count" class="text-[9px] sem-profit font-mono">2 Running</span>
                     </button>
 
-                    <button onclick="openMarketPage('FOREX', 'ALL')" class="glass-card rounded-xl p-2.5 flex flex-col items-center justify-center text-center gap-1.5 hover:border-white/40 transition active:scale-95">
-                        <div class="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
-                            <i data-lucide="globe-2" class="w-4 h-4 text-white"></i>
+                    <button onclick="openMarketPage('FOREX', 'ALL')" class="glass-card rounded-xl p-2 lg:p-3 flex flex-col items-center justify-center text-center gap-1 hover:border-white/40 transition active:scale-95">
+                        <div class="w-7 h-7 lg:w-8 lg:h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="globe-2" class="w-3.5 h-3.5 lg:w-4 lg:h-4 text-white"></i>
                         </div>
-                        <span class="text-[10px] font-display font-bold text-white leading-tight">Forex Market</span>
-                        <span class="text-[9px] text-slate-400 font-mono">Open Page →</span>
+                        <span data-i18n="g_fx_mkt" class="text-[10px] lg:text-[11px] font-display font-bold text-white leading-tight">Forex Market</span>
+                        <span class="text-[9px] text-slate-400 font-mono">XAU/FX →</span>
                     </button>
 
-                    <button onclick="openMarketPage('FOREX', 'Scalping')" class="glass-card rounded-xl p-2.5 flex flex-col items-center justify-center text-center gap-1.5 hover:border-white/40 transition active:scale-95">
-                        <div class="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
-                            <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+                    <button onclick="openMarketPage('FOREX', 'Scalping')" class="glass-card rounded-xl p-2 lg:p-3 flex flex-col items-center justify-center text-center gap-1 hover:border-white/40 transition active:scale-95">
+                        <div class="w-7 h-7 lg:w-8 lg:h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="bot" class="w-3.5 h-3.5 lg:w-4 lg:h-4 text-white"></i>
                         </div>
-                        <span class="text-[10px] font-display font-bold text-white leading-tight">Forex Bots</span>
-                        <span id="dash-fx-active-count" class="text-[9px] text-slate-400 font-mono">2 Running</span>
+                        <span data-i18n="g_fx_bot" class="text-[10px] lg:text-[11px] font-display font-bold text-white leading-tight">Forex Bots</span>
+                        <span id="dash-fx-active-count" class="text-[9px] sem-profit font-mono">2 Running</span>
+                    </button>
+
+                    <button onclick="switchTab('history')" class="glass-card rounded-xl p-2 lg:p-3 flex flex-col items-center justify-center text-center gap-1 hover:border-white/40 transition active:scale-95">
+                        <div class="w-7 h-7 lg:w-8 lg:h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="receipt" class="w-3.5 h-3.5 lg:w-4 lg:h-4 text-white"></i>
+                        </div>
+                        <span data-i18n="g_ledger" class="text-[10px] lg:text-[11px] font-display font-bold text-white leading-tight">Trade Ledger</span>
+                        <span class="text-[9px] sem-warn font-mono">History →</span>
+                    </button>
+
+                    <button onclick="openApiModal()" class="glass-card rounded-xl p-2 lg:p-3 flex flex-col items-center justify-center text-center gap-1 hover:border-white/40 transition active:scale-95">
+                        <div class="w-7 h-7 lg:w-8 lg:h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="plug-zap" class="w-3.5 h-3.5 lg:w-4 lg:h-4 text-white"></i>
+                        </div>
+                        <span data-i18n="g_api" class="text-[10px] lg:text-[11px] font-display font-bold text-white leading-tight">API Bridge</span>
+                        <span id="dash-api-count" class="text-[9px] sem-profit font-mono">2 Connected</span>
                     </button>
                 </div>
 
-                <!-- Simulated Demo Equity Card -->
-                <div class="glass-card rounded-2xl p-4 relative overflow-hidden shadow-cyan-glow">
-                    <div class="flex justify-between items-start gap-3">
-                        <div>
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Simulated Demo Equity</span>
-                                <!-- Currency / Graph Scope Toggle (ALL / ₹ INR / $ USD) -->
-                                <div class="flex items-center gap-0.5 bg-space-950/80 p-0.5 rounded-lg border border-white/15 text-[9px] font-mono">
-                                    <button onclick="setEquityView('ALL')" id="eq-view-all" class="px-1.5 py-0.5 rounded bg-white text-black font-bold transition">ALL ($)</button>
-                                    <button onclick="setEquityView('INR')" id="eq-view-inr" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition">INDIAN (₹)</button>
-                                    <button onclick="setEquityView('USD')" id="eq-view-usd" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition">FOREX ($)</button>
+                <!-- TOP BENTO ROW: Simulated Equity (7 cols on Laptop) + Market Profit Allocation Cards (5 cols on Laptop) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                    <!-- Simulated Demo Equity Card -->
+                    <div class="lg:col-span-7 glass-card rounded-2xl p-4 lg:p-5 relative overflow-hidden shadow-cyan-glow flex flex-col justify-between">
+                        <div class="flex justify-between items-start gap-2.5">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span data-i18n="sim_equity" class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Simulated Demo Equity</span>
+                                    <div class="flex items-center gap-0.5 bg-space-950/80 p-0.5 rounded-lg border border-white/15 text-[9px] font-mono">
+                                        <button onclick="setEquityView('ALL')" id="eq-view-all" class="px-1.5 py-0.5 rounded bg-white text-black font-bold transition">ALL ($)</button>
+                                        <button onclick="setEquityView('INR')" id="eq-view-inr" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition">INDIAN (₹)</button>
+                                        <button onclick="setEquityView('USD')" id="eq-view-usd" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition">FOREX ($)</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-baseline gap-2 mt-1.5 flex-wrap">
+                                    <h2 id="demo-balance" class="font-display text-2xl sm:text-3xl font-bold text-white">$1,087.50</h2>
+                                    <span id="today-pnl-badge" class="text-xs font-semibold px-2 py-0.5 rounded-md sem-profit-badge border">
+                                        +$87.50 (+8.75%)
+                                    </span>
+                                </div>
+                                <p id="equity-sub-note" class="text-[11px] text-slate-400 mt-1">
+                                    Indian: <span id="inline-inr-eq" class="text-white font-mono font-semibold">₹88,570.00</span> • Forex: <span id="inline-usd-eq" class="text-white font-mono font-semibold">$1,045.00</span>
+                                </p>
+                            </div>
+
+                            <!-- Holographic AI Neural Vault / Simulation Cube Icon -->
+                            <div onclick="toggleDemoSimulator()" title="Toggle Interactive Simulation Engine" class="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center shrink-0 cursor-pointer">
+                                <div class="absolute inset-0 rounded-2xl border border-dashed border-emerald-500/45 orbit-ring-1"></div>
+                                <div class="absolute inset-1.5 rounded-xl border border-white/25 orbit-ring-2"></div>
+                                <div class="w-10 h-10 rounded-xl bg-space-800 border border-white/35 flex items-center justify-center globe-core shadow-inner">
+                                    <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+                                        <polygon class="logo-stroke" points="14,3 24,8.5 24,19.5 14,25 4,19.5 4,8.5" stroke="#FFFFFF" stroke-width="1.5" fill="rgba(34,197,94,0.12)"/>
+                                        <polyline class="logo-stroke" points="4,8.5 14,14 24,8.5" stroke="#FFFFFF" stroke-width="1.3"/>
+                                        <line class="logo-stroke" x1="14" y1="14" x2="14" y2="25" stroke="#FFFFFF" stroke-width="1.3"/>
+                                        <circle cx="14" cy="14" r="2.5" fill="#22C55E"/>
+                                    </svg>
                                 </div>
                             </div>
-                            <div class="flex items-baseline gap-2 mt-1 flex-wrap">
-                                <h2 id="demo-balance" class="font-display text-2xl sm:text-3xl font-bold text-white">$1,042.50</h2>
-                                <span id="today-pnl-badge" class="text-xs font-semibold px-2 py-0.5 rounded-md sem-profit-badge border">
-                                    +$42.50 (+4.25%)
+                        </div>
+
+                        <!-- Interactive SVG Neural Equity Curve Sparkline -->
+                        <div class="mt-3 pt-2 border-t border-white/10">
+                            <div class="flex justify-between items-center text-[11px] text-slate-400 mb-1">
+                                <span id="equity-curve-label">Neural Equity Curve — Combined (24H)</span>
+                                <span id="equity-ai-bias" class="sem-profit font-medium flex items-center gap-1">
+                                    <i data-lucide="activity" class="w-3 h-3"></i> AI Bias: Bullish (88%)
                                 </span>
                             </div>
-                            <p id="equity-sub-note" class="text-[11px] text-slate-400 mt-1">
-                                Indian Equity: <span id="inline-inr-eq" class="text-white font-mono font-semibold">₹88,570.00</span> • Forex Equity: <span id="inline-usd-eq" class="text-white font-mono font-semibold">$1,045.00</span>
-                            </p>
+                            <svg id="equity-chart" class="w-full h-20 overflow-visible" viewBox="0 0 320 70" preserveAspectRatio="none">
+                                <defs>
+                                    <linearGradient id="equityGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#15803D" stop-opacity="0.32"/>
+                                        <stop offset="100%" stop-color="#15803D" stop-opacity="0.0"/>
+                                    </linearGradient>
+                                </defs>
+                                <path id="equity-area" d="M0,55 L45,50 L90,58 L135,40 L180,35 L225,22 L270,18 L320,8 L320,70 L0,70 Z" fill="url(#equityGrad)"/>
+                                <path id="equity-line" d="M0,55 L45,50 L90,58 L135,40 L180,35 L225,22 L270,18 L320,8" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle id="equity-end-dot" cx="320" cy="8" r="4" fill="#22C55E" stroke="#050505" stroke-width="1.5"/>
+                            </svg>
                         </div>
 
-                        <!-- Rotating Holographic Globe Icon -->
-                        <div class="relative w-16 h-16 flex items-center justify-center shrink-0">
-                            <div class="absolute inset-0 rounded-full border border-dashed border-white/35 orbit-ring-1"></div>
-                            <div class="absolute inset-1.5 rounded-full border border-white/25 orbit-ring-2"></div>
-                            <div class="w-10 h-10 rounded-full bg-space-800 border border-white/40 flex items-center justify-center globe-core">
-                                <i data-lucide="globe" class="w-5 h-5 text-white"></i>
+                        <!-- 3 Key Metrics Strip -->
+                        <div class="grid grid-cols-3 gap-2 mt-2 pt-2 border-t border-white/10 text-center">
+                            <div class="bg-space-950/60 rounded-xl p-2 border border-white/10">
+                                <p data-i18n="win_rate" class="text-[10px] text-slate-400">Win Rate</p>
+                                <p id="stat-winrate" class="font-display font-bold text-sm sem-profit mt-0.5">64.3%</p>
+                            </div>
+                            <div class="bg-space-950/60 rounded-xl p-2 border border-white/10">
+                                <p data-i18n="daily_guard" class="text-[10px] text-slate-400">Daily Loss Guard</p>
+                                <p id="stat-daily-guard" class="font-display font-bold text-sm sem-loss mt-0.5">$0 / $25</p>
+                            </div>
+                            <div class="bg-space-950/60 rounded-xl p-2 border border-white/10">
+                                <p data-i18n="consec_loss" class="text-[10px] text-slate-400">Consec. Losses</p>
+                                <p id="stat-consec-loss" class="font-display font-bold text-sm sem-warn mt-0.5">0 / 2 Max</p>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Interactive SVG Neural Equity Curve Sparkline -->
-                    <div class="mt-3 pt-2 border-t border-white/10">
-                        <div class="flex justify-between items-center text-[11px] text-slate-400 mb-1">
-                            <span id="equity-curve-label">Neural Equity Curve — Combined (24H)</span>
-                            <span class="sem-profit font-medium flex items-center gap-1">
-                                <i data-lucide="activity" class="w-3 h-3"></i> AI Bias: Bullish (88%)
-                            </span>
-                        </div>
-                        <svg id="equity-chart" class="w-full h-20 overflow-visible" viewBox="0 0 320 70" preserveAspectRatio="none">
-                            <defs>
-                                <linearGradient id="equityGrad" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#15803D" stop-opacity="0.32"/>
-                                    <stop offset="100%" stop-color="#15803D" stop-opacity="0.0"/>
-                                </linearGradient>
-                            </defs>
-                            <path id="equity-area" d="M0,55 L45,50 L90,58 L135,40 L180,35 L225,22 L270,18 L320,8 L320,70 L0,70 Z" fill="url(#equityGrad)"/>
-                            <path id="equity-line" d="M0,55 L45,50 L90,58 L135,40 L180,35 L225,22 L270,18 L320,8" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle id="equity-end-dot" cx="320" cy="8" r="4" fill="#22C55E" stroke="#050505" stroke-width="1.5"/>
-                        </svg>
-                    </div>
-
-                    <!-- 3 Key Metrics Strip -->
-                    <div class="grid grid-cols-3 gap-2 mt-2 pt-2 border-t border-white/10 text-center">
-                        <div class="bg-space-950/60 rounded-xl p-2 border border-white/10">
-                            <p class="text-[10px] text-slate-400">Win Rate</p>
-                            <p id="stat-winrate" class="font-display font-bold text-sm sem-profit mt-0.5">64.2%</p>
-                        </div>
-                        <div class="bg-space-950/60 rounded-xl p-2 border border-white/10">
-                            <p class="text-[10px] text-slate-400">Daily Loss Guard</p>
-                            <p id="stat-daily-guard" class="font-display font-bold text-sm sem-loss mt-0.5">$0 / $25</p>
-                        </div>
-                        <div class="bg-space-950/60 rounded-xl p-2 border border-white/10">
-                            <p class="text-[10px] text-slate-400">Consec. Losses</p>
-                            <p id="stat-consec-loss" class="font-display font-bold text-sm sem-warn mt-0.5">0 / 2 Max</p>
+                        <!-- Global Interactive Demo Engine Bar -->
+                        <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span id="demo-engine-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0"></span>
+                                <div class="min-w-0">
+                                    <p data-i18n="demo_engine" class="text-xs font-bold text-white truncate">Interactive Demo Engine</p>
+                                    <p id="demo-engine-sub" class="text-[10px] text-slate-400 truncate">Press Play to run live AI demo trades</p>
+                                </div>
+                            </div>
+                            <button onclick="toggleDemoSimulator()" id="play-demo-btn" class="px-3.5 py-2 rounded-xl bg-white text-black font-display font-bold text-xs flex items-center gap-1.5 border border-white transition active:scale-95 shrink-0">
+                                <i id="play-demo-icon" data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                                <span id="play-demo-text" data-i18n="play_demo">Play Demo</span>
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Global Interactive Demo Engine Bar -->
-                    <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span id="demo-engine-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
-                            <div>
-                                <p class="text-xs font-bold text-white">Interactive Demo Engine</p>
-                                <p id="demo-engine-sub" class="text-[10px] text-slate-400">Press Play to run live AI demo trades</p>
+                    <!-- Right Column on Laptop: Separate Indian & Forex Profit Allocation Breakdown Cards -->
+                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 lg:gap-4">
+                        <!-- Indian Market Profit Card -->
+                        <div onclick="openMarketPage('INDIAN', 'ALL')" class="glass-card rounded-2xl p-3.5 lg:p-4 space-y-2.5 cursor-pointer hover:border-white/40 transition flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                    <i data-lucide="landmark" class="w-3.5 h-3.5 text-white"></i> <span data-i18n="ind_profit">Indian Profit</span>
+                                </span>
+                                <div class="flex items-center gap-1">
+                                    <div onclick="event.stopPropagation()" class="flex items-center bg-space-950/85 p-0.5 rounded-md border border-white/20 text-[9px] font-mono">
+                                        <button onclick="setIndianCurrency('INR')" id="ind-curr-inr" class="px-1.5 py-0.5 rounded bg-white text-black font-bold transition">₹ INR</button>
+                                        <button onclick="setIndianCurrency('USD')" id="ind-curr-usd" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition">$ USD</button>
+                                    </div>
+                                    <span id="box-ind-winrate" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-white">65% WR</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                                    <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                                        <circle cx="32" cy="32" r="24" fill="transparent" stroke="#737373" stroke-opacity="0.25" stroke-width="8"/>
+                                        <circle id="pie-ind-only-arc" cx="32" cy="32" r="24" fill="transparent" stroke="#15803D" stroke-width="8" stroke-dasharray="95 150.8" stroke-dashoffset="0"/>
+                                    </svg>
+                                    <span id="pie-ind-only-pct" class="absolute font-mono font-bold text-[10px] text-white">63%</span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-baseline justify-between gap-1">
+                                        <span id="box-ind-pnl" class="font-display font-bold text-lg sem-profit">+₹3,570.00</span>
+                                        <span id="box-ind-bots-status" class="text-[10px] text-slate-400 font-mono">2/5 Active</span>
+                                    </div>
+                                    <p data-i18n="top_bot" class="text-[9px] uppercase tracking-wider text-slate-400 mt-1">Top Profitable Bot</p>
+                                    <div class="flex items-center justify-between gap-1">
+                                        <p id="box-ind-top-bot" class="font-display font-bold text-[11px] text-white truncate">NIFTY Opening Orderflow</p>
+                                        <span id="box-ind-top-pnl" class="font-mono font-bold text-[10px] sem-profit shrink-0">+₹1,176.00</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <button onclick="toggleDemoSimulator()" id="play-demo-btn" class="px-3.5 py-2 rounded-xl bg-white text-black font-display font-bold text-xs flex items-center gap-1.5 border border-white transition active:scale-95">
-                            <i id="play-demo-icon" data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
-                            <span id="play-demo-text">Play Demo</span>
-                        </button>
+
+                        <!-- Forex Market Profit Card -->
+                        <div onclick="openMarketPage('FOREX', 'ALL')" class="glass-card rounded-2xl p-3.5 lg:p-4 space-y-2.5 cursor-pointer hover:border-white/40 transition flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                    <i data-lucide="globe-2" class="w-3.5 h-3.5 text-white"></i> <span data-i18n="fx_profit">Forex Profit ($ USD)</span>
+                                </span>
+                                <span id="box-fx-winrate" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-white">66% WR</span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                                    <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                                        <circle cx="32" cy="32" r="24" fill="transparent" stroke="#737373" stroke-opacity="0.25" stroke-width="8"/>
+                                        <circle id="pie-fx-only-arc" cx="32" cy="32" r="24" fill="transparent" stroke="#15803D" stroke-width="8" stroke-dasharray="100 150.8" stroke-dashoffset="0"/>
+                                    </svg>
+                                    <span id="pie-fx-only-pct" class="absolute font-mono font-bold text-[10px] text-white">66%</span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-baseline justify-between gap-1">
+                                        <span id="box-fx-pnl" class="font-display font-bold text-lg sem-profit">+$45.00</span>
+                                        <span id="box-fx-bots-status" class="text-[10px] text-slate-400 font-mono">2/5 Active</span>
+                                    </div>
+                                    <p data-i18n="top_bot" class="text-[9px] uppercase tracking-wider text-slate-400 mt-1">Top Profitable Bot</p>
+                                    <div class="flex items-center justify-between gap-1">
+                                        <p id="box-fx-top-bot" class="font-display font-bold text-[11px] text-white truncate">XAU/USD London Scalp</p>
+                                        <span id="box-fx-top-pnl" class="font-mono font-bold text-[10px] sem-profit shrink-0">+$18.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- SEPARATE INDIAN & FOREX PROFIT ALLOCATION BREAKDOWN CARDS -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <!-- Indian Market Separate Allocation & P&L Card (With ₹ INR / $ USD Toggle) -->
-                    <div onclick="openMarketPage('INDIAN', 'ALL')" class="glass-card rounded-2xl p-3.5 space-y-2.5 cursor-pointer hover:border-white/40 transition">
-                        <div class="flex items-center justify-between gap-1">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                                <i data-lucide="landmark" class="w-3.5 h-3.5 text-white"></i> Indian Profit
-                            </span>
-                            <div class="flex items-center gap-1">
-                                <!-- Interactive INR / USD Currency Switcher -->
-                                <div onclick="event.stopPropagation()" class="flex items-center bg-space-950/85 p-0.5 rounded-md border border-white/20 text-[9px] font-mono">
-                                    <button onclick="setIndianCurrency('INR')" id="ind-curr-inr" class="px-1.5 py-0.5 rounded bg-white text-black font-bold transition">₹ INR</button>
-                                    <button onclick="setIndianCurrency('USD')" id="ind-curr-usd" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition">$ USD</button>
+                <!-- MIDDLE BENTO ROW: Today Market Condition (6 cols) + Bot Performance & Trade History Ledger (6 cols) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                    <!-- TODAY MARKET CONDITION WITH ANIMATED ROBOT & BILINGUAL NEWS -->
+                    <div class="lg:col-span-6 glass-card rounded-2xl p-3.5 lg:p-4 space-y-3 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <!-- Cute Eye-Rolling & Blinking AI Mood Robot Mascot -->
+                                <div onclick="toggleMarketMood()" title="Tap to toggle Bullish / Bearish AI Mood" id="mood-robot-container" class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center shrink-0 cursor-pointer transition-all hover:scale-105">
+                                    <svg id="mood-robot-svg" class="w-10 h-10 robot-mascot" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <line x1="32" y1="6" x2="32" y2="14" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/>
+                                        <circle class="robot-antenna-tip" cx="32" cy="5" r="3.2" fill="#22C55E"/>
+                                        <rect x="8" y="26" width="4" height="12" rx="2" fill="#22C55E" opacity="0.8"/>
+                                        <rect x="52" y="26" width="4" height="12" rx="2" fill="#22C55E" opacity="0.8"/>
+                                        <rect x="13" y="14" width="38" height="36" rx="12" fill="#0F172A" stroke="#22C55E" stroke-width="2.5"/>
+                                        <rect x="18" y="20" width="28" height="15" rx="7.5" fill="#020617"/>
+                                        <g class="robot-eye-lid">
+                                            <circle cx="25.5" cy="27.5" r="4.3" fill="#DCFCE7"/>
+                                            <circle class="robot-pupil-bull" cx="25.5" cy="27.5" r="2.2" fill="#15803D"/>
+                                            <circle cx="26.3" cy="26.5" r="0.8" fill="#FFFFFF"/>
+                                            <circle cx="38.5" cy="27.5" r="4.3" fill="#DCFCE7"/>
+                                            <circle class="robot-pupil-bull" cx="38.5" cy="27.5" r="2.2" fill="#15803D"/>
+                                            <circle cx="39.3" cy="26.5" r="0.8" fill="#FFFFFF"/>
+                                        </g>
+                                        <circle cx="19.5" cy="36.5" r="2.3" fill="#22C55E" opacity="0.45"/>
+                                        <circle cx="44.5" cy="36.5" r="2.3" fill="#22C55E" opacity="0.45"/>
+                                        <path d="M24 39.5 Q32 46.5 40 39.5" stroke="#22C55E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                                    </svg>
                                 </div>
-                                <span id="box-ind-winrate" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-white">65% WR</span>
+                                <div class="min-w-0">
+                                    <h3 data-i18n="mkt_cond_title" class="font-display font-bold text-xs sm:text-sm text-white truncate">Today Market Condition</h3>
+                                    <p id="mood-robot-caption" class="text-[10px] sem-profit font-medium truncate">AI Bot Buying • Smiling Bullish Trend</p>
+                                </div>
+                            </div>
+                            <button onclick="toggleMarketMood()" id="market-condition-pill" class="px-2.5 py-1 rounded-lg text-[10px] font-bold sem-profit-badge border shrink-0 transition active:scale-95">
+                                BULLISH • BUY ↑
+                            </button>
+                        </div>
+
+                        <!-- Why Market Is Bullish / Bearish Today + Upcoming High-Impact News (Auto-Translates to Tamil) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div id="today-news-box" class="bg-space-950/75 rounded-xl p-2.5 border border-emerald-500/30 space-y-1">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span id="today-news-badge" class="text-[9px] font-bold uppercase tracking-wider sem-profit flex items-center gap-1">
+                                        <i data-lucide="newspaper" class="w-3 h-3"></i>
+                                        <span data-i18n="why_bullish_label">Why Market Is Bullish Today</span>
+                                    </span>
+                                    <span class="text-[8px] font-mono px-1.5 py-0.5 rounded sem-profit-badge border">LIVE</span>
+                                </div>
+                                <p id="today-news-text" class="text-[10px] text-slate-300 leading-snug">
+                                    Strong FII & DII institutional inflows (+₹3,420 Cr), cooling US Treasury yields, and softer core inflation are driving sustained buying across NIFTY, BANKNIFTY & Gold.
+                                </p>
+                            </div>
+
+                            <div class="bg-space-950/75 rounded-xl p-2.5 border border-amber-500/30 space-y-1">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[9px] font-bold uppercase tracking-wider sem-warn flex items-center gap-1">
+                                        <i data-lucide="calendar-clock" class="w-3 h-3"></i>
+                                        <span data-i18n="upcoming_news_label">Upcoming Important News</span>
+                                    </span>
+                                    <span data-i18n="high_impact_badge" class="text-[8px] font-mono px-1.5 py-0.5 rounded sem-warn-badge border">HIGH IMPACT</span>
+                                </div>
+                                <ul id="upcoming-news-list" class="text-[10px] text-slate-300 space-y-1 leading-snug">
+                                    <li class="flex items-start justify-between gap-1">
+                                        <span>• <strong>RBI MPC Policy & Rate Outlook</strong></span>
+                                        <span class="font-mono text-[9px] sem-warn shrink-0">10:00 IST</span>
+                                    </li>
+                                    <li class="flex items-start justify-between gap-1">
+                                        <span>• <strong>US Fed FOMC Minutes & NFP Jobs</strong></span>
+                                        <span class="font-mono text-[9px] sem-loss shrink-0">19:00 IST</span>
+                                    </li>
+                                </ul>
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-3">
-                            <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
-                                <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
-                                    <circle cx="32" cy="32" r="24" fill="transparent" stroke="#262626" stroke-width="8"/>
-                                    <circle id="pie-ind-only-arc" cx="32" cy="32" r="24" fill="transparent" stroke="#15803D" stroke-width="8" stroke-dasharray="95 150.8" stroke-dashoffset="0"/>
-                                </svg>
-                                <span id="pie-ind-only-pct" class="absolute font-mono font-bold text-[10px] text-white">63%</span>
+                        <!-- Live Gold, Nifty & Bank Nifty Price + Bias Row -->
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-space-950/75 rounded-xl p-2 border border-white/10">
+                                <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">GOLD (XAU)</p>
+                                <p id="live-gold-price" class="font-mono font-bold text-xs text-white mt-0.5">$2,742.80</p>
+                                <span id="live-gold-bias" class="inline-block mt-1 px-1.5 py-0.5 rounded sem-profit-badge border text-[9px] font-mono font-bold">BULLISH ↑</span>
                             </div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-baseline justify-between gap-1">
-                                    <span id="box-ind-pnl" class="font-display font-bold text-lg sem-profit">+₹3,570.00</span>
-                                    <span id="box-ind-bots-status" class="text-[10px] text-slate-400 font-mono">2/5 Active</span>
-                                </div>
-                                <p class="text-[9px] uppercase tracking-wider text-slate-400 mt-1">Top Profitable Bot</p>
-                                <div class="flex items-center justify-between gap-1">
-                                    <p id="box-ind-top-bot" class="font-display font-bold text-[11px] text-white truncate">NIFTY Opening Orderflow</p>
-                                    <span id="box-ind-top-pnl" class="font-mono font-bold text-[10px] sem-profit shrink-0">+₹1,176.00</span>
-                                </div>
+                            <div class="bg-space-950/75 rounded-xl p-2 border border-white/10">
+                                <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">NIFTY 50</p>
+                                <p id="live-nifty-price" class="font-mono font-bold text-xs text-white mt-0.5">₹24,185.40</p>
+                                <span id="live-nifty-bias" class="inline-block mt-1 px-1.5 py-0.5 rounded sem-profit-badge border text-[9px] font-mono font-bold">BULLISH ↑</span>
                             </div>
+                            <div class="bg-space-950/75 rounded-xl p-2 border border-white/10">
+                                <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">BANK NIFTY</p>
+                                <p id="live-bnf-price" class="font-mono font-bold text-xs text-white mt-0.5">₹51,920.15</p>
+                                <span id="live-bnf-bias" class="inline-block mt-1 px-1.5 py-0.5 rounded sem-warn-badge border text-[9px] font-mono font-bold">BREAKOUT ↑</span>
+                            </div>
+                        </div>
+
+                        <!-- Bias Breakdown by Strategy Horizon -->
+                        <div class="grid grid-cols-4 gap-1.5 text-center">
+                            <button onclick="openMarketPage('FOREX', 'Scalping')" class="bg-space-950/60 hover:border-white/35 rounded-xl p-2 border border-white/10 transition">
+                                <p class="text-[9px] text-slate-400 uppercase font-semibold">Scalping</p>
+                                <p id="bias-scalping" class="font-display font-bold text-[10px] sem-profit mt-0.5">LONG 74%</p>
+                            </button>
+                            <button onclick="openMarketPage('INDIAN', 'Intraday')" class="bg-space-950/60 hover:border-white/35 rounded-xl p-2 border border-white/10 transition">
+                                <p class="text-[9px] text-slate-400 uppercase font-semibold">Intraday</p>
+                                <p id="bias-intraday" class="font-display font-bold text-[10px] sem-profit mt-0.5">BUY DIP</p>
+                            </button>
+                            <button onclick="openMarketPage('FOREX', 'Swing')" class="bg-space-950/60 hover:border-white/35 rounded-xl p-2 border border-white/10 transition">
+                                <p class="text-[9px] text-slate-400 uppercase font-semibold">Swing</p>
+                                <p id="bias-swing" class="font-display font-bold text-[10px] sem-warn mt-0.5">BULLISH</p>
+                            </button>
+                            <button onclick="openMarketPage('INDIAN', 'Positional')" class="bg-space-950/60 hover:border-white/35 rounded-xl p-2 border border-white/10 transition">
+                                <p class="text-[9px] text-slate-400 uppercase font-semibold">Positional</p>
+                                <p id="bias-positional" class="font-display font-bold text-[10px] sem-warn mt-0.5">ACCUM.</p>
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Forex Market Separate Allocation & P&L Card (Always in $ USD) -->
-                    <div onclick="openMarketPage('FOREX', 'ALL')" class="glass-card rounded-2xl p-3.5 space-y-2.5 cursor-pointer hover:border-white/40 transition">
+                    <!-- BOT PERFORMANCE & TRADE HISTORY LEDGER ON DASHBOARD -->
+                    <div class="lg:col-span-6 glass-card rounded-2xl p-3.5 lg:p-4 space-y-3 flex flex-col justify-between">
                         <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                                <i data-lucide="globe-2" class="w-3.5 h-3.5 text-white"></i> Forex Profit ($ USD)
-                            </span>
-                            <span id="box-fx-winrate" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-white">66% WR</span>
-                        </div>
-
-                        <div class="flex items-center gap-3">
-                            <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
-                                <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
-                                    <circle cx="32" cy="32" r="24" fill="transparent" stroke="#262626" stroke-width="8"/>
-                                    <circle id="pie-fx-only-arc" cx="32" cy="32" r="24" fill="transparent" stroke="#15803D" stroke-width="8" stroke-dasharray="100 150.8" stroke-dashoffset="0"/>
-                                </svg>
-                                <span id="pie-fx-only-pct" class="absolute font-mono font-bold text-[10px] text-white">66%</span>
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-baseline justify-between gap-1">
-                                    <span id="box-fx-pnl" class="font-display font-bold text-lg sem-profit">+$45.00</span>
-                                    <span id="box-fx-bots-status" class="text-[10px] text-slate-400 font-mono">2/5 Active</span>
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
                                 </div>
-                                <p class="text-[9px] uppercase tracking-wider text-slate-400 mt-1">Top Profitable Bot</p>
-                                <div class="flex items-center justify-between gap-1">
-                                    <p id="box-fx-top-bot" class="font-display font-bold text-[11px] text-white truncate">XAU/USD London Scalp</p>
-                                    <span id="box-fx-top-pnl" class="font-mono font-bold text-[10px] sem-profit shrink-0">+$18.00</span>
+                                <div>
+                                    <h3 data-i18n="perf_hist_title" class="font-display font-bold text-xs sm:text-sm text-white">Bot Performance & Trade History Ledger</h3>
+                                    <p data-i18n="perf_hist_sub" class="text-[10px] text-slate-400">Strategy efficiency & verified execution fills</p>
                                 </div>
                             </div>
+                            <button onclick="switchTab('history')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 text-[10px] font-display font-bold transition active:scale-95 shrink-0">
+                                <span data-i18n="full_ledger">Full Ledger →</span>
+                            </button>
+                        </div>
+
+                        <!-- Strategy Performance Leaderboard Strip -->
+                        <div id="dash-strategy-perf-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+
+                        <!-- Recent Transaction History Rows -->
+                        <div class="pt-2 border-t border-white/10 space-y-1.5">
+                            <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
+                                <span data-i18n="recent_tx">Recent Bot Transactions</span>
+                                <span id="dash-tx-count" class="font-mono">3 Fills</span>
+                            </div>
+                            <div id="dash-recent-history" class="space-y-1.5"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- TODAY MARKET CONDITION & MULTI-HORIZON BIAS MATRIX (Scalping, Intraday, Swing, Positional) -->
-                <div class="glass-card rounded-2xl p-3.5 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <div class="w-7 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0">
-                                <i data-lucide="compass" class="w-4 h-4"></i>
+                <!-- BOTTOM BENTO ROW: Live Deployed AI Bots (7 cols) + Live Market Price & Watchlist + API Bridge (5 cols) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                    <!-- LIVE ACTIVE BOTS MONITOR ON DASHBOARD -->
+                    <div class="lg:col-span-7 glass-card rounded-2xl p-3.5 lg:p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="radio" class="w-4 h-4 text-white"></i>
+                                <div>
+                                    <h3 data-i18n="live_bots_title" class="font-display font-bold text-xs sm:text-sm text-white">Live Deployed AI Bots</h3>
+                                    <p data-i18n="live_bots_sub" class="text-[10px] text-slate-400">Tap any bot to inspect behavior, edit risk, or run signal</p>
+                                </div>
                             </div>
-                            <div>
-                                <h3 class="font-display font-bold text-xs sm:text-sm text-white">Today Market Condition & Horizon Bias</h3>
-                                <p class="text-[10px] text-slate-400">Live directional bias guiding bot execution</p>
-                            </div>
+                            <button onclick="openBuilderModal()" class="px-2.5 py-1 rounded-lg bg-white text-black font-display font-bold text-[10px] flex items-center gap-1 transition active:scale-95 shrink-0">
+                                <i data-lucide="plus" class="w-3 h-3"></i> <span data-i18n="build_bot">Build Bot</span>
+                            </button>
                         </div>
-                        <span id="market-condition-pill" class="px-2 py-1 rounded-md text-[10px] font-bold sem-profit-badge border shrink-0">
-                            TRENDING • RISK-ON
-                        </span>
+                        <div id="dashboard-active-bots" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5"></div>
                     </div>
 
-                    <!-- Live Gold, Nifty & Bank Nifty Price + Bias Row -->
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="bg-space-950/75 rounded-xl p-2 border border-white/10">
-                            <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">GOLD (XAU/USD)</p>
-                            <p id="live-gold-price" class="font-mono font-bold text-xs text-white mt-0.5">$2,742.80</p>
-                            <span id="live-gold-bias" class="inline-block mt-1 px-1.5 py-0.5 rounded sem-profit-badge border text-[9px] font-mono font-bold">BULLISH ↑</span>
-                        </div>
-                        <div class="bg-space-950/75 rounded-xl p-2 border border-white/10">
-                            <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">NIFTY 50 (INR)</p>
-                            <p id="live-nifty-price" class="font-mono font-bold text-xs text-white mt-0.5">₹24,185.40</p>
-                            <span id="live-nifty-bias" class="inline-block mt-1 px-1.5 py-0.5 rounded sem-profit-badge border text-[9px] font-mono font-bold">BULLISH ↑</span>
-                        </div>
-                        <div class="bg-space-950/75 rounded-xl p-2 border border-white/10">
-                            <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">BANK NIFTY (INR)</p>
-                            <p id="live-bnf-price" class="font-mono font-bold text-xs text-white mt-0.5">₹51,920.15</p>
-                            <span id="live-bnf-bias" class="inline-block mt-1 px-1.5 py-0.5 rounded sem-warn-badge border text-[9px] font-mono font-bold">BREAKOUT ↑</span>
-                        </div>
-                    </div>
-
-                    <!-- Bias Breakdown by Strategy Horizon -->
-                    <div class="grid grid-cols-4 gap-1.5 text-center">
-                        <button onclick="openMarketPage('FOREX', 'Scalping')" class="bg-space-950/60 hover:border-white/35 rounded-xl p-2 border border-white/10 transition">
-                            <p class="text-[9px] text-slate-400 uppercase font-semibold">Scalping</p>
-                            <p id="bias-scalping" class="font-display font-bold text-[10px] sem-profit mt-0.5">LONG 74%</p>
-                        </button>
-                        <button onclick="openMarketPage('INDIAN', 'Intraday')" class="bg-space-950/60 hover:border-white/35 rounded-xl p-2 border border-white/10 transition">
-                            <p class="text-[9px] text-slate-400 uppercase font-semibold">Intraday</p>
-                            <p id="bias-intraday" class="font-display font-bold text-[10px] sem-profit mt-0.5">BUY DIP</p>
-                        </button>
-                        <button onclick="openMarketPage('FOREX', 'Swing')" class="bg-space-950/60 hover:border-white/35 rounded-xl p-2 border border-white/10 transition">
-                            <p class="text-[9px] text-slate-400 uppercase font-semibold">Swing</p>
-                            <p id="bias-swing" class="font-display font-bold text-[10px] sem-warn mt-0.5">BULLISH</p>
-                        </button>
-                        <button onclick="openMarketPage('INDIAN', 'Positional')" class="bg-space-950/60 hover:border-white/35 rounded-xl p-2 border border-white/10 transition">
-                            <p class="text-[9px] text-slate-400 uppercase font-semibold">Positional</p>
-                            <p id="bias-positional" class="font-display font-bold text-[10px] sem-warn mt-0.5">ACCUM.</p>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- BOT PERFORMANCE & RECENT TRANSACTION HISTORY ON DASHBOARD -->
-                <div class="glass-card rounded-2xl p-3.5 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <div class="w-7 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0">
-                                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                    <!-- RIGHT COLUMN: LIVE MARKET PRICE, WATCHLIST (+ Add Asset) & API BRIDGE -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="glass-card rounded-2xl p-3.5 lg:p-4 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <div class="w-7 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0">
+                                        <i data-lucide="activity" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h3 data-i18n="asset_pulse_title" class="font-display font-bold text-xs sm:text-sm text-white truncate">Live Market Price & Watchlist</h3>
+                                        <p data-i18n="asset_pulse_sub" class="text-[10px] text-slate-400 truncate">Add & track any Indian, Forex, Gold or Crypto asset</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button onclick="openAddAssetModal()" class="px-2.5 py-1 rounded-lg bg-white text-black text-[10px] font-display font-bold flex items-center gap-1 transition active:scale-95">
+                                        <i data-lucide="plus" class="w-3 h-3"></i> <span data-i18n="add_asset_btn">Add Asset</span>
+                                    </button>
+                                    <button onclick="pulseLiveAssetFeed()" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-[10px] font-mono font-bold flex items-center gap-1 transition active:scale-95">
+                                        <i data-lucide="refresh-cw" class="w-3 h-3"></i> Tick
+                                    </button>
+                                </div>
                             </div>
-                            <div>
-                                <h3 class="font-display font-bold text-xs sm:text-sm text-white">Bot Performance & Transaction History</h3>
-                                <p class="text-[10px] text-slate-400">Strategy efficiency & recent verified execution fills</p>
-                            </div>
+
+                            <div id="asset-pulse-list" class="space-y-2"></div>
                         </div>
-                        <button onclick="switchTab('history')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 text-[10px] font-display font-bold transition active:scale-95">
-                            Full Ledger →
-                        </button>
-                    </div>
 
-                    <!-- Strategy Performance Leaderboard Strip -->
-                    <div id="dash-strategy-perf-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-
-                    <!-- Recent Transaction History Rows -->
-                    <div class="pt-2 border-t border-white/10 space-y-1.5">
-                        <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
-                            <span>Recent Bot Transactions</span>
-                            <span id="dash-tx-count" class="font-mono">3 Fills</span>
-                        </div>
-                        <div id="dash-recent-history" class="space-y-1.5"></div>
-                    </div>
-                </div>
-
-                <!-- LIVE ACTIVE BOTS MONITOR ON DASHBOARD -->
-                <div class="glass-card rounded-2xl p-3.5 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="radio" class="w-4 h-4 text-white"></i>
-                            <div>
-                                <h3 class="font-display font-bold text-xs sm:text-sm text-white">Live Deployed AI Bots</h3>
-                                <p class="text-[10px] text-slate-400">Tap any bot to inspect behavior, edit risk, or run signal</p>
+                        <!-- API INTEGRATION STATUS GADGET -->
+                        <div onclick="openApiModal()" class="glass-card rounded-2xl p-3.5 lg:p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-white/40 transition">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+                                    <i data-lucide="plug-zap" class="w-5 h-5 sem-profit"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5">
+                                        <h3 data-i18n="api_card_title" class="font-display font-bold text-xs sm:text-sm text-white truncate">Broker & Market Data API Bridge</h3>
+                                        <span id="api-card-pill" class="px-1.5 py-0.5 rounded sem-profit-badge border text-[9px] font-mono font-bold shrink-0">2 CONNECTED</span>
+                                    </div>
+                                    <p data-i18n="api_card_sub" class="text-[10px] text-slate-400 truncate mt-0.5">Zerodha Kite • Angel One • MT5 • TradingView Webhook</p>
+                                </div>
                             </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
                         </div>
-                        <button onclick="openBuilderModal()" class="px-2.5 py-1 rounded-lg bg-white text-black font-display font-bold text-[10px] flex items-center gap-1 transition active:scale-95">
-                            <i data-lucide="plus" class="w-3 h-3"></i> Build Bot
-                        </button>
                     </div>
-                    <div id="dashboard-active-bots" class="space-y-2"></div>
-                </div>
-
-                <!-- LIVE ASSET PULSE MONITOR (Gold, NIFTY 50, BANK NIFTY Movement & Active Bot Alignment) -->
-                <div class="glass-card rounded-2xl p-3.5 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <div class="w-7 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0">
-                                <i data-lucide="activity" class="w-4 h-4"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-display font-bold text-xs sm:text-sm text-white">Live Asset Pulse & Bot Alignment</h3>
-                                <p class="text-[10px] text-slate-400">Real-time Gold, NIFTY & BANKNIFTY trend telemetry</p>
-                            </div>
-                        </div>
-                        <button onclick="pulseLiveAssetFeed()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-[10px] font-mono font-bold flex items-center gap-1 transition active:scale-95">
-                            <i data-lucide="refresh-cw" class="w-3 h-3"></i> Tick
-                        </button>
-                    </div>
-
-                    <div id="asset-pulse-list" class="space-y-2"></div>
                 </div>
             </section>
 
             <!-- ==================== VIEW 2: DEDICATED MARKET WORKSPACE PAGE (INDIAN OR FOREX) ==================== -->
             <section id="tab-market-page" class="hidden space-y-3.5">
-                <!-- Back Header & Market Switcher -->
-                <div class="glass-card rounded-2xl p-3.5 space-y-3">
+                <div class="glass-card rounded-2xl p-3.5 lg:p-4 space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <button onclick="switchTab('dashboard')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold flex items-center gap-1.5 border border-white/15 transition active:scale-95">
-                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Dashboard
+                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span data-i18n="nav_dash">Dashboard</span>
                         </button>
 
                         <div class="flex items-center gap-1 bg-space-950/80 p-1 rounded-xl border border-white/15 text-[11px]">
@@ -668,10 +823,8 @@
                         </button>
                     </div>
 
-                    <!-- Live Market Ticker Strip -->
                     <div id="mp-ticker-strip" class="grid grid-cols-3 gap-2 text-center"></div>
 
-                    <!-- 5 Horizon Filter Pills -->
                     <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
                         <button onclick="setMarketHorizon('ALL')" data-mh="ALL" class="mh-pill px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white text-black shrink-0 transition">All Horizons</button>
                         <button onclick="setMarketHorizon('Scalping')" data-mh="Scalping" class="mh-pill px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/5 text-slate-300 border border-white/10 shrink-0 transition">Scalping</button>
@@ -682,8 +835,7 @@
                     </div>
                 </div>
 
-                <!-- Market Bots List (With Start/Run, Behavior, Details, Edit, Risk) -->
-                <div id="mp-bots-list" class="space-y-3"></div>
+                <div id="mp-bots-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
             </section>
 
             <!-- ==================== VIEW 3: ALL BOTS & STRATEGY STUDIO ==================== -->
@@ -698,14 +850,14 @@
                     </button>
                 </div>
 
-                <div id="bots-list" class="space-y-3"></div>
+                <div id="bots-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
             </section>
 
-            <!-- ==================== VIEW 4: HISTORY & ACCOUNT LEDGER (Inspired by Reference) ==================== -->
+            <!-- ==================== VIEW 4: HISTORY & ACCOUNT LEDGER ==================== -->
             <section id="tab-history" class="hidden space-y-3.5">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
-                        <h2 class="font-display font-bold text-base text-white">HISTORY</h2>
+                        <h2 data-i18n="hist_header" class="font-display font-bold text-base text-white">TRADE HISTORY LEDGER</h2>
                         <span class="px-2 py-0.5 rounded-md bg-white/10 text-slate-300 text-[10px] font-semibold">Positions</span>
                     </div>
                     <div class="flex items-center gap-1 bg-space-950/70 p-1 rounded-xl border border-white/10 text-[11px]">
@@ -715,11 +867,9 @@
                     </div>
                 </div>
 
-                <!-- Execution Fill Rows -->
-                <div id="history-list" class="space-y-2"></div>
+                <div id="history-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
 
-                <!-- Account Ledger Summary Card (Matching Reference Footer) -->
-                <div class="glass-card rounded-2xl p-3.5 space-y-2 text-xs border border-white/15">
+                <div class="glass-card rounded-2xl p-3.5 lg:p-4 space-y-2 text-xs border border-white/15">
                     <div class="flex justify-between text-slate-400">
                         <span>Deposit</span>
                         <span id="ledger-deposit" class="font-mono font-semibold text-white">$1,000.00</span>
@@ -730,7 +880,7 @@
                     </div>
                     <div class="flex justify-between text-slate-400">
                         <span>Bot Net Profit</span>
-                        <span id="ledger-profit" class="font-mono font-semibold text-white">+$42.50</span>
+                        <span id="ledger-profit" class="font-mono font-semibold sem-profit">+$87.50</span>
                     </div>
                     <div class="flex justify-between text-slate-400">
                         <span>Swap / Commission</span>
@@ -738,14 +888,14 @@
                     </div>
                     <div class="flex justify-between pt-2 border-t border-white/15 text-sm font-display font-bold text-white">
                         <span>Balance</span>
-                        <span id="ledger-balance" class="font-mono">$1,042.50</span>
+                        <span id="ledger-balance" class="font-mono">$1,087.50</span>
                     </div>
                 </div>
             </section>
 
-            <!-- ==================== VIEW 5: BOT MARKETPLACE (Subscription Strategy Store) ==================== -->
+            <!-- ==================== VIEW 5: BOT MARKETPLACE ==================== -->
             <section id="tab-marketplace" class="hidden space-y-4">
-                <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                <div class="glass-card rounded-2xl p-3.5 lg:p-4 flex items-center justify-between gap-2">
                     <div>
                         <div class="flex items-center gap-1.5">
                             <span class="px-2 py-0.5 rounded bg-white text-black text-[9px] font-bold uppercase">Marketplace</span>
@@ -759,7 +909,6 @@
                     </button>
                 </div>
 
-                <!-- Marketplace Filter Pills -->
                 <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
                     <button onclick="setMarketplaceFilter('ALL')" data-mk="ALL" class="mk-pill px-3 py-1 rounded-lg text-[11px] font-bold bg-white text-black shrink-0 transition">All Strategies</button>
                     <button onclick="setMarketplaceFilter('FOREX')" data-mk="FOREX" class="mk-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-300 border border-white/10 shrink-0 transition">Forex & Gold</button>
@@ -767,33 +916,45 @@
                     <button onclick="setMarketplaceFilter('SUBSCRIBED')" data-mk="SUBSCRIBED" class="mk-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-300 border border-white/10 shrink-0 transition">Subscribed</button>
                 </div>
 
-                <!-- Subscription Cards Container -->
-                <div id="marketplace-list" class="space-y-4"></div>
+                <div id="marketplace-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </section>
 
-            <!-- ==================== VIEW 6: MORE & ECOSYSTEM HUB (Inspired by Reference) ==================== -->
+            <!-- ==================== VIEW 6: MORE & ECOSYSTEM HUB ==================== -->
             <section id="tab-more" class="hidden space-y-4">
-                <!-- Featured Bot Trading & Marketplace Banner -->
-                <div onclick="switchTab('marketplace')" class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-white/40 transition active:scale-[0.99]">
-                    <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/25 flex items-center justify-center shrink-0">
-                            <i data-lucide="bot" class="w-5 h-5 text-white"></i>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-1.5">
-                                <h3 class="font-display font-bold text-sm text-white">Bot Trading</h3>
-                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-white"></i>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div onclick="switchTab('marketplace')" class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-white/40 transition active:scale-[0.99]">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/25 flex items-center justify-center shrink-0">
+                                <i data-lucide="bot" class="w-5 h-5 text-white"></i>
                             </div>
-                            <p class="text-[11px] text-slate-400 mt-0.5">Automated strategies • Bot Marketplace</p>
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <h3 class="font-display font-bold text-sm text-white">Bot Trading</h3>
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-white"></i>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-0.5">Automated strategies • Bot Marketplace</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+
+                    <div onclick="openApiModal()" class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-white/40 transition active:scale-[0.99]">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/25 flex items-center justify-center shrink-0">
+                                <i data-lucide="plug-zap" class="w-5 h-5 sem-profit"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-white">API Integrations & Webhooks</h3>
+                                <p class="text-[11px] text-slate-400 mt-0.5">Connect Indian Brokers, MT5 & Live Market Feeds</p>
+                            </div>
+                        </div>
                         <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
                     </div>
                 </div>
 
-                <!-- INVEST Section -->
                 <div class="space-y-2">
                     <p class="text-[10px] font-bold tracking-widest uppercase text-slate-400 px-1">Invest</p>
                     <div class="grid grid-cols-2 gap-2.5">
@@ -812,16 +973,15 @@
                     </div>
                 </div>
 
-                <!-- TOOLS Section -->
                 <div class="space-y-2">
-                    <p class="text-[10px] font-bold tracking-widest uppercase text-slate-400 px-1">Tools</p>
+                    <p class="text-[10px] font-bold tracking-widest uppercase text-slate-400 px-1">Tools & Manage</p>
                     <div class="glass-card rounded-2xl divide-y divide-white/10">
                         <button onclick="openMarketPage('FOREX', 'ALL')" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
                             <div class="flex items-center gap-3">
                                 <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
                                     <i data-lucide="trending-up" class="w-4 h-4 text-white"></i>
                                 </div>
-                                <span class="font-display font-bold text-xs text-white">Market Analysis & Quotes</span>
+                                <span class="font-display font-bold text-xs text-white">Market Analysis & Live Quotes</span>
                             </div>
                             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
                         </button>
@@ -834,13 +994,6 @@
                             </div>
                             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
                         </button>
-                    </div>
-                </div>
-
-                <!-- MANAGE Section -->
-                <div class="space-y-2">
-                    <p class="text-[10px] font-bold tracking-widest uppercase text-slate-400 px-1">Manage</p>
-                    <div class="glass-card rounded-2xl divide-y divide-white/10">
                         <button onclick="switchTab('risk')" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
                             <div class="flex items-center gap-3">
                                 <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
@@ -865,7 +1018,7 @@
 
             <!-- ==================== VIEW 7: GLOBAL RISK MANAGEMENT ==================== -->
             <section id="tab-risk" class="hidden space-y-4">
-                <div class="glass-card rounded-2xl p-4 space-y-4">
+                <div class="glass-card rounded-2xl p-4 space-y-4 max-w-2xl mx-auto">
                     <div>
                         <h2 class="font-display font-bold text-base text-white">Global Capital Protection & Risk Rules</h2>
                         <p class="text-xs text-slate-400">Account-wide circuit breakers across all bots</p>
@@ -903,6 +1056,93 @@
 
         </main>
 
+        <!-- ==================== ADD ANY ASSET MODAL ==================== -->
+        <div id="add-asset-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="glass-card w-full max-w-md rounded-t-3xl sm:rounded-2xl p-4 sm:p-5 space-y-4 border border-white/25">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                    <div>
+                        <h3 data-i18n="add_asset_modal_title" class="font-display font-bold text-base text-white">Add Any Asset to Watchlist</h3>
+                        <p data-i18n="add_asset_modal_sub" class="text-[11px] text-slate-400">Track custom stocks, indices, Forex pairs, commodities or crypto</p>
+                    </div>
+                    <button onclick="closeAddAssetModal()" class="p-1.5 rounded-xl bg-white/10 text-white hover:bg-white/20">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Asset Symbol</label>
+                            <input id="new-asset-symbol" type="text" placeholder="e.g., RELIANCE / BTCUSD" class="w-full px-3 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Market Segment</label>
+                            <select id="new-asset-market" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
+                                <option value="INDIAN">Indian (NSE / ₹)</option>
+                                <option value="FOREX">Forex / Crypto ($)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Current Price</label>
+                            <input id="new-asset-price" type="text" placeholder="e.g., 2,985.50" class="w-full px-3 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">AI Condition Bias</label>
+                            <select id="new-asset-bias" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
+                                <option value="BULLISH • BUY FLOW">Bullish • Buy Flow</option>
+                                <option value="BREAKOUT • MOMENTUM">Breakout • Momentum</option>
+                                <option value="BEARISH • SHORT BIAS">Bearish • Short Bias</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] text-slate-400 block mb-1">Assigned AI Strategy Bot</label>
+                        <input id="new-asset-bot" type="text" placeholder="e.g., Multi-Asset AI Breakout Bot" class="w-full px-3 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
+                    </div>
+                </div>
+
+                <button onclick="addCustomAsset()" class="w-full py-3 rounded-xl bg-white text-black font-display font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i> <span data-i18n="save_asset_btn">Add & Keep on Dashboard</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== API INTEGRATION HUB MODAL ==================== -->
+        <div id="api-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="glass-card w-full max-w-md rounded-t-3xl sm:rounded-2xl p-4 sm:p-5 space-y-4 max-h-[90vh] overflow-y-auto border border-white/25">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                    <div>
+                        <h3 class="font-display font-bold text-base text-white">API Integrations & Live Feeds</h3>
+                        <p class="text-[11px] text-slate-400">Connect Indian Brokers, Forex MT5 & Webhook Signals</p>
+                    </div>
+                    <button onclick="closeApiModal()" class="p-1.5 rounded-xl bg-white/10 text-white hover:bg-white/20">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div id="api-providers-list" class="space-y-2.5"></div>
+
+                <div class="bg-space-950/75 rounded-xl p-3 border border-white/10 space-y-2.5">
+                    <p class="text-[11px] font-display font-bold text-white uppercase tracking-wider">Connect Custom Broker / Market Feed API</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input id="custom-api-name" type="text" placeholder="Broker Name (e.g. Dhan HQ)" class="px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
+                        <select id="custom-api-market" class="px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
+                            <option value="INDIAN">Indian NSE/BSE</option>
+                            <option value="FOREX">Forex & Gold</option>
+                        </select>
+                    </div>
+                    <input id="custom-api-key" type="password" placeholder="Paste API Key / Access Token..." class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
+                    <button onclick="connectCustomApi()" class="w-full py-2.5 rounded-xl bg-white text-black font-display font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                        <i data-lucide="link" class="w-3.5 h-3.5"></i> Verify & Connect API
+                    </button>
+                </div>
+            </div>
+        </div>
+
         <!-- ==================== BOT INSPECTOR, BEHAVIOR & RISK EDITOR MODAL ==================== -->
         <div id="bot-inspector-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
             <div class="glass-card w-full max-w-md rounded-t-3xl sm:rounded-2xl p-4 sm:p-5 space-y-4 max-h-[90vh] overflow-y-auto border border-white/25">
@@ -911,7 +1151,7 @@
                         <div class="flex items-center gap-1.5">
                             <span id="insp-market-badge" class="text-[10px] px-2 py-0.5 rounded bg-white text-black font-bold">INDIAN</span>
                             <span id="insp-horizon-badge" class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-white font-mono">Scalping</span>
-                            <span id="insp-status-badge" class="text-[10px] px-2 py-0.5 rounded bg-white/15 text-white font-bold">RUNNING</span>
+                            <span id="insp-status-badge" class="text-[10px] px-2 py-0.5 rounded sem-profit-badge border font-bold">RUNNING</span>
                         </div>
                         <h3 id="insp-bot-name" class="font-display font-bold text-base sm:text-lg text-white mt-1.5">Bot Name</h3>
                     </div>
@@ -920,23 +1160,22 @@
                     </button>
                 </div>
 
-                <!-- Live Bot Behavior & Telemetry Box -->
                 <div class="bg-space-950/80 rounded-xl p-3 border border-white/10 space-y-2">
                     <div class="flex items-center justify-between text-[11px]">
                         <span class="text-slate-400 font-medium flex items-center gap-1.5">
                             <i data-lucide="cpu" class="w-3.5 h-3.5 text-white"></i> Live Execution Behavior
                         </span>
-                        <span id="insp-behavior-state" class="font-mono text-white font-bold">SCANNING ORDERFLOW</span>
+                        <span id="insp-behavior-state" class="font-mono sem-profit font-bold">SCANNING ORDERFLOW</span>
                     </div>
                     <p id="insp-behavior-desc" class="text-xs text-slate-300 leading-relaxed"></p>
                     <div class="grid grid-cols-3 gap-2 pt-1 text-center text-[10px]">
                         <div class="bg-white/5 rounded-lg p-1.5">
                             <span class="text-slate-400 block">Win Rate</span>
-                            <strong id="insp-winrate" class="text-white text-xs">65%</strong>
+                            <strong id="insp-winrate" class="sem-profit text-xs">65%</strong>
                         </div>
                         <div class="bg-white/5 rounded-lg p-1.5">
                             <span class="text-slate-400 block">Net PnL</span>
-                            <strong id="insp-pnl" class="text-white text-xs">+$14.00</strong>
+                            <strong id="insp-pnl" class="sem-profit text-xs">+$14.00</strong>
                         </div>
                         <div class="bg-white/5 rounded-lg p-1.5">
                             <span class="text-slate-400 block">Target R:R</span>
@@ -945,18 +1184,17 @@
                     </div>
                 </div>
 
-                <!-- Edit Strategy & Bot Risk Management Form -->
                 <div class="space-y-3">
                     <p class="text-xs font-display font-bold text-white uppercase tracking-wider">Edit Strategy & Bot Risk Management</p>
 
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">Strategy Name</label>
-                            <input id="edit-bot-name" type="text" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                            <input id="edit-bot-name" type="text" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
                         </div>
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">Horizon / Style</label>
-                            <select id="edit-bot-horizon" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                            <select id="edit-bot-horizon" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
                                 <option value="Scalping">Scalping</option>
                                 <option value="Intraday">Intraday</option>
                                 <option value="Swing">Swing</option>
@@ -969,15 +1207,15 @@
                     <div class="grid grid-cols-3 gap-2">
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">Timeframe</label>
-                            <input id="edit-bot-tf" type="text" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                            <input id="edit-bot-tf" type="text" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
                         </div>
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">Risk / Trade ($)</label>
-                            <input id="edit-bot-risk" type="number" min="1" max="500" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                            <input id="edit-bot-risk" type="number" min="1" max="500" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
                         </div>
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">Reward Ratio</label>
-                            <select id="edit-bot-rr" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                            <select id="edit-bot-rr" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
                                 <option value="1:1.5">1 : 1.5</option>
                                 <option value="1:2.0">1 : 2.0</option>
                                 <option value="1:2.5">1 : 2.5</option>
@@ -989,7 +1227,7 @@
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">Stop Loss Mode</label>
-                            <select id="edit-bot-sl" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                            <select id="edit-bot-sl" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
                                 <option value="ATR Dynamic Trailing">ATR Dynamic Trailing</option>
                                 <option value="Fixed Structure SL">Fixed Structure SL</option>
                                 <option value="Break-Even Auto Lock">Break-Even Auto Lock</option>
@@ -997,17 +1235,16 @@
                         </div>
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">Max Daily Trades</label>
-                            <input id="edit-bot-maxtrades" type="number" min="1" max="50" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                            <input id="edit-bot-maxtrades" type="number" min="1" max="50" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
                         </div>
                     </div>
 
                     <div>
                         <label class="text-[10px] text-slate-400 block mb-1">Entry & Filter Rules</label>
-                        <textarea id="edit-bot-logic" rows="2" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white"></textarea>
+                        <textarea id="edit-bot-logic" rows="2" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none"></textarea>
                     </div>
                 </div>
 
-                <!-- Action Footer: Save, Start/Stop, Easy Play Run -->
                 <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10">
                     <button onclick="saveBotEdits()" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-display font-bold text-xs border border-white/20 transition active:scale-95">
                         Save Edits
@@ -1038,20 +1275,20 @@
                 <div class="space-y-3">
                     <div>
                         <label class="text-[10px] text-slate-400 block mb-1">Bot / Strategy Name</label>
-                        <input id="new-bot-name" type="text" placeholder="e.g., NIFTY VWAP Reversal Pro" class="w-full px-3 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                        <input id="new-bot-name" type="text" placeholder="e.g., NIFTY VWAP Reversal Pro" class="w-full px-3 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
                     </div>
 
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">Market</label>
-                            <select id="new-bot-market" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                            <select id="new-bot-market" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
                                 <option value="INDIAN">Indian Market (NSE/BSE)</option>
                                 <option value="FOREX">Forex & Gold (FX)</option>
                             </select>
                         </div>
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">Trading Style</label>
-                            <select id="new-bot-horizon" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                            <select id="new-bot-horizon" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
                                 <option value="Scalping">Scalping</option>
                                 <option value="Intraday">Intraday</option>
                                 <option value="Swing">Swing</option>
@@ -1064,15 +1301,15 @@
                     <div class="grid grid-cols-3 gap-2">
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">Timeframe</label>
-                            <input id="new-bot-tf" type="text" value="5m" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                            <input id="new-bot-tf" type="text" value="5m" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
                         </div>
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">Risk / Trade ($)</label>
-                            <input id="new-bot-risk" type="number" value="10" min="1" max="500" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                            <input id="new-bot-risk" type="number" value="10" min="1" max="500" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
                         </div>
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">Target R:R</label>
-                            <select id="new-bot-rr" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white">
+                            <select id="new-bot-rr" class="w-full px-2.5 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none">
                                 <option value="1:1.5">1 : 1.5</option>
                                 <option value="1:2.0">1 : 2.0</option>
                                 <option value="1:3.0">1 : 3.0</option>
@@ -1082,7 +1319,7 @@
 
                     <div>
                         <label class="text-[10px] text-slate-400 block mb-1">Execution Logic & Indicators</label>
-                        <textarea id="new-bot-logic" rows="2" placeholder="EMA 9/21 crossover + RSI > 55 + Volume confirmation" class="w-full px-3 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white"></textarea>
+                        <textarea id="new-bot-logic" rows="2" placeholder="EMA 9/21 crossover + RSI > 55 + Volume confirmation" class="w-full px-3 py-2 rounded-xl bg-space-950 border border-white/15 text-xs text-white focus:outline-none"></textarea>
                     </div>
                 </div>
 
@@ -1092,38 +1329,155 @@
             </div>
         </div>
 
-        <!-- BOTTOM NAVIGATION BAR -->
-        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md sm:max-w-lg md:max-w-xl z-30 glass-card border-t border-white/15 px-2 py-2 grid grid-cols-5 gap-1">
+        <!-- BOTTOM NAVIGATION BAR (Adapts automatically to Phone / Tablet / Laptop) -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md sm:max-w-2xl md:max-w-4xl lg:max-w-6xl xl:max-w-7xl z-30 glass-card border-t border-white/15 px-2 lg:px-6 py-2 grid grid-cols-5 gap-1">
             <button onclick="switchTab('dashboard')" id="nav-dashboard" class="flex flex-col items-center py-1.5 rounded-xl text-white bg-white/10 transition">
                 <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-                <span class="text-[10px] font-semibold mt-1">Dashboard</span>
+                <span data-i18n="nav_dash" class="text-[10px] font-semibold mt-1">Dashboard</span>
             </button>
             <button onclick="openMarketPage('INDIAN', 'ALL')" id="nav-indian" class="flex flex-col items-center py-1.5 rounded-xl text-slate-400 hover:text-white transition">
                 <i data-lucide="landmark" class="w-4 h-4"></i>
-                <span class="text-[10px] font-semibold mt-1">Indian</span>
+                <span data-i18n="nav_ind" class="text-[10px] font-semibold mt-1">Indian</span>
             </button>
             <button onclick="openMarketPage('FOREX', 'ALL')" id="nav-forex" class="flex flex-col items-center py-1.5 rounded-xl text-slate-400 hover:text-white transition">
                 <i data-lucide="globe-2" class="w-4 h-4"></i>
-                <span class="text-[10px] font-semibold mt-1">Forex</span>
+                <span data-i18n="nav_fx" class="text-[10px] font-semibold mt-1">Forex</span>
             </button>
             <button onclick="switchTab('history')" id="nav-history" class="flex flex-col items-center py-1.5 rounded-xl text-slate-400 hover:text-white transition">
                 <i data-lucide="history" class="w-4 h-4"></i>
-                <span class="text-[10px] font-semibold mt-1">History</span>
+                <span data-i18n="nav_hist" class="text-[10px] font-semibold mt-1">History</span>
             </button>
             <button onclick="switchTab('more')" id="nav-more" class="flex flex-col items-center py-1.5 rounded-xl text-slate-400 hover:text-white transition">
                 <i data-lucide="menu" class="w-4 h-4"></i>
-                <span class="text-[10px] font-semibold mt-1">More</span>
+                <span data-i18n="nav_more" class="text-[10px] font-semibold mt-1">More</span>
             </button>
         </nav>
 
     </div>
 
     <script>
-        // Central Application State with Complete Indian & Forex Algo Bots
+        const i18nDict = {
+            en: {
+                subtitle: 'Money Earth Ecosystem',
+                menu_api: 'API Integrations',
+                menu_phone: 'Screen Size Mode',
+                menu_mkt: 'Bot Marketplace',
+                menu_hist: 'Trade History & Ledger',
+                menu_build: 'Build Custom Strategy',
+                menu_more: 'Ecosystem & More',
+                g_ind_mkt: 'Indian Market',
+                g_ind_bot: 'Indian Bots',
+                g_fx_mkt: 'Forex Market',
+                g_fx_bot: 'Forex Bots',
+                g_ledger: 'Trade Ledger',
+                g_api: 'API Bridge',
+                sim_equity: 'Simulated Demo Equity',
+                win_rate: 'Win Rate',
+                daily_guard: 'Daily Loss Guard',
+                consec_loss: 'Consec. Losses',
+                demo_engine: 'Interactive Demo Engine',
+                play_demo: 'Play Demo',
+                ind_profit: 'Indian Profit',
+                fx_profit: 'Forex Profit ($ USD)',
+                top_bot: 'Top Profitable Bot',
+                mkt_cond_title: 'Today Market Condition',
+                why_bullish_label: 'Why Market Is Bullish Today',
+                why_bearish_label: 'Why Market Is Bearish Today',
+                why_bullish_text: 'Strong FII & DII institutional inflows (+₹3,420 Cr), cooling US Treasury yields, and softer core inflation are driving sustained buying across NIFTY, BANKNIFTY & Gold.',
+                why_bearish_text: 'Sudden DXY dollar index rebound, profit-booking near daily resistance, and heightened pre-news volatility are triggering defensive sell pressure across indices & Gold.',
+                upcoming_news_label: 'Upcoming Important News',
+                high_impact_badge: 'HIGH IMPACT',
+                upcoming_1_title: 'RBI MPC Policy & Rate Outlook',
+                upcoming_2_title: 'US Fed FOMC Minutes & NFP Jobs',
+                mood_bull_caption: 'AI Bot Buying • Smiling Bullish Trend',
+                mood_bear_caption: 'AI Bot Caution • Sad Bearish Pressure',
+                perf_hist_title: 'Bot Performance & Trade History Ledger',
+                perf_hist_sub: 'Strategy efficiency & verified execution fills',
+                full_ledger: 'Full Ledger →',
+                recent_tx: 'Recent Bot Transactions',
+                live_bots_title: 'Live Deployed AI Bots',
+                live_bots_sub: 'Tap any bot to inspect behavior, edit risk, or run signal',
+                build_bot: 'Build Bot',
+                asset_pulse_title: 'Live Market Price & Watchlist',
+                asset_pulse_sub: 'Add & track any Indian, Forex, Gold or Crypto asset',
+                add_asset_btn: 'Add Asset',
+                add_asset_modal_title: 'Add Any Asset to Watchlist',
+                add_asset_modal_sub: 'Track custom stocks, indices, Forex pairs, commodities or crypto',
+                save_asset_btn: 'Add & Keep on Dashboard',
+                api_card_title: 'Broker & Market Data API Bridge',
+                api_card_sub: 'Zerodha Kite • Angel One • MT5 • TradingView Webhook',
+                hist_header: 'TRADE HISTORY LEDGER',
+                nav_dash: 'Dashboard',
+                nav_ind: 'Indian',
+                nav_fx: 'Forex',
+                nav_hist: 'History',
+                nav_more: 'More'
+            },
+            ta: {
+                subtitle: 'மணி எர்த் சுற்றுச்சூழல்',
+                menu_api: 'API இணைப்புகள்',
+                menu_phone: 'திரை அளவு மாற்றம்',
+                menu_mkt: 'பாட் சந்தை (Marketplace)',
+                menu_hist: 'வர்த்தக வரலாறு & கணக்கு',
+                menu_build: 'புதிய உத்தி உருவாக்கு',
+                menu_more: 'மேலும் வசதிகள்',
+                g_ind_mkt: 'இந்திய சந்தை',
+                g_ind_bot: 'இந்திய பாட்கள்',
+                g_fx_mkt: 'பாரெக்ஸ் சந்தை',
+                g_fx_bot: 'பாரெக்ஸ் பாட்கள்',
+                g_ledger: 'வர்த்தக கணக்கு',
+                g_api: 'API இணைப்பு',
+                sim_equity: 'டெமோ ஈக்விட்டி இருப்பு',
+                win_rate: 'வெற்றி விகிதம்',
+                daily_guard: 'தினசரி இழப்பு வரம்பு',
+                consec_loss: 'தொடர் இழப்புகள்',
+                demo_engine: 'நேரடி டெமோ இயந்திரம்',
+                play_demo: 'டெமோ இயக்கு',
+                ind_profit: 'இந்திய சந்தை லாபம்',
+                fx_profit: 'பாரெக்ஸ் லாபம் ($ USD)',
+                top_bot: 'சிறந்த லாபம் தரும் பாட்',
+                mkt_cond_title: 'இன்றைய சந்தை நிலவரம்',
+                why_bullish_label: 'இன்று சந்தை ஏற்றத்தில் (Bullish) இருக்கக் காரணம்',
+                why_bearish_label: 'இன்று சந்தை இறக்கத்தில் (Bearish) இருக்கக் காரணம்',
+                why_bullish_text: 'அந்நிய மற்றும் உள்நாட்டு நிறுவன முதலீட்டாளர்களின் வலுவான வாங்குதல் (+₹3,420 கோடி), அமெரிக்க பத்திர வட்டி குறைவு மற்றும் பணவீக்கம் கட்டுக்குள் இருப்பதால் NIFTY, BANKNIFTY மற்றும் தங்கம் ஏற்றத்தில் உள்ளன.',
+                why_bearish_text: 'அமெரிக்க டாலர் குறியீடு (DXY) திடீர் உயர்வு, உச்ச நிலையில் லாபப் பதிவு (Profit Booking) மற்றும் முக்கிய செய்திகளுக்கு முந்தைய ஏற்ற இறக்கத்தால் சந்தையில் விற்பனை அழுத்தம் காணப்படுகிறது.',
+                upcoming_news_label: 'வரவிருக்கும் முக்கிய செய்திகள்',
+                high_impact_badge: 'அதிக தாக்கம்',
+                upcoming_1_title: 'RBI வட்டி விகிதக் கொள்கை அறிவிப்பு',
+                upcoming_2_title: 'அமெரிக்க Fed FOMC & NFP வேலைவாய்ப்பு தரவு',
+                mood_bull_caption: 'AI பாட் வாங்குகிறது • மகிழ்ச்சியான ஏற்ற நிலை',
+                mood_bear_caption: 'AI பாட் எச்சரிக்கை • இறக்க அழுத்த நிலை',
+                perf_hist_title: 'பாட் செயல்பாடு & வர்த்தக வரலாறு',
+                perf_hist_sub: 'உத்தி செயல்திறன் மற்றும் சரிபார்க்கப்பட்ட வர்த்தக பதிவுகள்',
+                full_ledger: 'முழு கணக்கு →',
+                recent_tx: 'சமீபத்திய பாட் வர்த்தகங்கள்',
+                live_bots_title: 'செயலில் உள்ள AI பாட்கள்',
+                live_bots_sub: 'பாட் செயல்பாட்டைப் பார்க்க அல்லது இயக்க தட்டவும்',
+                build_bot: 'புதிய பாட்',
+                asset_pulse_title: 'நேரடி சந்தை விலை & கண்காணிப்பு பட்டியல்',
+                asset_pulse_sub: 'இந்திய பங்குகள், பாரெக்ஸ், தங்கம் அல்லது கிரிப்டோ சேர்க்கவும்',
+                add_asset_btn: 'சொத்து சேர்',
+                add_asset_modal_title: 'புதிய சொத்தை (Asset) சேர்க்கவும்',
+                add_asset_modal_sub: 'பங்குகள், குறியீடுகள், பாரெக்ஸ் அல்லது தங்கம் விலைகளைச் சேமிக்கவும்',
+                save_asset_btn: 'டாஷ்போர்டில் சேமி',
+                api_card_title: 'புரோக்கர் & சந்தை தரவு API இணைப்பு',
+                api_card_sub: 'Zerodha Kite • Angel One • MT5 • TradingView Webhook',
+                hist_header: 'வர்த்தக வரலாறு & கணக்கு',
+                nav_dash: 'முகப்பு',
+                nav_ind: 'இந்தியா',
+                nav_fx: 'பாரெக்ஸ்',
+                nav_hist: 'வரலாறு',
+                nav_more: 'மேலும்'
+            }
+        };
+
         const state = {
+            lang: 'en',
+            viewportMode: 'auto', // 'auto' | 'phone' | 'tablet' | 'laptop'
+            marketMood: 'BULLISH', // 'BULLISH' | 'BEARISH'
             usdToInr: 84.0,
-            indianCurrency: 'INR', // 'INR' (₹) or 'USD' ($) toggle for Indian Market
-            equityView: 'ALL',     // 'ALL' ($), 'INR' (₹ Indian Curve), 'USD' ($ Forex Curve)
+            indianCurrency: 'INR',
+            equityView: 'ALL',
             balance: 1087.50,
             initialBalance: 1000.00,
             todayPnl: 87.50,
@@ -1148,6 +1502,13 @@
             curvePoints: [55, 50, 58, 40, 35, 22, 18, 8],
             inrCurvePoints: [58, 52, 49, 44, 38, 29, 21, 12],
             usdCurvePoints: [52, 54, 46, 39, 32, 25, 16, 9],
+            customWatchlist: [],
+            apiProviders: [
+                { id: 'api-kite', name: 'Zerodha Kite Connect', market: 'INDIAN', type: 'Live Order & Tick API', status: true, keyMask: 'kite_live_••••94A2' },
+                { id: 'api-mt5', name: 'MetaTrader 5 Bridge', market: 'FOREX', type: 'XAU/USD & FX Execution', status: true, keyMask: 'mt5_srv_••••71X9' },
+                { id: 'api-angel', name: 'Angel One SmartAPI', market: 'INDIAN', type: 'NSE/BSE F&O Feed', status: false, keyMask: 'Not Connected' },
+                { id: 'api-tv', name: 'TradingView Webhook', market: 'FOREX', type: 'JSON Alert Receiver', status: false, keyMask: 'Not Connected' }
+            ],
             marketplaceBots: [
                 {
                     id: 'mkt-rsi-rev',
@@ -1227,7 +1588,6 @@
                 ]
             },
             bots: [
-                // INDIAN MARKET BOTS (5 Horizons)
                 {
                     id: 'ind-scalp',
                     name: 'NIFTY Opening Orderflow Scalp',
@@ -1313,8 +1673,6 @@
                     behaviorDesc: 'Allocates capital on weekly pullbacks above 200-SMA during low India VIX macro regimes.',
                     logic: 'Macro trend regime + 200-SMA institutional accumulation'
                 },
-
-                // FOREX MARKET BOTS (5 Horizons)
                 {
                     id: 'fx-scalp',
                     name: 'XAU/USD London Liquidity Scalp',
@@ -1402,13 +1760,278 @@
                 }
             ],
             logs: [
-                { id: 1, bot: 'XAU/USD London Liquidity Scalp', symbol: 'XAU/USD', lot: '0.10', entry: '$2,738.50', exit: '$2,742.80', market: 'FOREX', side: 'buy', pnlUsd: 15.00, pnl: '+$15.00', time: '2026-11-28, 16:42:10' },
-                { id: 2, bot: 'BANKNIFTY CPR & SuperTrend Bot', symbol: 'BANKNIFTY', lot: '1 Lot', entry: '₹51,890.00', exit: '₹51,920.15', market: 'INDIAN', side: 'sell', pnlUsd: 12.50, pnl: '+₹1,050.00', time: '2026-11-28, 15:18:45' },
-                { id: 3, bot: 'EUR/USD NY Overlap Trend Bot', symbol: 'EUR/USD', lot: '0.15', entry: '$1.0829', exit: '$1.0842', market: 'FOREX', side: 'buy', pnlUsd: 15.00, pnl: '+$15.00', time: '2026-11-28, 14:05:19' }
+                { id: 1, bot: 'XAU/USD London Liquidity Scalp', symbol: 'XAU/USD', lot: '0.10', entry: '$2,738.50', exit: '$2,742.80', market: 'FOREX', side: 'buy', pnlUsd: 15.00, pnl: '+$15.00', time: '2026-11-29, 16:42:10' },
+                { id: 2, bot: 'BANKNIFTY CPR & SuperTrend Bot', symbol: 'BANKNIFTY', lot: '1 Lot', entry: '₹51,890.00', exit: '₹51,920.15', market: 'INDIAN', side: 'sell', pnlUsd: 12.50, pnl: '+₹1,050.00', time: '2026-11-29, 15:18:45' },
+                { id: 3, bot: 'EUR/USD NY Overlap Trend Bot', symbol: 'EUR/USD', lot: '0.15', entry: '$1.0829', exit: '$1.0842', market: 'FOREX', side: 'buy', pnlUsd: 15.00, pnl: '+$15.00', time: '2026-11-29, 14:05:19' }
             ]
         };
 
-        // Format currency cleanly for Indian (₹ INR or $ USD toggle) and Forex ($ USD)
+        // Tamil / English Language Switcher (Includes Today's Market Reason & Upcoming News)
+        function toggleLanguage() {
+            state.lang = state.lang === 'en' ? 'ta' : 'en';
+            const dict = i18nDict[state.lang];
+            document.getElementById('lang-toggle-btn').textContent = state.lang === 'en' ? 'தமிழ்' : 'EN';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            renderMarketMoodRobot();
+            showToast(state.lang === 'ta' ? 'தமிழ் மொழிக்கு மாற்றப்பட்டது' : 'Switched to English');
+        }
+
+        // Toggle Bullish / Bearish Market Mood & Update Bilingual News + Animated Robot
+        function toggleMarketMood() {
+            state.marketMood = state.marketMood === 'BULLISH' ? 'BEARISH' : 'BULLISH';
+            renderMarketMoodRobot();
+            showToast(
+                state.marketMood === 'BULLISH'
+                    ? (state.lang === 'ta' ? 'சந்தை ஏற்ற நிலை (Bullish) — AI பாட் வாங்குகிறது' : 'Market Condition: Bullish Buying Trend')
+                    : (state.lang === 'ta' ? 'சந்தை இறக்க நிலை (Bearish) — AI பாட் எச்சரிக்கை' : 'Market Condition: Bearish Downward Pressure'),
+                state.marketMood === 'BULLISH' ? 'info' : 'danger'
+            );
+        }
+
+        function renderMarketMoodRobot() {
+            const container = document.getElementById('mood-robot-container');
+            const svgEl = document.getElementById('mood-robot-svg');
+            const captionEl = document.getElementById('mood-robot-caption');
+            const pillEl = document.getElementById('market-condition-pill');
+            const newsBox = document.getElementById('today-news-box');
+            const newsBadge = document.getElementById('today-news-badge');
+            const newsText = document.getElementById('today-news-text');
+            const upcomingList = document.getElementById('upcoming-news-list');
+            const dict = i18nDict[state.lang];
+            if (!container || !svgEl) return;
+
+            if (upcomingList) {
+                upcomingList.innerHTML = `
+                    <li class="flex items-start justify-between gap-1">
+                        <span>• <strong>${dict.upcoming_1_title}</strong></span>
+                        <span class="font-mono text-[9px] sem-warn shrink-0">10:00 IST</span>
+                    </li>
+                    <li class="flex items-start justify-between gap-1">
+                        <span>• <strong>${dict.upcoming_2_title}</strong></span>
+                        <span class="font-mono text-[9px] sem-loss shrink-0">19:00 IST</span>
+                    </li>
+                `;
+            }
+
+            if (state.marketMood === 'BULLISH') {
+                container.className = 'w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/45 flex items-center justify-center shrink-0 cursor-pointer transition-all hover:scale-105';
+                captionEl.textContent = dict.mood_bull_caption;
+                captionEl.className = 'text-[10px] sem-profit font-medium truncate';
+                pillEl.textContent = state.lang === 'ta' ? 'ஏற்றம் • BUY ↑' : 'BULLISH • BUY ↑';
+                pillEl.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold sem-profit-badge border shrink-0 transition active:scale-95';
+
+                if (newsBox && newsBadge && newsText) {
+                    newsBox.className = 'bg-space-950/75 rounded-xl p-2.5 border border-emerald-500/30 space-y-1';
+                    newsBadge.className = 'text-[9px] font-bold uppercase tracking-wider sem-profit flex items-center gap-1';
+                    newsBadge.innerHTML = `<i data-lucide="newspaper" class="w-3 h-3"></i> <span>${dict.why_bullish_label}</span>`;
+                    newsText.textContent = dict.why_bullish_text;
+                }
+
+                svgEl.innerHTML = `
+                    <line x1="32" y1="6" x2="32" y2="14" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle class="robot-antenna-tip" cx="32" cy="5" r="3.2" fill="#22C55E"/>
+                    <rect x="8" y="26" width="4" height="12" rx="2" fill="#22C55E" opacity="0.8"/>
+                    <rect x="52" y="26" width="4" height="12" rx="2" fill="#22C55E" opacity="0.8"/>
+                    <rect x="13" y="14" width="38" height="36" rx="12" fill="#0F172A" stroke="#22C55E" stroke-width="2.5"/>
+                    <rect x="18" y="20" width="28" height="15" rx="7.5" fill="#020617"/>
+                    <g class="robot-eye-lid">
+                        <circle cx="25.5" cy="27.5" r="4.3" fill="#DCFCE7"/>
+                        <circle class="robot-pupil-bull" cx="25.5" cy="27.5" r="2.2" fill="#15803D"/>
+                        <circle cx="26.3" cy="26.5" r="0.8" fill="#FFFFFF"/>
+                        <circle cx="38.5" cy="27.5" r="4.3" fill="#DCFCE7"/>
+                        <circle class="robot-pupil-bull" cx="38.5" cy="27.5" r="2.2" fill="#15803D"/>
+                        <circle cx="39.3" cy="26.5" r="0.8" fill="#FFFFFF"/>
+                    </g>
+                    <circle cx="19.5" cy="36.5" r="2.3" fill="#22C55E" opacity="0.45"/>
+                    <circle cx="44.5" cy="36.5" r="2.3" fill="#22C55E" opacity="0.45"/>
+                    <path d="M24 39.5 Q32 46.5 40 39.5" stroke="#22C55E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                `;
+            } else {
+                container.className = 'w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/45 flex items-center justify-center shrink-0 cursor-pointer transition-all hover:scale-105';
+                captionEl.textContent = dict.mood_bear_caption;
+                captionEl.className = 'text-[10px] sem-loss font-medium truncate';
+                pillEl.textContent = state.lang === 'ta' ? 'இறக்கம் • SELL ↓' : 'BEARISH • SELL ↓';
+                pillEl.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold sem-loss-badge border shrink-0 transition active:scale-95';
+
+                if (newsBox && newsBadge && newsText) {
+                    newsBox.className = 'bg-space-950/75 rounded-xl p-2.5 border border-rose-500/35 space-y-1';
+                    newsBadge.className = 'text-[9px] font-bold uppercase tracking-wider sem-loss flex items-center gap-1';
+                    newsBadge.innerHTML = `<i data-lucide="alert-triangle" class="w-3 h-3"></i> <span>${dict.why_bearish_label}</span>`;
+                    newsText.textContent = dict.why_bearish_text;
+                }
+
+                svgEl.innerHTML = `
+                    <line x1="32" y1="8" x2="32" y2="14" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle class="robot-antenna-tip" cx="32" cy="6.5" r="3" fill="#F43F5E"/>
+                    <rect x="8" y="27" width="4" height="12" rx="2" fill="#F43F5E" opacity="0.8"/>
+                    <rect x="52" y="27" width="4" height="12" rx="2" fill="#F43F5E" opacity="0.8"/>
+                    <rect x="13" y="14" width="38" height="36" rx="12" fill="#1C0B10" stroke="#F43F5E" stroke-width="2.5"/>
+                    <rect x="18" y="20" width="28" height="15" rx="7.5" fill="#090305"/>
+                    <path d="M21 22 L28 24" stroke="#FDA4AF" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M43 22 L36 24" stroke="#FDA4AF" stroke-width="1.6" stroke-linecap="round"/>
+                    <g class="robot-eye-lid">
+                        <circle cx="25.5" cy="28" r="4.2" fill="#FFE4E6"/>
+                        <circle class="robot-pupil-bear" cx="25.5" cy="29.2" r="2.2" fill="#E11D48"/>
+                        <circle cx="38.5" cy="28" r="4.2" fill="#FFE4E6"/>
+                        <circle class="robot-pupil-bear" cx="38.5" cy="29.2" r="2.2" fill="#E11D48"/>
+                    </g>
+                    <path d="M24 44 Q32 37.5 40 44" stroke="#F43F5E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                `;
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // Auto / Phone / Tablet / Laptop Viewport Switcher
+        function cyclePhoneViewport() {
+            const shell = document.getElementById('app-shell');
+            const nav = document.querySelector('nav');
+            const label = document.getElementById('viewport-label');
+            const menuLabel = document.getElementById('menu-vp-label');
+            const allWidthClasses = ['max-w-md', 'sm:max-w-2xl', 'md:max-w-4xl', 'lg:max-w-6xl', 'xl:max-w-7xl', 'max-w-2xl', 'max-w-none'];
+
+            const modes = [
+                { id: 'auto', name: 'Auto', classes: ['max-w-md', 'sm:max-w-2xl', 'md:max-w-4xl', 'lg:max-w-6xl', 'xl:max-w-7xl'] },
+                { id: 'phone', name: 'Phone', classes: ['max-w-md'] },
+                { id: 'tablet', name: 'Tablet', classes: ['max-w-2xl'] },
+                { id: 'laptop', name: 'Laptop', classes: ['max-w-none'] }
+            ];
+            const idx = (modes.findIndex(m => m.id === state.viewportMode) + 1) % modes.length;
+            const next = modes[idx];
+            state.viewportMode = next.id;
+
+            shell.classList.remove(...allWidthClasses);
+            shell.classList.add(...next.classes);
+            if (nav) {
+                nav.classList.remove(...allWidthClasses);
+                nav.classList.add(...next.classes);
+            }
+            if (label) label.textContent = next.name;
+            if (menuLabel) menuLabel.textContent = next.name;
+            showToast(`Screen layout set to ${next.name} mode`);
+        }
+
+        // Add Any Asset Modal & Logic
+        function openAddAssetModal() {
+            document.getElementById('add-asset-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeAddAssetModal() {
+            document.getElementById('add-asset-modal').classList.add('hidden');
+        }
+
+        function addCustomAsset() {
+            const symbol = document.getElementById('new-asset-symbol').value.trim().toUpperCase();
+            const market = document.getElementById('new-asset-market').value;
+            const rawPrice = document.getElementById('new-asset-price').value.trim() || '1,250.00';
+            const bias = document.getElementById('new-asset-bias').value;
+            const botName = document.getElementById('new-asset-bot').value.trim() || 'Universal AI Strategy Bot';
+
+            if (!symbol) {
+                showToast('Enter an asset symbol (e.g., RELIANCE or BTCUSD)', 'danger');
+                return;
+            }
+
+            const prefix = market === 'INDIAN' ? '₹' : '$';
+            const formattedPrice = rawPrice.startsWith('₹') || rawPrice.startsWith('$') ? rawPrice : `${prefix}${rawPrice}`;
+
+            state.customWatchlist.unshift({
+                name: `${symbol} (${market === 'INDIAN' ? 'NSE' : 'FX'})`,
+                price: formattedPrice,
+                change: '+0.72%',
+                bias,
+                botName,
+                market
+            });
+
+            document.getElementById('new-asset-symbol').value = '';
+            document.getElementById('new-asset-price').value = '';
+            document.getElementById('new-asset-bot').value = '';
+            closeAddAssetModal();
+            renderAssetPulse();
+            showToast(`${symbol} added to Live Watchlist!`);
+        }
+
+        // API Integration Hub Modal & Controls
+        function openApiModal() {
+            renderApiProviders();
+            document.getElementById('api-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeApiModal() {
+            document.getElementById('api-modal').classList.add('hidden');
+        }
+
+        function toggleApiProvider(id) {
+            const item = state.apiProviders.find(p => p.id === id);
+            if (!item) return;
+            item.status = !item.status;
+            if (item.status && item.keyMask === 'Not Connected') {
+                item.keyMask = 'live_tok_••••88K1';
+            }
+            renderApiProviders();
+            updateApiBadges();
+            showToast(`${item.name} ${item.status ? 'Connected' : 'Disconnected'}`);
+        }
+
+        function connectCustomApi() {
+            const name = document.getElementById('custom-api-name').value.trim();
+            const market = document.getElementById('custom-api-market').value;
+            const key = document.getElementById('custom-api-key').value.trim();
+            if (!name || !key) {
+                showToast('Enter Broker Name and API Key', 'danger');
+                return;
+            }
+            const mask = key.slice(0, 4) + '_••••' + key.slice(-4);
+            state.apiProviders.unshift({
+                id: 'api-' + Date.now(),
+                name,
+                market,
+                type: 'Custom Live Broker Bridge',
+                status: true,
+                keyMask: mask
+            });
+            document.getElementById('custom-api-name').value = '';
+            document.getElementById('custom-api-key').value = '';
+            renderApiProviders();
+            updateApiBadges();
+            showToast(`${name} API Verified & Connected!`);
+        }
+
+        function updateApiBadges() {
+            const count = state.apiProviders.filter(p => p.status).length;
+            const dashApi = document.getElementById('dash-api-count');
+            const cardPill = document.getElementById('api-card-pill');
+            const menuPill = document.getElementById('menu-api-badge');
+            if (dashApi) dashApi.textContent = `${count} Connected`;
+            if (cardPill) cardPill.textContent = `${count} CONNECTED`;
+            if (menuPill) menuPill.textContent = `${count} LIVE`;
+        }
+
+        function renderApiProviders() {
+            const list = document.getElementById('api-providers-list');
+            if (!list) return;
+            list.innerHTML = state.apiProviders.map(p => `
+                <div class="bg-space-950/75 rounded-xl p-3 border border-white/10 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full ${p.status ? 'bg-emerald-500' : 'bg-rose-400'}"></span>
+                            <h4 class="font-display font-bold text-xs text-white truncate">${p.name}</h4>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300 font-mono">${p.market}</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-0.5">${p.type} • <span class="font-mono">${p.keyMask}</span></p>
+                    </div>
+                    <button onclick="toggleApiProvider('${p.id}')" class="px-2.5 py-1.5 rounded-lg text-[10px] font-display font-bold border shrink-0 transition active:scale-95 ${p.status ? 'sem-profit-badge' : 'sem-warn-badge'}">
+                        ${p.status ? 'Connected' : 'Connect'}
+                    </button>
+                </div>
+            `).join('');
+        }
+
         function formatMarketMoney(usdAmount, market, signed = true) {
             const useInr = market === 'INDIAN' && state.indianCurrency === 'INR';
             const val = useInr ? usdAmount * state.usdToInr : usdAmount;
@@ -1417,21 +2040,19 @@
             return `${prefix}${sym}${Math.abs(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
         }
 
-        // Toast Notification Helper
         function showToast(msg, type = 'info') {
             const container = document.getElementById('toast-container');
             if (!container) return;
             const toast = document.createElement('div');
-            const colorClass = type === 'danger'
-                ? 'bg-neutral-950 sem-loss-badge border'
-                : (type === 'warn' ? 'bg-neutral-950 sem-warn-badge border' : 'bg-space-800/95 text-white border-white/25');
-            toast.className = `px-3.5 py-2.5 rounded-xl border text-xs font-medium shadow-2xl flex items-center justify-between gap-2 ${colorClass}`;
-            toast.innerHTML = `<span>${msg}</span><span class="w-1.5 h-1.5 rounded-full ${type === 'danger' ? 'bg-rose-400' : (type === 'warn' ? 'bg-amber-400' : 'bg-emerald-500')} shrink-0"></span>`;
+            const borderClass = type === 'danger'
+                ? 'border-rose-500/60'
+                : (type === 'warn' ? 'border-amber-500/60' : 'border-white/25');
+            toast.className = `toast-box px-3.5 py-2.5 rounded-xl border text-xs font-medium shadow-2xl flex items-center justify-between gap-2 bg-[#0A0A0A] text-white ${borderClass}`;
+            toast.innerHTML = `<span class="text-white">${msg}</span><span class="w-1.5 h-1.5 rounded-full ${type === 'danger' ? 'bg-rose-400' : (type === 'warn' ? 'bg-amber-400' : 'bg-emerald-500')} shrink-0"></span>`;
             container.appendChild(toast);
             setTimeout(() => toast.remove(), 2800);
         }
 
-        // Black & White Theme Toggle (Dark Mode / Light Mode)
         function toggleAppTheme() {
             document.documentElement.classList.toggle('light-theme');
             const isLight = document.documentElement.classList.contains('light-theme');
@@ -1440,10 +2061,9 @@
                 icon.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
             }
             if (window.lucide) lucide.createIcons();
-            showToast(`Switched to ${isLight ? 'Light Monochrome' : 'Dark Monochrome'} theme`);
+            showToast(isLight ? 'Switched to Clean White Theme' : 'Switched to Dark Theme');
         }
 
-        // Top-Right Three-Dot Corner Menu Controls
         function toggleCornerMenu() {
             const menu = document.getElementById('corner-menu-dropdown');
             if (menu) {
@@ -1465,7 +2085,6 @@
             }
         });
 
-        // Unified Navigation Tab Switcher
         function switchTab(tabName) {
             state.activeTab = tabName;
             const allTabs = ['dashboard', 'market-page', 'bots', 'history', 'marketplace', 'more', 'risk'];
@@ -1517,7 +2136,6 @@
                     : 'px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition';
             }
             renderUI();
-            showToast(`Indian Market display switched to ${curr === 'INR' ? '₹ INR (Rupees)' : '$ USD (Dollars)'}`);
         }
 
         function setEquityView(view) {
@@ -1533,7 +2151,6 @@
             renderUI();
         }
 
-        // Open Dedicated Indian Market or Forex Market Page
         function openMarketPage(market, horizon = 'ALL') {
             state.activeMarketPage = market;
             state.marketHorizon = horizon;
@@ -1559,7 +2176,6 @@
             setMarketHorizon(horizon);
         }
 
-        // Set Horizon Filter inside Market Page
         function setMarketHorizon(horizon) {
             state.marketHorizon = horizon;
             document.querySelectorAll('.mh-pill').forEach(btn => {
@@ -1571,7 +2187,6 @@
             renderMarketPage();
         }
 
-        // Emergency Kill Switch Toggle & Sync
         function syncKillSwitchUI() {
             const banner = document.getElementById('kill-banner');
             const reasonEl = document.getElementById('kill-reason-text');
@@ -1584,12 +2199,12 @@
 
             if (state.killActive) {
                 statusText.textContent = 'LOCKED';
-                statusDot.className = 'w-2 h-2 rounded-full bg-rose-400';
-                pill.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide flex items-center gap-1.5 sem-loss-badge border';
+                statusDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400';
+                pill.className = 'px-2 py-1.5 rounded-full text-[10px] sm:text-[11px] font-semibold tracking-wide flex items-center gap-1 sem-loss-badge border';
             } else {
-                statusText.textContent = 'DEMO • LIVE';
-                statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-ping';
-                pill.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide flex items-center gap-1.5 sem-profit-badge border';
+                statusText.textContent = 'LIVE';
+                statusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping';
+                pill.className = 'px-2 py-1.5 rounded-full text-[10px] sm:text-[11px] font-semibold tracking-wide flex items-center gap-1 sem-profit-badge border';
             }
         }
 
@@ -1613,16 +2228,15 @@
             showToast('Capital protection guard reset.');
         }
 
-        // Global Interactive Demo Simulator (Play / Pause)
         function stopDemoSimulator() {
             if (state.demoTimer) {
                 clearInterval(state.demoTimer);
                 state.demoTimer = null;
             }
             state.demoRunning = false;
-            document.getElementById('play-demo-text').textContent = 'Play Demo';
+            document.getElementById('play-demo-text').textContent = i18nDict[state.lang].play_demo;
             document.getElementById('play-demo-icon').setAttribute('data-lucide', 'play');
-            document.getElementById('demo-engine-dot').className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
+            document.getElementById('demo-engine-dot').className = 'w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0';
             document.getElementById('demo-engine-sub').textContent = 'Press Play to run live AI demo trades';
             lucide.createIcons();
         }
@@ -1645,9 +2259,9 @@
             }
 
             state.demoRunning = true;
-            document.getElementById('play-demo-text').textContent = 'Pause Demo';
+            document.getElementById('play-demo-text').textContent = state.lang === 'ta' ? 'நிறுத்து' : 'Pause Demo';
             document.getElementById('play-demo-icon').setAttribute('data-lucide', 'pause');
-            document.getElementById('demo-engine-dot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping';
+            document.getElementById('demo-engine-dot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping shrink-0';
             document.getElementById('demo-engine-sub').textContent = `Running ${activeBots.length} active AI bots...`;
             lucide.createIcons();
 
@@ -1665,7 +2279,6 @@
             executeBotTrade(bot.id, true);
         }
 
-        // Execute a Trade Signal for Any Specific Bot (Easy Play / Run)
         function executeBotTrade(botId, silent = false) {
             if (state.killActive) {
                 showToast('Unlock Kill Switch before running bot!', 'danger');
@@ -1674,7 +2287,6 @@
             const bot = state.bots.find(b => b.id === botId);
             if (!bot) return;
 
-            // Automatically start bot if user clicks Easy Run
             if (!bot.active) {
                 bot.active = true;
                 bot.behaviorState = 'ACTIVE • EXECUTING';
@@ -1746,7 +2358,6 @@
             renderUI();
         }
 
-        // Toggle Individual Bot Start / Pause
         function toggleBot(botId) {
             if (state.killActive) {
                 showToast('Unlock Kill Switch first!', 'danger');
@@ -1764,7 +2375,6 @@
             showToast(`${bot.name} ${bot.active ? 'started' : 'paused'}.`);
         }
 
-        // Open Bot Inspector Modal
         function openBotInspector(botId) {
             state.inspectedBotId = botId;
             populateInspector(botId);
@@ -1833,7 +2443,6 @@
             }
         }
 
-        // Strategy Builder Modal Handlers
         function openBuilderModal(defaultMarket = 'INDIAN') {
             document.getElementById('new-bot-market').value = defaultMarket;
             document.getElementById('builder-modal').classList.remove('hidden');
@@ -1883,12 +2492,11 @@
             showToast(`${name} deployed and running!`);
         }
 
-        // Reusable Bot Card Component
         function createBotCardHTML(bot) {
             const formattedPnl = formatMarketMoney(bot.pnl, bot.market, true);
             const pnlColorClass = bot.pnl > 0 ? 'sem-profit' : (bot.pnl < 0 ? 'sem-loss' : 'text-white');
             return `
-                <div class="glass-card rounded-2xl p-3.5 space-y-2.5 border ${bot.active ? 'border-emerald-700/45' : 'border-white/10'}">
+                <div class="glass-card rounded-2xl p-3.5 space-y-2.5 border ${bot.active ? 'border-emerald-700/45' : 'border-white/10'} flex flex-col justify-between">
                     <div onclick="openBotInspector('${bot.id}')" class="flex items-start justify-between gap-2 cursor-pointer">
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5 flex-wrap">
@@ -1926,10 +2534,9 @@
             `;
         }
 
-        // Render Active Bots on Main Dashboard
         function renderDashboardBots() {
             const container = document.getElementById('dashboard-active-bots');
-            const featured = [...state.bots].sort((a, b) => Number(b.active) - Number(a.active)).slice(0, 3);
+            const featured = [...state.bots].sort((a, b) => Number(b.active) - Number(a.active)).slice(0, 4);
             container.innerHTML = featured.map(createBotCardHTML).join('');
 
             const indActive = state.bots.filter(b => b.market === 'INDIAN' && b.active).length;
@@ -1938,14 +2545,13 @@
             document.getElementById('dash-fx-active-count').textContent = `${fxActive} Running`;
         }
 
-        // Render Dedicated Indian or Forex Workspace Page
         function renderMarketPage() {
             const tickers = state.tickers[state.activeMarketPage] || [];
             document.getElementById('mp-ticker-strip').innerHTML = tickers.map(t => `
                 <div class="bg-space-950/75 rounded-xl p-2 border border-white/10">
                     <p class="text-[9px] font-bold text-slate-400 uppercase">${t.symbol}</p>
                     <p class="font-mono font-bold text-xs text-white mt-0.5">${t.price}</p>
-                    <p class="font-mono text-[10px] text-slate-300">${t.change}</p>
+                    <p class="font-mono text-[10px] sem-profit">${t.change}</p>
                 </div>
             `).join('');
 
@@ -1957,7 +2563,7 @@
             const listEl = document.getElementById('mp-bots-list');
             if (!filtered.length) {
                 listEl.innerHTML = `
-                    <div class="glass-card rounded-2xl p-6 text-center space-y-2">
+                    <div class="glass-card rounded-2xl p-6 text-center space-y-2 md:col-span-2 lg:col-span-3">
                         <p class="text-xs text-slate-300">No bots configured for ${state.marketHorizon} yet.</p>
                         <button onclick="openBuilderModal('${state.activeMarketPage}')" class="px-3 py-1.5 rounded-xl bg-white text-black font-display font-bold text-xs">
                             + Build ${state.marketHorizon} Bot
@@ -1969,13 +2575,11 @@
             listEl.innerHTML = filtered.map(createBotCardHTML).join('');
         }
 
-        // Render Secondary Bots Studio Tab
         function renderBotsTab() {
             const container = document.getElementById('bots-list');
             container.innerHTML = state.bots.map(createBotCardHTML).join('');
         }
 
-        // History Filter & Ledger Renderer
         function setHistoryFilter(filter) {
             state.historyFilter = filter;
             ['ALL', 'INDIAN', 'FOREX'].forEach(f => {
@@ -2032,7 +2636,6 @@
             document.getElementById('ledger-balance').textContent = `$${state.balance.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
         }
 
-        // Render Bot Strategy Performance & Recent Transaction History on Main Dashboard
         function renderDashboardPerformanceAndHistory() {
             const perfList = document.getElementById('dash-strategy-perf-list');
             if (perfList) {
@@ -2086,7 +2689,6 @@
             }
         }
 
-        // Marketplace Filter & Subscription Renderer
         function setMarketplaceFilter(filter) {
             state.marketplaceFilter = filter;
             document.querySelectorAll('.mk-pill').forEach(btn => {
@@ -2101,15 +2703,15 @@
 
         function getMarketplaceArtSVG(artType) {
             if (artType === 'donchian') {
-                return `<svg class="w-full h-24" viewBox="0 0 320 90" fill="none"><rect width="320" height="90" fill="#0D0D0D"/><path d="M15 72 L55 58 L95 62 L135 42 L175 46 L215 24 L255 28 L305 10" stroke="#FFFFFF" stroke-width="2"/><path d="M15 55 L135 28 L215 12 L305 5" stroke="#737373" stroke-dasharray="3 3"/><circle cx="305" cy="10" r="4" fill="#FFFFFF"/></svg>`;
+                return `<svg class="w-full h-24" viewBox="0 0 320 90" fill="none"><rect width="320" height="90" fill="#0D0D0D"/><path d="M15 72 L55 58 L95 62 L135 42 L175 46 L215 24 L255 28 L305 10" stroke="#22C55E" stroke-width="2"/><path d="M15 55 L135 28 L215 12 L305 5" stroke="#737373" stroke-dasharray="3 3"/><circle cx="305" cy="10" r="4" fill="#22C55E"/></svg>`;
             }
             if (artType === 'bollinger') {
-                return `<svg class="w-full h-24" viewBox="0 0 320 90" fill="none"><rect width="320" height="90" fill="#0D0D0D"/><path d="M10 30 Q90 12 160 45 T310 22" stroke="#FFFFFF" stroke-width="1.5"/><path d="M10 62 Q90 78 160 52 T310 68" stroke="#737373" stroke-width="1.5"/><path d="M10 46 Q90 45 160 48 T310 45" stroke="#FFFFFF" stroke-dasharray="3 3"/></svg>`;
+                return `<svg class="w-full h-24" viewBox="0 0 320 90" fill="none"><rect width="320" height="90" fill="#0D0D0D"/><path d="M10 30 Q90 12 160 45 T310 22" stroke="#FFFFFF" stroke-width="1.5"/><path d="M10 62 Q90 78 160 52 T310 68" stroke="#737373" stroke-width="1.5"/><path d="M10 46 Q90 45 160 48 T310 45" stroke="#22C55E" stroke-dasharray="3 3"/></svg>`;
             }
             if (artType === 'momentum') {
-                return `<svg class="w-full h-24" viewBox="0 0 320 90" fill="none"><rect width="320" height="90" fill="#0D0D0D"/><rect x="30" y="52" width="14" height="24" fill="#525252"/><rect x="65" y="42" width="14" height="34" fill="#737373"/><rect x="100" y="34" width="14" height="42" fill="#A3A3A3"/><rect x="135" y="20" width="14" height="56" fill="#FFFFFF"/><path d="M165 55 L285 16" stroke="#FFFFFF" stroke-width="2.5"/><polygon points="285,16 274,15 280,25" fill="#FFFFFF"/></svg>`;
+                return `<svg class="w-full h-24" viewBox="0 0 320 90" fill="none"><rect width="320" height="90" fill="#0D0D0D"/><rect x="30" y="52" width="14" height="24" fill="#525252"/><rect x="65" y="42" width="14" height="34" fill="#737373"/><rect x="100" y="34" width="14" height="42" fill="#A3A3A3"/><rect x="135" y="20" width="14" height="56" fill="#22C55E"/><path d="M165 55 L285 16" stroke="#22C55E" stroke-width="2.5"/><polygon points="285,16 274,15 280,25" fill="#22C55E"/></svg>`;
             }
-            return `<svg class="w-full h-24" viewBox="0 0 320 90" fill="none"><rect width="320" height="90" fill="#0D0D0D"/><path d="M10 45 C60 12, 110 78, 160 45 C210 12, 260 78, 310 45" stroke="#FFFFFF" stroke-width="2"/><line x1="10" y1="22" x2="310" y2="22" stroke="#525252" stroke-dasharray="3 3"/><line x1="10" y1="68" x2="310" y2="68" stroke="#525252" stroke-dasharray="3 3"/></svg>`;
+            return `<svg class="w-full h-24" viewBox="0 0 320 90" fill="none"><rect width="320" height="90" fill="#0D0D0D"/><path d="M10 45 C60 12, 110 78, 160 45 C210 12, 260 78, 310 45" stroke="#22C55E" stroke-width="2"/><line x1="10" y1="22" x2="310" y2="22" stroke="#525252" stroke-dasharray="3 3"/><line x1="10" y1="68" x2="310" y2="68" stroke="#525252" stroke-dasharray="3 3"/></svg>`;
         }
 
         function subscribeMarketplaceBot(mktId) {
@@ -2155,7 +2757,7 @@
             });
 
             container.innerHTML = filtered.map(item => `
-                <div class="glass-card rounded-2xl overflow-hidden border border-white/15">
+                <div class="glass-card rounded-2xl overflow-hidden border border-white/15 flex flex-col justify-between">
                     <div class="relative border-b border-white/10">
                         ${getMarketplaceArtSVG(item.artType)}
                         <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-md border font-display font-bold text-[10px] ${item.riskLevel === 'High risk' ? 'sem-loss-badge' : 'sem-warn-badge'}">
@@ -2165,25 +2767,27 @@
                             ${item.market} • ${item.horizon} (${item.timeframe})
                         </span>
                     </div>
-                    <div class="p-4 space-y-3">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="bot" class="w-4 h-4 text-white"></i>
-                                <h3 class="font-display font-bold text-base text-white">${item.name}</h3>
+                    <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2.5">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+                                    <h3 class="font-display font-bold text-base text-white">${item.name}</h3>
+                                </div>
+                                <p class="text-xs text-slate-300 mt-1">${item.tagline}</p>
                             </div>
-                            <p class="text-xs text-slate-300 mt-1">${item.tagline}</p>
-                        </div>
 
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="px-2.5 py-1 rounded-lg bg-white/10 text-white text-[10px] font-semibold flex items-center gap-1">
-                                <i data-lucide="trending-up" class="w-3 h-3"></i> ${item.tag}
-                            </span>
-                            <span class="px-2.5 py-1 rounded-lg border text-[10px] font-semibold flex items-center gap-1 ${item.riskLevel === 'High risk' ? 'sem-loss-badge' : 'sem-warn-badge'}">
-                                <i data-lucide="shield" class="w-3 h-3"></i> ${item.riskLevel}
-                            </span>
-                        </div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-white text-[10px] font-semibold flex items-center gap-1">
+                                    <i data-lucide="trending-up" class="w-3 h-3"></i> ${item.tag}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg border text-[10px] font-semibold flex items-center gap-1 ${item.riskLevel === 'High risk' ? 'sem-loss-badge' : 'sem-warn-badge'}">
+                                    <i data-lucide="shield" class="w-3 h-3"></i> ${item.riskLevel}
+                                </span>
+                            </div>
 
-                        <p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p>
+                            <p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p>
+                        </div>
 
                         <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
                             <div>
@@ -2199,7 +2803,6 @@
             `).join('');
         }
 
-        // Risk Sliders & Demo Account Reset
         function updateRiskSettings() {
             state.maxDailyLoss = Number(document.getElementById('risk-daily-slider').value);
             state.maxConsecLosses = Number(document.getElementById('risk-consec-slider').value);
@@ -2224,7 +2827,6 @@
             showToast('Demo account reset to $1,000.00 / ₹85,000');
         }
 
-        // Render Equity Curve Sparkline (Supports ALL, Indian ₹ INR Curve, Forex $ USD Curve)
         function renderCurve() {
             const activePoints = state.equityView === 'INR'
                 ? state.inrCurvePoints
@@ -2238,7 +2840,6 @@
             document.getElementById('equity-end-dot').setAttribute('cy', activePoints[activePoints.length - 1]);
         }
 
-        // Render Separate Indian & Forex Profit Allocation Donut Charts + Top Profitable Bots
         function renderAnalyticsCards() {
             const indBots = state.bots.filter(b => b.market === 'INDIAN');
             const fxBots = state.bots.filter(b => b.market === 'FOREX');
@@ -2246,9 +2847,8 @@
             const indPnl = indBots.reduce((sum, b) => sum + Number(b.pnl || 0), 0);
             const fxPnl = fxBots.reduce((sum, b) => sum + Number(b.pnl || 0), 0);
 
-            const circ = 150.8; // 2 * pi * 24
+            const circ = 150.8;
 
-            // Indian Market Separate Pie & Top Bot (Uses ₹ INR or $ USD toggle)
             const topInd = [...indBots].sort((a, b) => b.pnl - a.pnl)[0];
             const indActive = indBots.filter(b => b.active).length;
             const indTopShare = (indPnl > 0 && topInd && topInd.pnl > 0) ? Math.min(1, topInd.pnl / indPnl) : 0.5;
@@ -2270,7 +2870,6 @@
                 document.getElementById('box-ind-winrate').textContent = `${topInd.winRate} WR`;
             }
 
-            // Forex Market Separate Pie & Top Bot (Always $ USD)
             const topFx = [...fxBots].sort((a, b) => b.pnl - a.pnl)[0];
             const fxActive = fxBots.filter(b => b.active).length;
             const fxTopShare = (fxPnl > 0 && topFx && topFx.pnl > 0) ? Math.min(1, topFx.pnl / fxPnl) : 0.5;
@@ -2293,7 +2892,6 @@
             }
         }
 
-        // Live Asset Pulse Monitor (Gold, NIFTY 50, BANK NIFTY)
         function pulseLiveAssetFeed() {
             const gold = state.tickers.FOREX[0];
             const nifty = state.tickers.INDIAN[0];
@@ -2309,7 +2907,7 @@
             nifty.price = nudge(nifty.price, 18.5);
             bnf.price = nudge(bnf.price, 42.0);
             renderAssetPulse();
-            showToast('Live Gold, NIFTY & BANKNIFTY quotes refreshed.');
+            showToast('Live market prices refreshed.');
         }
 
         function renderAssetPulse() {
@@ -2321,7 +2919,7 @@
             document.getElementById('live-nifty-price').textContent = `₹${nifty.price}`;
             document.getElementById('live-bnf-price').textContent = `₹${bnf.price}`;
 
-            const assets = [
+            const coreAssets = [
                 {
                     name: 'GOLD (XAU/USD)',
                     price: `$${gold.price}`,
@@ -2348,26 +2946,26 @@
                 }
             ];
 
+            const allAssets = [...state.customWatchlist, ...coreAssets];
             const listEl = document.getElementById('asset-pulse-list');
             if (!listEl) return;
-            listEl.innerHTML = assets.map(a => `
+            listEl.innerHTML = allAssets.map(a => `
                 <div onclick="openMarketPage('${a.market}', 'ALL')" class="bg-space-950/75 hover:border-white/35 rounded-xl p-2.5 border border-white/10 flex items-center justify-between gap-2 cursor-pointer transition">
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
                             <span class="font-display font-bold text-xs text-white">${a.name}</span>
-                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10 text-white font-mono">${a.bias}</span>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded sem-profit-badge border font-mono">${a.bias}</span>
                         </div>
                         <p class="text-[10px] text-slate-400 truncate mt-0.5">Aligned Bot: <span class="text-slate-200">${a.botName}</span></p>
                     </div>
                     <div class="text-right shrink-0">
                         <span class="font-mono font-bold text-xs text-white block">${a.price}</span>
-                        <span class="font-mono text-[10px] text-slate-300">${a.change}</span>
+                        <span class="font-mono text-[10px] sem-profit">${a.change}</span>
                     </div>
                 </div>
             `).join('');
         }
 
-        // Master Render Update
         function renderUI() {
             const indBots = state.bots.filter(b => b.market === 'INDIAN');
             const fxBots = state.bots.filter(b => b.market === 'FOREX');
@@ -2421,15 +3019,17 @@
             renderBotsTab();
             renderHistory();
             renderMarketplace();
+            updateApiBadges();
             if (window.lucide) lucide.createIcons();
         }
 
-        // Initial Boot
         window.addEventListener('DOMContentLoaded', () => {
             syncKillSwitchUI();
+            renderMarketMoodRobot();
             renderUI();
         });
         syncKillSwitchUI();
+        renderMarketMoodRobot();
         renderUI();
     </script>
 </body>
